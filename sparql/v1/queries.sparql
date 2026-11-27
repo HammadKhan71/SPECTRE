@@ -1,0 +1,253 @@
+# ============================================================
+# SPECTRE SPARQL Queries — Iteration 1
+# AI-3001 | Knowledge Representation & Reasoning
+# Team: krr-36-spectre
+# ============================================================
+# PREFIX declarations apply to all queries below.
+# Run these in GraphDB after loading spectre_kg.ttl
+# with RDFS+/OWL reasoning enabled.
+# ============================================================
+
+PREFIX spectre: <http://spectre.kg/ontology#>
+PREFIX co:      <http://spectre.kg/company/>
+PREFIX stock:   <http://spectre.kg/stock/>
+PREFIX sector:  <http://spectre.kg/sector/>
+PREFIX risk:    <http://spectre.kg/risk/>
+PREFIX metric:  <http://spectre.kg/metric/>
+PREFIX event:   <http://spectre.kg/event/>
+PREFIX exec:    <http://spectre.kg/executive/>
+PREFIX region:  <http://spectre.kg/region/>
+PREFIX tech:    <http://spectre.kg/tech/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+
+# ============================================================
+# QUERY 1 — Basic Graph Pattern
+# CQ9: List all companies and the sectors they belong to.
+# Demonstrates: basic triple patterns, FILTER, rdfs:label
+# ============================================================
+
+SELECT ?companyName ?ticker ?sectorName
+WHERE {
+    ?company  rdf:type         spectre:Company ;
+              rdfs:label       ?companyName ;
+              spectre:isListedAs  ?stock ;
+              spectre:belongsToSector ?sector .
+    ?stock    spectre:tickerSymbol ?ticker .
+    ?sector   spectre:sectorName  ?sectorName .
+}
+ORDER BY ?sectorName ?companyName
+
+
+# ============================================================
+# QUERY 2 — FILTER
+# CQ11: Which companies are exposed to high-severity risks,
+# and what are those risks?
+# Demonstrates: FILTER on datatype property value
+# ============================================================
+
+SELECT ?companyName ?riskLabel ?severity
+WHERE {
+    ?company  rdf:type              spectre:Company ;
+              rdfs:label            ?companyName ;
+              spectre:isExposedToRisk ?risk .
+    ?risk     rdfs:label            ?riskLabel ;
+              spectre:riskSeverity  ?severity .
+    FILTER (?severity = "high")
+}
+ORDER BY ?companyName ?riskLabel
+
+
+# ============================================================
+# QUERY 3 — OPTIONAL / UNION
+# List all companies with their stock price if available,
+# and their market cap if available. Use OPTIONAL for
+# companies that may not have all data points.
+# Demonstrates: OPTIONAL pattern
+# ============================================================
+
+SELECT ?companyName ?ticker ?stockPrice ?marketCap
+WHERE {
+    ?company  rdf:type              spectre:Company ;
+              rdfs:label            ?companyName ;
+              spectre:isListedAs    ?stock .
+    ?stock    spectre:tickerSymbol  ?ticker .
+    OPTIONAL { ?stock    spectre:stockPrice   ?stockPrice . }
+    OPTIONAL { ?company  spectre:marketCap    ?marketCap . }
+}
+ORDER BY DESC(?marketCap)
+
+
+# ============================================================
+# QUERY 4 — Aggregation (COUNT + GROUP BY)
+# CQ9: Count how many financial risks each company is
+# exposed to (direct + indirect), ranked highest first.
+# Demonstrates: COUNT, GROUP BY, ORDER BY, HAVING
+# ============================================================
+
+SELECT ?companyName (COUNT(DISTINCT ?risk) AS ?totalExposures)
+WHERE {
+    ?company  rdf:type   spectre:Company ;
+              rdfs:label ?companyName .
+    {
+        ?company spectre:isExposedToRisk ?risk .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk ?risk .
+    }
+}
+GROUP BY ?companyName
+ORDER BY DESC(?totalExposures)
+
+
+# ============================================================
+# QUERY 5 — Multi-Hop Traversal (2-hop supply chain risk)
+# CQ1: Which companies are indirectly exposed to a risk
+# through their supplier being directly exposed?
+# Demonstrates: multi-hop join (3 triple patterns linked)
+# ============================================================
+
+SELECT DISTINCT ?buyerName ?supplierName ?riskLabel ?riskType
+WHERE {
+    ?buyer    rdf:type                 spectre:Company ;
+              rdfs:label               ?buyerName ;
+              spectre:dependsOnSupplier ?supplier .
+    ?supplier rdfs:label               ?supplierName ;
+              spectre:isExposedToRisk  ?risk .
+    ?risk     rdfs:label               ?riskLabel ;
+              rdf:type                 ?riskType .
+    FILTER (?riskType != owl:NamedIndividual && ?riskType != spectre:FinancialRisk)
+}
+ORDER BY ?buyerName ?supplierName
+
+
+# ============================================================
+# QUERY 6 — Property Paths (recursive supplier chain)
+# CQ5: Find all companies that are connected to TSMC
+# through any length supply chain path (1+ hops).
+# Demonstrates: property path operator + (one or more hops)
+# ============================================================
+
+SELECT DISTINCT ?downstreamCompany ?companyName
+WHERE {
+    ?downstreamCompany
+        spectre:dependsOnSupplier+ co:TSMC ;
+        rdfs:label ?companyName .
+}
+ORDER BY ?companyName
+
+
+# ============================================================
+# QUERY 7 — Multi-Hop: Executive → Company → Risk → Event
+# CQ3: For each executive, find the financial risks their
+# company faces and the market events that triggered them.
+# Demonstrates: 4-class JOIN, multi-hop across 4 node types
+# ============================================================
+
+SELECT ?executiveName ?executiveRole ?companyName ?riskLabel ?marketEventLabel ?eventDate
+WHERE {
+    ?executive  rdf:type                spectre:Executive ;
+                spectre:executiveName   ?executiveName ;
+                spectre:executiveRole   ?executiveRole .
+    ?company    spectre:hasExecutive    ?executive ;
+                rdfs:label              ?companyName ;
+                spectre:isExposedToRisk ?risk .
+    ?risk       rdfs:label              ?riskLabel ;
+                spectre:triggeredBy     ?marketEvent .
+    ?marketEvent rdfs:label             ?marketEventLabel ;
+                 spectre:eventDate      ?eventDate .
+}
+ORDER BY ?executiveName ?riskLabel
+
+
+# ============================================================
+# QUERY 8 — Inference-Dependent Query
+# CQ6: Show all companies that are INDIRECTLY exposed to
+# the China Geopolitical Risk through supply chain.
+# This query relies on the OWL property chain axiom:
+#   dependsOnSupplier o isExposedToRisk → isIndirectlyExposedToRisk
+# Without reasoning enabled, this returns no results.
+# Demonstrates: inference-dependent pattern
+# ============================================================
+
+SELECT DISTINCT ?companyName ?riskLabel
+WHERE {
+    ?company  rdf:type                       spectre:Company ;
+              rdfs:label                     ?companyName ;
+              spectre:isIndirectlyExposedToRisk ?risk .
+    ?risk     rdfs:label                     ?riskLabel .
+}
+ORDER BY ?companyName ?riskLabel
+
+
+# ============================================================
+# QUERY 9 — Aggregation: Revenue of risk-exposed companies
+# CQ15: Total reported revenue of Technology companies
+# that are exposed (directly or indirectly) to Semiconductor
+# Supply Shortage risk.
+# Demonstrates: SUM aggregation, FILTER on sector + risk + metric
+# ============================================================
+
+SELECT ?companyName ?metricValue ?fiscalYear
+WHERE {
+    ?company  rdf:type                spectre:Company ;
+              rdfs:label              ?companyName ;
+              spectre:belongsToSector sector:Technology .
+    {
+        ?company spectre:isExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE .
+    }
+    ?company    spectre:hasFinancialMetric ?metric .
+    ?metric     spectre:metricName        ?metricName ;
+                spectre:metricValue       ?metricValue ;
+                spectre:fiscalYear        ?fiscalYear .
+    FILTER (CONTAINS(LCASE(?metricName), "revenue"))
+}
+ORDER BY ?companyName DESC(?fiscalYear)
+
+
+# ============================================================
+# QUERY 10 — UNION + Multi-hop: Shared risk via same supplier
+# CQ2: Find pairs of companies that share indirect exposure
+# to the same risk through the same supplier.
+# Demonstrates: UNION pattern, shared intermediate variable
+# ============================================================
+
+SELECT DISTINCT ?company1Name ?company2Name ?supplierName ?riskLabel
+WHERE {
+    ?company1   spectre:dependsOnSupplier ?supplier ;
+                rdfs:label               ?company1Name .
+    ?company2   spectre:dependsOnSupplier ?supplier ;
+                rdfs:label               ?company2Name .
+    ?supplier   spectre:isExposedToRisk  ?risk ;
+                rdfs:label               ?supplierName .
+    ?risk       rdfs:label               ?riskLabel .
+    FILTER (?company1 != ?company2)
+    FILTER (STR(?company1Name) < STR(?company2Name))  # avoid duplicates
+}
+ORDER BY ?supplierName ?company1Name
+
+
+# ============================================================
+# QUERY 11 — Companies + Technologies + Risks (3-class join)
+# CQ4: Which technologies are used by companies exposed
+# to the AI Regulatory Risk?
+# Demonstrates: 3-class multi-hop JOIN
+# ============================================================
+
+SELECT DISTINCT ?companyName ?techLabel
+WHERE {
+    ?company  rdf:type              spectre:Company ;
+              rdfs:label            ?companyName .
+    {
+        ?company spectre:isExposedToRisk risk:RISK_REGULATORY_AI .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk risk:RISK_REGULATORY_AI .
+    }
+    ?company    spectre:usesTechnology ?tech .
+    ?tech       rdfs:label             ?techLabel .
+}
+ORDER BY ?companyName ?techLabel

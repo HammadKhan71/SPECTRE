@@ -1,0 +1,866 @@
+{
+  "AAPL": [
+    {
+      "metric": "Revenue",
+      "value": 265595000000,
+      "unit": "USD",
+      "period_end": "2018-09-29",
+      "fiscal_year": 2018
+    },
+    {
+      "metric": "NetIncome",
+      "value": 132175000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 404548000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 292455000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 112093000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 158063000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 45765000000,
+      "unit": "USD",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 14532259000,
+      "unit": "shares",
+      "period_end": "2026-09-26",
+      "fiscal_year": 2026
+    }
+  ],
+  "MSFT": [
+    {
+      "metric": "Revenue",
+      "value": 62484000000,
+      "unit": "USD",
+      "period_end": "2010-06-30",
+      "fiscal_year": 2010
+    },
+    {
+      "metric": "NetIncome",
+      "value": 133749000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 758376000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 315989000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 442387000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 155237000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 35562000000,
+      "unit": "USD",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 7427000000,
+      "unit": "shares",
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026
+    }
+  ],
+  "NVDA": [
+    {
+      "metric": "Revenue",
+      "value": 215938000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "NetIncome",
+      "value": 120067000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 206803000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 49510000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 157293000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 130387000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 18497000000,
+      "unit": "USD",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 24304000000,
+      "unit": "shares",
+      "period_end": "2026-01-25",
+      "fiscal_year": 2026
+    }
+  ],
+  "TSLA": [
+    {
+      "metric": "Revenue",
+      "value": 94827000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 3794000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 137806000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 54941000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 82137000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 4355000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 6411000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 3751000000,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "AMZN": [
+    {
+      "metric": "NetIncome",
+      "value": 77670000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 818042000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 411065000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 79975000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 10731000000,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "GOOGL": [
+    {
+      "metric": "Revenue",
+      "value": 402836000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 132170000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 595281000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 180016000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 415265000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 129039000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 61087000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 12088000000,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "META": [
+    {
+      "metric": "Revenue",
+      "value": 40653000000,
+      "unit": "USD",
+      "period_end": "2017-12-31",
+      "fiscal_year": 2017
+    },
+    {
+      "metric": "NetIncome",
+      "value": 60458000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 366021000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 148778000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 217243000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 83276000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 57372000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "JPM": [
+    {
+      "metric": "Revenue",
+      "value": 182447000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 57048000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 4424900000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 4062462000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 362438000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 2696200000,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "BAC": [
+    {
+      "metric": "Revenue",
+      "value": 113097000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 30509000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 3411738000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 3108495000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 303243000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 7212464345,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "XOM": [
+    {
+      "metric": "Revenue",
+      "value": 332238000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 28844000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 448980000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 182354000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 259386000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 1200000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 4179000000,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "CVX": [
+    {
+      "metric": "Revenue",
+      "value": 189031000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 12299000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 324012000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 131836000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 186450000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 427000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "JNJ": [
+    {
+      "metric": "NetIncome",
+      "value": 26804000000,
+      "unit": "USD",
+      "period_end": "2025-12-28",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 199210000000,
+      "unit": "USD",
+      "period_end": "2025-12-28",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 117666000000,
+      "unit": "USD",
+      "period_end": "2025-12-28",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 21590000000,
+      "unit": "USD",
+      "period_end": "2014-12-28",
+      "fiscal_year": 2014
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 109000000,
+      "unit": "USD",
+      "period_end": "2025-12-28",
+      "fiscal_year": 2025
+    }
+  ],
+  "PFE": [
+    {
+      "metric": "Revenue",
+      "value": 62579000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 7771000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 208160000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 121385000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 86476000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "INTC": [
+    {
+      "metric": "NetIncome",
+      "value": -267000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 211429000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 114281000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": -2214000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 13774000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 4994000000,
+      "unit": "shares",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    }
+  ],
+  "AMD": [
+    {
+      "metric": "NetIncome",
+      "value": 4335000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 76926000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 62999000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 3694000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 8091000000,
+      "unit": "USD",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 1630000000,
+      "unit": "shares",
+      "period_end": "2025-12-27",
+      "fiscal_year": 2025
+    }
+  ],
+  "TSMC": [],
+  "SAMSUNG": [],
+  "GE": [
+    {
+      "metric": "NetIncome",
+      "value": 65945000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 20795540000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 4422991000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 1430505000,
+      "unit": "USD",
+      "period_end": "2018-12-31",
+      "fiscal_year": 2018
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 137617832,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "BA": [
+    {
+      "metric": "Revenue",
+      "value": 89463000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "NetIncome",
+      "value": 2235000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 168235000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "TotalLiabilities",
+      "value": 162778000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 5454000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 4281000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "R&D Expense",
+      "value": 3615000000,
+      "unit": "USD",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 1012261159,
+      "unit": "shares",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025
+    }
+  ],
+  "WMT": [
+    {
+      "metric": "Revenue",
+      "value": 713163000000,
+      "unit": "USD",
+      "period_end": "2026-01-31",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "NetIncome",
+      "value": 21893000000,
+      "unit": "USD",
+      "period_end": "2026-01-31",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "TotalAssets",
+      "value": 284668000000,
+      "unit": "USD",
+      "period_end": "2026-01-31",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "StockholdersEquity",
+      "value": 99617000000,
+      "unit": "USD",
+      "period_end": "2026-01-31",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "OperatingIncome",
+      "value": 29825000000,
+      "unit": "USD",
+      "period_end": "2026-01-31",
+      "fiscal_year": 2026
+    },
+    {
+      "metric": "SharesOutstanding",
+      "value": 3418000000,
+      "unit": "shares",
+      "period_end": "2012-01-31",
+      "fiscal_year": 2011
+    }
+  ]
+}
