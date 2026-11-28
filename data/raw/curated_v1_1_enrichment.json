@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "version": "1.1",
+    "description": "Verified, citable domain enrichments for SPECTRE KG v1.1. Every added relationship or updated SEC metric carries an explicit public source citation.",
+    "preserved_v1_note": "Iteration 1 files (kg/v1/spectre_kg.ttl, ontology/v1/spectre_ontology.ttl) remain completely untouched."
+  },
+  "ticker_lookup_fixes": {
+    "SAMSUNG": {
+      "yfinance_key": "SSNLF",
+      "source": "Cached yfinance_data.json (SSNLF entry present in Iteration 1 raw data; lookup key mismatch fixed in v1.1)"
+    }
+  },
+  "tsmc_metadata_enrichment": {
+    "company": "TSMC",
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "sector": "Technology",
+    "industry": "Semiconductors",
+    "country": "Taiwan",
+    "source": "TSMC Form 20-F for Fiscal Year Ended December 31, 2024 (SEC CIK 0001046179, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001046179)",
+    "financial_metrics_20f": [
+      {
+        "metric": "Revenue",
+        "value": 2894307699000,
+        "unit": "TWD",
+        "fiscal_year": "2024",
+        "source": "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Revenue NT$2,894,307,699 thousand)"
+      },
+      {
+        "metric": "NetIncome",
+        "value": 1173267703000,
+        "unit": "TWD",
+        "fiscal_year": "2024",
+        "source": "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Income attributable to shareholders NT$1,173,267,703 thousand)"
+      }
+    ],
+    "note_missing_usd_price": "USD live stock price and marketCap for TSMC are intentionally omitted because yfinance returned an empty record for ticker TSMC in Iteration 1 raw snapshot; we do not fabricate market prices."
+  },
+  "sec_10k_revenue_updates": [
+    {
+      "ticker": "AAPL",
+      "metric": "Revenue",
+      "value": 391035000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Apple Inc. FY2024 Form 10-K (period ended Sep 28, 2024), SEC CIK 0000320193, Consolidated Statements of Operations — Total net sales $391,035M (replaces stale FY2018 us-gaap:Revenues value)"
+    },
+    {
+      "ticker": "MSFT",
+      "metric": "Revenue",
+      "value": 245122000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Microsoft Corporation FY2024 Form 10-K (period ended Jun 30, 2024), SEC CIK 0000789019, Income Statements — Total revenue $245,122M (replaces stale FY2010 us-gaap:Revenues value)"
+    },
+    {
+      "ticker": "META",
+      "metric": "Revenue",
+      "value": 164501000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Meta Platforms, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001326801 — Total revenue $164,501M (replaces stale FY2017 us-gaap:Revenues value)"
+    },
+    {
+      "ticker": "AMZN",
+      "metric": "Revenue",
+      "value": 637959000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Amazon.com, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001018724 — Total net sales $637,959M"
+    },
+    {
+      "ticker": "INTC",
+      "metric": "Revenue",
+      "value": 53101000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Intel Corporation FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000050863 — Net revenue $53,101M"
+    },
+    {
+      "ticker": "AMD",
+      "metric": "Revenue",
+      "value": 25785000000,
+      "unit": "USD",
+      "fiscal_year": "2024",
+      "source": "Advanced Micro Devices, Inc. FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000002488 — Net revenue $25,785M"
+    }
+  ],
+  "added_supply_chain": [
+    {"buyer": "INTC", "supplier": "TSMC", "source": "Intel Corporation FY2024 Form 10-K (Item 1A Risk Factors: reliance on third-party foundry TSMC for leading-edge compute tiles)"},
+    {"buyer": "TSLA", "supplier": "TSMC", "source": "Tesla AI/FSD hardware disclosures & TSMC automotive foundry disclosures (HW4/AI4 fabrication)"},
+    {"buyer": "TSLA", "supplier": "SAMSUNG", "source": "Tesla & Samsung Foundry public disclosures (FSD/HW3 silicon fabrication and automotive components)"},
+    {"buyer": "MSFT", "supplier": "TSMC", "source": "Microsoft Ignite / FY2024 disclosures (Azure Maia AI Accelerator and Cobalt CPU fabricated by TSMC)"},
+    {"buyer": "AMZN", "supplier": "TSMC", "source": "Amazon AWS re:Invent & semiconductor supply disclosures (Graviton and Trainium silicon fabricated by TSMC)"},
+    {"buyer": "META", "supplier": "TSMC", "source": "Meta AI Infrastructure disclosures (Meta Training and Inference Accelerator MTIA fabricated by TSMC)"},
+    {"buyer": "NVDA", "supplier": "SAMSUNG", "source": "NVIDIA Form 10-K / memory supply disclosures (GDDR/HBM memory and foundry supply from Samsung Electronics)"},
+    {"buyer": "AMD", "supplier": "SAMSUNG", "source": "AMD Form 10-K / datacenter memory supply disclosures (HBM/GDDR memory supplied by Samsung Electronics)"},
+    {"buyer": "GOOGL", "supplier": "SAMSUNG", "source": "Alphabet / Google hardware disclosures (Google Tensor mobile SoC foundry & memory supply from Samsung)"},
+    {"buyer": "MSFT", "supplier": "SAMSUNG", "source": "Enterprise datacenter DRAM/NAND SSD supply disclosures (Samsung Electronics memory for Azure infrastructure)"},
+    {"buyer": "AMZN", "supplier": "SAMSUNG", "source": "Enterprise datacenter DRAM/NAND SSD supply disclosures (Samsung Electronics memory for AWS infrastructure)"},
+    {"buyer": "AMZN", "supplier": "AMD", "source": "AMD & AWS public disclosures (AWS EC2 instances powered by AMD EPYC server processors)"},
+    {"buyer": "GOOGL", "supplier": "AMD", "source": "AMD & Google Cloud public disclosures (Google Cloud Compute Engine powered by AMD EPYC processors)"},
+    {"buyer": "META", "supplier": "AMD", "source": "AMD & Meta public disclosures (Meta AI inference and datacenter deployment of AMD Instinct MI300X & EPYC)"},
+    {"buyer": "WMT", "supplier": "MSFT", "source": "Walmart Inc. & Microsoft Corporation strategic cloud partnership announcement (Microsoft Azure & Microsoft 365)"},
+    {"buyer": "JPM", "supplier": "AMZN", "source": "JPMorgan Chase & Amazon Web Services public multi-year cloud modernization partnership"}
+  ],
+  "added_competitors_canonical": [
+    {"a": "AAPL", "b": "SAMSUNG", "source": "Apple Inc. FY2024 Form 10-K & Samsung Electronics Annual Report (smartphones, tablets, wearables)"},
+    {"a": "AAPL", "b": "AMZN", "source": "Apple Inc. FY2024 Form 10-K (digital media streaming, smart-home devices, services)"},
+    {"a": "AAPL", "b": "META", "source": "Apple Inc. & Meta Platforms FY2024 Form 10-K (spatial computing / AR-VR headsets)"},
+    {"a": "TSMC", "b": "SAMSUNG", "source": "TSMC FY2024 Form 20-F Item 4.B (Competition: Samsung Foundry in advanced logic manufacturing)"},
+    {"a": "TSMC", "b": "INTC", "source": "TSMC FY2024 Form 20-F & Intel FY2024 Form 10-K (semiconductor foundry competition)"},
+    {"a": "SAMSUNG", "b": "INTC", "source": "Intel FY2024 Form 10-K (semiconductor manufacturing and foundry competition)"},
+    {"a": "AMZN", "b": "WMT", "source": "Amazon.com & Walmart FY2024 Form 10-K (Item 1 Competition: retail, e-commerce, grocery)"},
+    {"a": "MSFT", "b": "META", "source": "Microsoft & Meta FY2024 Form 10-K (enterprise software, AI models, and XR platforms)"},
+    {"a": "NVDA", "b": "GOOGL", "source": "NVIDIA FY2025 Form 10-K Item 1 (Competition: cloud providers designing custom AI chips such as Google TPU)"},
+    {"a": "NVDA", "b": "AMZN", "source": "NVIDIA FY2025 Form 10-K Item 1 (Competition: AWS Trainium/Inferentia custom AI silicon)"}
+  ],
+  "subsidiaries": [
+    {
+      "id": "LINKEDIN",
+      "name": "LinkedIn Corporation",
+      "parent": "MSFT",
+      "sector": "Technology",
+      "industry": "Software - Infrastructure",
+      "country": "United States",
+      "source": "Microsoft Corporation FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"
+    },
+    {
+      "id": "GITHUB",
+      "name": "GitHub, Inc.",
+      "parent": "MSFT",
+      "sector": "Technology",
+      "industry": "Software - Infrastructure",
+      "country": "United States",
+      "source": "Microsoft Corporation FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"
+    },
+    {
+      "id": "YOUTUBE",
+      "name": "YouTube, LLC",
+      "parent": "GOOGL",
+      "sector": "Communication Services",
+      "industry": "Internet Content & Information",
+      "country": "United States",
+      "source": "Alphabet Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"
+    },
+    {
+      "id": "WHOLE_FOODS",
+      "name": "Whole Foods Market, Inc.",
+      "parent": "AMZN",
+      "sector": "Consumer Cyclical",
+      "industry": "Internet Retail",
+      "country": "United States",
+      "source": "Amazon.com, Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"
+    },
+    {
+      "id": "INSTAGRAM",
+      "name": "Instagram, LLC",
+      "parent": "META",
+      "sector": "Communication Services",
+      "industry": "Internet Content & Information",
+      "country": "United States",
+      "source": "Meta Platforms, Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"
+    },
+    {
+      "id": "MOBILEYE",
+      "name": "Mobileye Global Inc.",
+      "parent": "INTC",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "United States",
+      "source": "Intel Corporation FY2024 Form 10-K (majority-owned consolidated subsidiary)"
+    }
+  ],
+  "added_direct_risks": [
+    {"company": "TSMC", "risk": "RISK_CHINA_GEOPOLITICAL", "source": "TSMC FY2024 Form 20-F Item 3.D (Risk Factors: cross-strait geopolitical tensions and export controls)"},
+    {"company": "TSMC", "risk": "RISK_SEMICONDUCTOR_SHORTAGE", "source": "TSMC FY2024 Form 20-F Item 3.D (leading-edge lithography equipment and wafer capacity constraints)"},
+    {"company": "SAMSUNG", "risk": "RISK_CHINA_GEOPOLITICAL", "source": "Samsung Electronics Annual Report (China semiconductor fab operations and US export control restrictions)"},
+    {"company": "SAMSUNG", "risk": "RISK_SEMICONDUCTOR_SHORTAGE", "source": "Samsung Electronics Annual Report (HBM/foundry supply chain bottlenecks)"},
+    {"company": "INTC", "risk": "RISK_CHINA_GEOPOLITICAL", "source": "Intel Corporation FY2024 Form 10-K Item 1A (China revenue exposure and US export control licensing)"},
+    {"company": "INTC", "risk": "RISK_SEMICONDUCTOR_SHORTAGE", "source": "Intel Corporation FY2024 Form 10-K Item 1A (substrate, wafer, and packaging supply constraints)"},
+    {"company": "AMD", "risk": "RISK_CHINA_GEOPOLITICAL", "source": "AMD FY2024 Form 10-K Item 1A (US export restrictions on data-center GPUs to China)"},
+    {"company": "AMD", "risk": "RISK_SEMICONDUCTOR_SHORTAGE", "source": "AMD FY2024 Form 10-K Item 1A (dependence on single-source third-party wafer foundry)"},
+    {"company": "NVDA", "risk": "RISK_SEMICONDUCTOR_SHORTAGE", "source": "NVIDIA FY2025 Form 10-K Item 1A (CoWoS advanced packaging and foundry supply constraints)"},
+    {"company": "AAPL", "risk": "RISK_PATENT_LITIGATION", "source": "Apple Inc. FY2024 Form 10-K Item 1A & Item 3 (intellectual property and patent litigation proceedings)"},
+    {"company": "AAPL", "risk": "RISK_REGULATORY_AI", "source": "Apple Inc. FY2024 Form 10-K Item 1A (EU Digital Markets Act and emerging global AI regulations)"},
+    {"company": "AMZN", "risk": "RISK_REGULATORY_AI", "source": "Amazon.com, Inc. FY2024 Form 10-K Item 1A (emerging regulatory frameworks governing AI)"},
+    {"company": "WMT", "risk": "RISK_INTEREST_RATE", "source": "Walmart Inc. FY2025 Form 10-K Item 1A (macroeconomic conditions, inflation, and interest rates)"},
+    {"company": "WMT", "risk": "RISK_CYBER_SECURITY", "source": "Walmart Inc. FY2025 Form 10-K Item 1C (cybersecurity risk management and data security)"}
+  ],
+  "added_technologies": [
+    {"company": "AAPL", "tech": "TECH_AI_ML", "source": "Apple Inc. FY2024 Form 10-K (Apple Intelligence on-device and Private Cloud Compute AI)"},
+    {"company": "AAPL", "tech": "TECH_SEMICON", "source": "Apple Inc. FY2024 Form 10-K (in-house Apple Silicon M-series and A-series SoC design)"},
+    {"company": "TSLA", "tech": "TECH_AI_ML", "source": "Tesla, Inc. FY2024 Form 10-K (FSD end-to-end neural networks and AI training clusters)"},
+    {"company": "AMD", "tech": "TECH_AI_ML", "source": "AMD FY2024 Form 10-K (Instinct MI300 AI accelerators and ROCm software stack)"},
+    {"company": "INTC", "tech": "TECH_AI_ML", "source": "Intel FY2024 Form 10-K (Gaudi AI accelerators and AI PC NPU architecture)"},
+    {"company": "SAMSUNG", "tech": "TECH_SEMICON", "source": "Samsung Electronics Annual Report (Device Solutions semiconductor foundry and HBM memory)"},
+    {"company": "SAMSUNG", "tech": "TECH_AI_ML", "source": "Samsung Electronics Annual Report (Galaxy AI and on-device ML capabilities)"},
+    {"company": "META", "tech": "TECH_CLOUD", "source": "Meta Platforms FY2024 Form 10-K (hyperscale cloud/AI datacenter infrastructure)"},
+    {"company": "WMT", "tech": "TECH_CLOUD", "source": "Walmart FY2025 Form 10-K (multi-cloud retail and supply-chain platforms)"},
+    {"company": "WMT", "tech": "TECH_AI_ML", "source": "Walmart FY2025 Form 10-K (AI inventory forecasting and generative AI shopping assistants)"},
+    {"company": "JPM", "tech": "TECH_AI_ML", "source": "JPMorgan Chase FY2024 Form 10-K (AI/ML models for fraud detection, trading, and risk management)"},
+    {"company": "JPM", "tech": "TECH_CLOUD", "source": "JPMorgan Chase FY2024 Form 10-K (cloud modernization across core banking platforms)"}
+  ],
+  "added_regions": [
+    {"company": "TSMC", "regions": ["Taiwan", "East Asia", "United States", "Japan"], "source": "TSMC FY2024 Form 20-F (fab sites in Taiwan, Arizona US, Kumamoto Japan)"},
+    {"company": "SAMSUNG", "regions": ["South Korea", "East Asia", "United States", "China"], "source": "Samsung Electronics Annual Report (manufacturing in South Korea, Texas US, Xi'an China)"},
+    {"company": "AAPL", "regions": ["China", "East Asia", "European Union", "Global"], "source": "Apple Inc. FY2024 Form 10-K (Greater China, Europe, Asia-Pacific reportable segments)"},
+    {"company": "NVDA", "regions": ["Taiwan", "China", "East Asia", "Global"], "source": "NVIDIA FY2025 Form 10-K (geographic revenue & Taiwan manufacturing concentration)"},
+    {"company": "TSLA", "regions": ["China", "European Union"], "source": "Tesla FY2024 Form 10-K (Gigafactory Shanghai and Gigafactory Berlin-Brandenburg)"},
+    {"company": "MSFT", "regions": ["European Union", "Global"], "source": "Microsoft FY2024 Form 10-K (global Azure datacenter regions)"},
+    {"company": "GOOGL", "regions": ["European Union", "Global"], "source": "Alphabet FY2024 Form 10-K (global search, YouTube, and Cloud operations)"},
+    {"company": "AMZN", "regions": ["European Union", "Global"], "source": "Amazon FY2024 Form 10-K (International retail and global AWS regions)"},
+    {"company": "META", "regions": ["European Union", "Global"], "source": "Meta FY2024 Form 10-K (global Family of Apps operations)"}
+  ],
+  "regulatory_bodies": [
+    {"id": "REG_SEC", "label": "U.S. Securities and Exchange Commission (SEC)", "companies": ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL", "META", "JPM", "BAC", "XOM", "CVX", "JNJ", "PFE", "INTC", "AMD", "GE", "BA", "WMT", "TSMC"], "source": "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"},
+    {"id": "REG_FTC", "label": "Federal Trade Commission (FTC)", "companies": ["AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "WMT"], "source": "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"},
+    {"id": "REG_EU_COMMISSION", "label": "European Commission", "companies": ["AAPL", "MSFT", "AMZN", "GOOGL", "META"], "source": "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"},
+    {"id": "REG_FDA", "label": "U.S. Food and Drug Administration (FDA)", "companies": ["JNJ", "PFE"], "source": "Johnson & Johnson and Pfizer FY2024 Form 10-K Item 1 (Government Regulation)"},
+    {"id": "REG_FAA", "label": "Federal Aviation Administration (FAA)", "companies": ["BA", "GE"], "source": "Boeing and GE Aerospace FY2024 Form 10-K Item 1 (Aviation Safety Regulation)"},
+    {"id": "REG_FED", "label": "Board of Governors of the Federal Reserve System", "companies": ["JPM", "BAC"], "source": "JPMorgan Chase and Bank of America FY2024 Form 10-K Item 1 (Supervision and Regulation)"}
+  ],
+  "affected_by_market_events": [
+    {"event": "MKT_US_CHINA_SANCTIONS_2022", "companies": ["NVDA", "AMD", "INTC", "TSMC", "AAPL"], "source": "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"},
+    {"event": "MKT_CHIP_ACT_2022", "companies": ["INTC", "TSMC", "SAMSUNG", "NVDA", "AMD"], "source": "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"},
+    {"event": "MKT_FED_RATE_HIKES_2022", "companies": ["JPM", "BAC", "TSLA", "AMZN"], "source": "Federal Reserve FOMC 2022–2023 tightening cycle & company FY2024 10-K interest-rate sensitivity disclosures"},
+    {"event": "MKT_COVID_SUPPLY_2020", "companies": ["AAPL", "TSLA", "BA", "GE", "WMT"], "source": "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"}
+  ],
+  "portfolios": [
+    {
+      "id": "PORTFOLIO_AI_INFRA",
+      "label": "AI & Semiconductor Infrastructure Model Portfolio",
+      "stocks": ["NVDA", "AAPL", "MSFT", "AMD", "TSMC", "AMZN", "GOOGL", "META"],
+      "source": "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"
+    },
+    {
+      "id": "PORTFOLIO_US_BLUECHIP",
+      "label": "US Diversified Blue-Chip Model Portfolio",
+      "stocks": ["JPM", "JNJ", "XOM", "WMT", "AAPL", "BA"],
+      "source": "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"
+    }
+  ]
+}

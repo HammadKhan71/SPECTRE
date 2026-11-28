@@ -1,0 +1,155 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix spectre: <http://spectre.kg/ontology#> .
+
+# ============================================================
+# SPECTRE SHACL Validation Shapes (v1.1)
+# Validates A-Box structural integrity, datatypes, and enums
+# ============================================================
+
+spectre:CompanyShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:Company ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Every Company must have an rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path spectre:companyName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "Every Company must have a string spectre:companyName." ;
+    ] ;
+    sh:property [
+        sh:path spectre:belongsToSector ;
+        sh:class spectre:Sector ;
+        sh:minCount 1 ;
+        sh:message "Every Company must belong to at least one spectre:Sector." ;
+    ] ;
+    sh:property [
+        sh:path spectre:marketCap ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0 ;
+        sh:message "If present, marketCap must be a positive xsd:decimal." ;
+    ] .
+
+spectre:StockShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:Stock ;
+    sh:property [
+        sh:path spectre:tickerSymbol ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Stock must have exactly one tickerSymbol." ;
+    ] ;
+    sh:property [
+        sh:path spectre:stockPrice ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0 ;
+        sh:message "If present, stockPrice must be a positive xsd:decimal." ;
+    ] .
+
+spectre:FinancialRiskShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:FinancialRisk ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:riskDescription ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:riskSeverity ;
+        sh:datatype xsd:string ;
+        sh:in ( "low"^^xsd:string "medium"^^xsd:string "high"^^xsd:string "critical"^^xsd:string ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "riskSeverity must be one of: low, medium, high, critical." ;
+    ] .
+
+spectre:FinancialMetricShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:FinancialMetric ;
+    sh:property [
+        sh:path spectre:metricName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:metricValue ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:metricUnit ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:fiscalYear ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1 ;
+        sh:message "fiscalYear must be typed as xsd:gYear." ;
+    ] .
+
+spectre:CorporateEventShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:CorporateEvent ;
+    sh:property [
+        sh:path spectre:eventDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:eventDescription ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+spectre:MarketEventShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:MarketEvent ;
+    sh:property [
+        sh:path spectre:eventDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:eventDescription ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+spectre:ExecutiveShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:Executive ;
+    sh:property [
+        sh:path spectre:executiveName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:executiveRole ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+spectre:PortfolioShape
+    a sh:NodeShape ;
+    sh:targetClass spectre:Portfolio ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path spectre:includesStock ;
+        sh:class spectre:Stock ;
+        sh:minCount 1 ;
+    ] .

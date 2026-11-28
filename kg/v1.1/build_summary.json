@@ -1,0 +1,24 @@
+{
+  "built_date": "2026-11-22",
+  "explicit_abox_triples": 2596,
+  "explicit_full_triples": 2923,
+  "predicate_counts_explicit": {
+    "dependsOnSupplier": 35,
+    "isSupplierOf_explicit": 0,
+    "isCompetitorOf_explicit": 22,
+    "isSubsidiaryOf": 6,
+    "hasParentCompany_explicit": 0,
+    "isExposedToRisk": 45,
+    "isIndirectlyExposedToRisk_explicit": 0,
+    "usesTechnology": 32,
+    "regulatedBy": 37,
+    "includesStock": 14,
+    "affectedByMarketEvent": 19,
+    "triggeredBy": 5,
+    "experiencedEvent": 7,
+    "owl_Axiom_provenance_annotations": 160
+  },
+  "shacl_conforms": true,
+  "shacl_report": "Validation Report\nConforms: True\n",
+  "disjoint_violations": []
+}

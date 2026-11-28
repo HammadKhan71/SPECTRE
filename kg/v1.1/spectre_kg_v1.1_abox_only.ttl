@@ -1,0 +1,3017 @@
+@prefix co: <http://spectre.kg/company/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix event: <http://spectre.kg/event/> .
+@prefix exec: <http://spectre.kg/executive/> .
+@prefix industry: <http://spectre.kg/industry/> .
+@prefix metric: <http://spectre.kg/metric/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix portfolio: <http://spectre.kg/portfolio/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reg: <http://spectre.kg/regulator/> .
+@prefix region: <http://spectre.kg/region/> .
+@prefix risk: <http://spectre.kg/risk/> .
+@prefix sector: <http://spectre.kg/sector/> .
+@prefix spectre: <http://spectre.kg/ontology#> .
+@prefix stock: <http://spectre.kg/stock/> .
+@prefix tech: <http://spectre.kg/technology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+co:GITHUB a spectre:Company ;
+    rdfs:label "GitHub, Inc." ;
+    spectre:belongsToIndustry industry:Software_-_Infrastructure ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:companyName "GitHub, Inc."^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:MSFT ;
+    spectre:operatesIn region:United_States .
+
+co:INSTAGRAM a spectre:Company ;
+    rdfs:label "Instagram, LLC" ;
+    spectre:belongsToIndustry industry:Internet_Content_and_Information ;
+    spectre:belongsToSector sector:Communication_Services ;
+    spectre:companyName "Instagram, LLC"^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:META ;
+    spectre:operatesIn region:United_States .
+
+co:LINKEDIN a spectre:Company ;
+    rdfs:label "LinkedIn Corporation" ;
+    spectre:belongsToIndustry industry:Software_-_Infrastructure ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:companyName "LinkedIn Corporation"^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:MSFT ;
+    spectre:operatesIn region:United_States .
+
+co:MOBILEYE a spectre:Company ;
+    rdfs:label "Mobileye Global Inc." ;
+    spectre:belongsToIndustry industry:Semiconductors ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:companyName "Mobileye Global Inc."^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:INTC ;
+    spectre:operatesIn region:United_States .
+
+co:WHOLE_FOODS a spectre:Company ;
+    rdfs:label "Whole Foods Market, Inc." ;
+    spectre:belongsToIndustry industry:Internet_Retail ;
+    spectre:belongsToSector sector:Consumer_Cyclical ;
+    spectre:companyName "Whole Foods Market, Inc."^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:AMZN ;
+    spectre:operatesIn region:United_States .
+
+co:XOM a spectre:Company ;
+    rdfs:label "ExxonMobil Holdings Corporation" ;
+    spectre:belongsToIndustry industry:Oil_and_Gas_Integrated ;
+    spectre:belongsToSector sector:Energy ;
+    spectre:cik "0000034088"^^xsd:string ;
+    spectre:companyName "ExxonMobil Holdings Corporation"^^xsd:string ;
+    spectre:hasFinancialMetric metric:XOM_NetIncome_2025,
+        metric:XOM_RandD_Expense_2025,
+        metric:XOM_Revenue_2025,
+        metric:XOM_SharesOutstanding_2025,
+        metric:XOM_StockholdersEquity_2025,
+        metric:XOM_TotalAssets_2025,
+        metric:XOM_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:CVX ;
+    spectre:isExposedToRisk risk:RISK_ENERGY_PRICE ;
+    spectre:isListedAs stock:XOM ;
+    spectre:marketCap 674050736128.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:wikidataID "Q156238"^^xsd:string .
+
+co:YOUTUBE a spectre:Company ;
+    rdfs:label "YouTube, LLC" ;
+    spectre:belongsToIndustry industry:Internet_Content_and_Information ;
+    spectre:belongsToSector sector:Communication_Services ;
+    spectre:companyName "YouTube, LLC"^^xsd:string ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isSubsidiaryOf co:GOOGL ;
+    spectre:operatesIn region:United_States .
+
+event:EVT_AAPL_Q4_2023 a spectre:CorporateEvent,
+        spectre:EarningsReport ;
+    rdfs:label "Apple Q4 FY2023 earnings: Revenue $89.5B, Net Income $22.96B." ;
+    spectre:eventDate "2023-11-02"^^xsd:date ;
+    spectre:eventDescription "Apple Q4 FY2023 earnings: Revenue $89.5B, Net Income $22.96B."^^xsd:string .
+
+event:EVT_AMZN_MGM a spectre:Acquisition,
+        spectre:CorporateEvent ;
+    rdfs:label "Amazon acquired MGM Holdings for $8.45 billion." ;
+    spectre:eventDate "2022-03-17"^^xsd:date ;
+    spectre:eventDescription "Amazon acquired MGM Holdings for $8.45 billion."^^xsd:string .
+
+event:EVT_INTC_RESTRUCTURE a spectre:CorporateEvent ;
+    rdfs:label "Intel announced major restructuring, cutting 15,000 jobs to reduc" ;
+    spectre:eventDate "2024-08-01"^^xsd:date ;
+    spectre:eventDescription "Intel announced major restructuring, cutting 15,000 jobs to reduce costs."^^xsd:string .
+
+event:EVT_META_REBRANDING a spectre:CorporateEvent ;
+    rdfs:label "Facebook Inc. rebranded to Meta Platforms, Inc., signaling Metave" ;
+    spectre:eventDate "2021-10-28"^^xsd:date ;
+    spectre:eventDescription "Facebook Inc. rebranded to Meta Platforms, Inc., signaling Metaverse pivot."^^xsd:string .
+
+event:EVT_MSFT_ACTIVISION a spectre:Acquisition,
+        spectre:CorporateEvent ;
+    rdfs:label "Microsoft acquired Activision Blizzard for $68.7 billion." ;
+    spectre:eventDate "2023-10-13"^^xsd:date ;
+    spectre:eventDescription "Microsoft acquired Activision Blizzard for $68.7 billion."^^xsd:string .
+
+event:EVT_NVDA_ARM_FAILED a spectre:Acquisition,
+        spectre:CorporateEvent ;
+    rdfs:label "NVIDIA attempted acquisition of ARM Holdings for $40B, abandoned " ;
+    spectre:eventDate "2022-02-08"^^xsd:date ;
+    spectre:eventDescription "NVIDIA attempted acquisition of ARM Holdings for $40B, abandoned due to regulatory opposition."^^xsd:string .
+
+event:EVT_TSLA_Q3_2023 a spectre:CorporateEvent,
+        spectre:EarningsReport ;
+    rdfs:label "Tesla Q3 2023 earnings: Revenue $23.35B, Net Income $1.85B." ;
+    spectre:eventDate "2023-10-18"^^xsd:date ;
+    spectre:eventDescription "Tesla Q3 2023 earnings: Revenue $23.35B, Net Income $1.85B."^^xsd:string .
+
+exec:EXEC_ANDY_JASSY a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Andy Jassy" ;
+    spectre:executiveName "Andy Jassy"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_CC_WEI a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "C.C. Wei" ;
+    spectre:executiveName "C.C. Wei"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_ELON a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Elon Musk" ;
+    spectre:executiveName "Elon Musk"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_JAMIE a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Jamie Dimon" ;
+    spectre:executiveName "Jamie Dimon"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_JENSEN a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Jensen Huang" ;
+    spectre:executiveName "Jensen Huang"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_LISA_SU a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Lisa Su" ;
+    spectre:executiveName "Lisa Su"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_MOYNIHAN a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Brian Moynihan" ;
+    spectre:executiveName "Brian Moynihan"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_PAT_GROVE a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Patrick Gelsinger" ;
+    spectre:executiveName "Patrick Gelsinger"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_SATYA a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Satya Nadella" ;
+    spectre:executiveName "Satya Nadella"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_SUNDAR a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Sundar Pichai" ;
+    spectre:executiveName "Sundar Pichai"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_TIM_COOK a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Tim Cook" ;
+    spectre:executiveName "Tim Cook"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+exec:EXEC_ZUCK a spectre:CEO,
+        spectre:Executive ;
+    rdfs:label "Mark Zuckerberg" ;
+    spectre:executiveName "Mark Zuckerberg"^^xsd:string ;
+    spectre:executiveRole "CEO"^^xsd:string .
+
+industry:Auto_Manufacturers a spectre:Industry ;
+    rdfs:label "Auto Manufacturers" ;
+    spectre:industryBelongsToSector sector:Consumer_Cyclical ;
+    spectre:industryName "Auto Manufacturers"^^xsd:string .
+
+industry:Discount_Stores a spectre:Industry ;
+    rdfs:label "Discount Stores" ;
+    spectre:industryBelongsToSector sector:Consumer_Defensive ;
+    spectre:industryName "Discount Stores"^^xsd:string .
+
+metric:AAPL_NetIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL NetIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 132175000000.0 .
+
+metric:AAPL_OperatingIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL OperatingIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 158063000000.0 .
+
+metric:AAPL_RandD_Expense_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL R&D Expense 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 45765000000.0 .
+
+metric:AAPL_SharesOutstanding_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL SharesOutstanding 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 14532259000.0 .
+
+metric:AAPL_StockholdersEquity_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL StockholdersEquity 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 112093000000.0 .
+
+metric:AAPL_TotalAssets_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL TotalAssets 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 404548000000.0 .
+
+metric:AAPL_TotalLiabilities_2026 a spectre:FinancialMetric ;
+    rdfs:label "AAPL TotalLiabilities 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 292455000000.0 .
+
+metric:AMD_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4335000000.0 .
+
+metric:AMD_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 3694000000.0 .
+
+metric:AMD_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 8091000000.0 .
+
+metric:AMD_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 1630000000.0 .
+
+metric:AMD_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 62999000000.0 .
+
+metric:AMD_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMD TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 76926000000.0 .
+
+metric:AMZN_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMZN NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 77670000000.0 .
+
+metric:AMZN_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMZN OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 79975000000.0 .
+
+metric:AMZN_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMZN SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 10731000000.0 .
+
+metric:AMZN_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMZN StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 411065000000.0 .
+
+metric:AMZN_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "AMZN TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 818042000000.0 .
+
+metric:BAC_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 30509000000.0 .
+
+metric:BAC_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 113097000000.0 .
+
+metric:BAC_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 7212464345.0 .
+
+metric:BAC_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 303243000000.0 .
+
+metric:BAC_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 3411738000000.0 .
+
+metric:BAC_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "BAC TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 3108495000000.0 .
+
+metric:BA_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 2235000000.0 .
+
+metric:BA_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4281000000.0 .
+
+metric:BA_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 3615000000.0 .
+
+metric:BA_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 89463000000.0 .
+
+metric:BA_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 1012261159.0 .
+
+metric:BA_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 5454000000.0 .
+
+metric:BA_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 168235000000.0 .
+
+metric:BA_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "BA TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 162778000000.0 .
+
+metric:CVX_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 12299000000.0 .
+
+metric:CVX_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 427000000.0 .
+
+metric:CVX_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 189031000000.0 .
+
+metric:CVX_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 186450000000.0 .
+
+metric:CVX_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 324012000000.0 .
+
+metric:CVX_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "CVX TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 131836000000.0 .
+
+metric:GE_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "GE NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 65945000.0 .
+
+metric:GE_OperatingIncome_2018 a spectre:FinancialMetric ;
+    rdfs:label "GE OperatingIncome 2018" ;
+    spectre:fiscalYear "2018"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 1430505000.0 .
+
+metric:GE_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "GE SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 137617832.0 .
+
+metric:GE_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "GE StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4422991000.0 .
+
+metric:GE_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "GE TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 20795540000.0 .
+
+metric:GOOGL_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 132170000000.0 .
+
+metric:GOOGL_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 129039000000.0 .
+
+metric:GOOGL_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 61087000000.0 .
+
+metric:GOOGL_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 402836000000.0 .
+
+metric:GOOGL_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 12088000000.0 .
+
+metric:GOOGL_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 415265000000.0 .
+
+metric:GOOGL_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 595281000000.0 .
+
+metric:GOOGL_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "GOOGL TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 180016000000.0 .
+
+metric:INTC_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue -267000000.0 .
+
+metric:INTC_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue -2214000000.0 .
+
+metric:INTC_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 13774000000.0 .
+
+metric:INTC_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 4994000000.0 .
+
+metric:INTC_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 114281000000.0 .
+
+metric:INTC_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "INTC TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 211429000000.0 .
+
+metric:JNJ_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "JNJ NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 26804000000.0 .
+
+metric:JNJ_OperatingIncome_2014 a spectre:FinancialMetric ;
+    rdfs:label "JNJ OperatingIncome 2014" ;
+    spectre:fiscalYear "2014"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 21590000000.0 .
+
+metric:JNJ_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "JNJ R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 109000000.0 .
+
+metric:JNJ_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "JNJ TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 199210000000.0 .
+
+metric:JNJ_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "JNJ TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 117666000000.0 .
+
+metric:JPM_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 57048000000.0 .
+
+metric:JPM_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 182447000000.0 .
+
+metric:JPM_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 2696200000.0 .
+
+metric:JPM_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 362438000000.0 .
+
+metric:JPM_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4424900000000.0 .
+
+metric:JPM_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "JPM TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4062462000000.0 .
+
+metric:META_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "META NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 60458000000.0 .
+
+metric:META_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "META OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 83276000000.0 .
+
+metric:META_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "META R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 57372000000.0 .
+
+metric:META_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "META StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 217243000000.0 .
+
+metric:META_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "META TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 366021000000.0 .
+
+metric:META_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "META TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 148778000000.0 .
+
+metric:MSFT_NetIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT NetIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 133749000000.0 .
+
+metric:MSFT_OperatingIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT OperatingIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 155237000000.0 .
+
+metric:MSFT_RandD_Expense_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT R&D Expense 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 35562000000.0 .
+
+metric:MSFT_SharesOutstanding_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT SharesOutstanding 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 7427000000.0 .
+
+metric:MSFT_StockholdersEquity_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT StockholdersEquity 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 442387000000.0 .
+
+metric:MSFT_TotalAssets_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT TotalAssets 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 758376000000.0 .
+
+metric:MSFT_TotalLiabilities_2026 a spectre:FinancialMetric ;
+    rdfs:label "MSFT TotalLiabilities 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 315989000000.0 .
+
+metric:NVDA_NetIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA NetIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 120067000000.0 .
+
+metric:NVDA_OperatingIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA OperatingIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 130387000000.0 .
+
+metric:NVDA_RandD_Expense_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA R&D Expense 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 18497000000.0 .
+
+metric:NVDA_Revenue_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA Revenue 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 215938000000.0 .
+
+metric:NVDA_SharesOutstanding_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA SharesOutstanding 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 24304000000.0 .
+
+metric:NVDA_StockholdersEquity_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA StockholdersEquity 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 157293000000.0 .
+
+metric:NVDA_TotalAssets_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA TotalAssets 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 206803000000.0 .
+
+metric:NVDA_TotalLiabilities_2026 a spectre:FinancialMetric ;
+    rdfs:label "NVDA TotalLiabilities 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 49510000000.0 .
+
+metric:PFE_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "PFE NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 7771000000.0 .
+
+metric:PFE_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "PFE Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 62579000000.0 .
+
+metric:PFE_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "PFE StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 86476000000.0 .
+
+metric:PFE_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "PFE TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 208160000000.0 .
+
+metric:PFE_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "PFE TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 121385000000.0 .
+
+metric:TSLA_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 3794000000.0 .
+
+metric:TSLA_OperatingIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA OperatingIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 4355000000.0 .
+
+metric:TSLA_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 6411000000.0 .
+
+metric:TSLA_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 94827000000.0 .
+
+metric:TSLA_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 3751000000.0 .
+
+metric:TSLA_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 82137000000.0 .
+
+metric:TSLA_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 137806000000.0 .
+
+metric:TSLA_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "TSLA TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 54941000000.0 .
+
+metric:WMT_NetIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "WMT NetIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 21893000000.0 .
+
+metric:WMT_OperatingIncome_2026 a spectre:FinancialMetric ;
+    rdfs:label "WMT OperatingIncome 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "OperatingIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 29825000000.0 .
+
+metric:WMT_Revenue_2026 a spectre:FinancialMetric ;
+    rdfs:label "WMT Revenue 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 713163000000.0 .
+
+metric:WMT_SharesOutstanding_2011 a spectre:FinancialMetric ;
+    rdfs:label "WMT SharesOutstanding 2011" ;
+    spectre:fiscalYear "2011"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 3418000000.0 .
+
+metric:WMT_StockholdersEquity_2026 a spectre:FinancialMetric ;
+    rdfs:label "WMT StockholdersEquity 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 99617000000.0 .
+
+metric:WMT_TotalAssets_2026 a spectre:FinancialMetric ;
+    rdfs:label "WMT TotalAssets 2026" ;
+    spectre:fiscalYear "2026"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 284668000000.0 .
+
+metric:XOM_NetIncome_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM NetIncome 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 28844000000.0 .
+
+metric:XOM_RandD_Expense_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM R&D Expense 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "R&D Expense"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 1200000000.0 .
+
+metric:XOM_Revenue_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM Revenue 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 332238000000.0 .
+
+metric:XOM_SharesOutstanding_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM SharesOutstanding 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "SharesOutstanding"^^xsd:string ;
+    spectre:metricUnit "shares"^^xsd:string ;
+    spectre:metricValue 4179000000.0 .
+
+metric:XOM_StockholdersEquity_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM StockholdersEquity 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "StockholdersEquity"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 259386000000.0 .
+
+metric:XOM_TotalAssets_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM TotalAssets 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalAssets"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 448980000000.0 .
+
+metric:XOM_TotalLiabilities_2025 a spectre:FinancialMetric ;
+    rdfs:label "XOM TotalLiabilities 2025" ;
+    spectre:fiscalYear "2025"^^xsd:gYear ;
+    spectre:metricName "TotalLiabilities"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 182354000000.0 .
+
+region:Middle_East a spectre:GeographicRegion ;
+    rdfs:label "Middle East" ;
+    spectre:regionName "Middle East"^^xsd:string .
+
+region:South_Korea a spectre:GeographicRegion ;
+    rdfs:label "South Korea" ;
+    spectre:regionName "South Korea"^^xsd:string .
+
+stock:BAC a spectre:Stock ;
+    rdfs:label "BAC stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 50.565 ;
+    spectre:tickerSymbol "BAC"^^xsd:string .
+
+stock:CVX a spectre:Stock ;
+    rdfs:label "CVX stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 212.16 ;
+    spectre:tickerSymbol "CVX"^^xsd:string .
+
+stock:GE a spectre:Stock ;
+    rdfs:label "GE stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 332.62 ;
+    spectre:tickerSymbol "GE"^^xsd:string .
+
+stock:INTC a spectre:Stock ;
+    rdfs:label "INTC stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 58.6 ;
+    spectre:tickerSymbol "INTC"^^xsd:string .
+
+stock:PFE a spectre:Stock ;
+    rdfs:label "PFE stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 29.3 ;
+    spectre:tickerSymbol "PFE"^^xsd:string .
+
+stock:SAMSUNG a spectre:Stock ;
+    rdfs:label "SAMSUNG stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 65.21 ;
+    spectre:tickerSymbol "SAMSUNG"^^xsd:string .
+
+stock:TSLA a spectre:Stock ;
+    rdfs:label "TSLA stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 378.1 ;
+    spectre:tickerSymbol "TSLA"^^xsd:string .
+
+tech:TECH_EV a spectre:Technology ;
+    rdfs:label "Electric Vehicle Technology" .
+
+co:CVX a spectre:Company ;
+    rdfs:label "Chevron Corporation" ;
+    spectre:belongsToIndustry industry:Oil_and_Gas_Integrated ;
+    spectre:belongsToSector sector:Energy ;
+    spectre:cik "0000093410"^^xsd:string ;
+    spectre:companyName "Chevron Corporation"^^xsd:string ;
+    spectre:hasFinancialMetric metric:CVX_NetIncome_2025,
+        metric:CVX_RandD_Expense_2025,
+        metric:CVX_Revenue_2025,
+        metric:CVX_StockholdersEquity_2025,
+        metric:CVX_TotalAssets_2025,
+        metric:CVX_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_ENERGY_PRICE ;
+    spectre:isListedAs stock:CVX ;
+    spectre:marketCap 413977968640.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:wikidataID "Q1053291"^^xsd:string .
+
+co:JNJ a spectre:Company ;
+    rdfs:label "Johnson & Johnson" ;
+    spectre:belongsToIndustry industry:Drug_Manufacturers_-_General ;
+    spectre:belongsToSector sector:Healthcare ;
+    spectre:cik "0000200406"^^xsd:string ;
+    spectre:companyName "Johnson & Johnson"^^xsd:string ;
+    spectre:hasFinancialMetric metric:JNJ_NetIncome_2025,
+        metric:JNJ_OperatingIncome_2014,
+        metric:JNJ_RandD_Expense_2025,
+        metric:JNJ_TotalAssets_2025,
+        metric:JNJ_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:PFE ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_PATENT_LITIGATION ;
+    spectre:isListedAs stock:JNJ ;
+    spectre:marketCap 672915456000.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FDA,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_GENOMICS ;
+    spectre:wikidataID "Q163860"^^xsd:string .
+
+industry:Aerospace_and_Defense a spectre:Industry ;
+    rdfs:label "Aerospace & Defense" ;
+    spectre:industryBelongsToSector sector:Industrials ;
+    spectre:industryName "Aerospace & Defense"^^xsd:string .
+
+industry:Banks_-_Diversified a spectre:Industry ;
+    rdfs:label "Banks - Diversified" ;
+    spectre:industryBelongsToSector sector:Financial_Services ;
+    spectre:industryName "Banks - Diversified"^^xsd:string .
+
+industry:Consumer_Electronics a spectre:Industry ;
+    rdfs:label "Consumer Electronics" ;
+    spectre:industryBelongsToSector sector:Technology ;
+    spectre:industryName "Consumer Electronics"^^xsd:string .
+
+industry:Drug_Manufacturers_-_General a spectre:Industry ;
+    rdfs:label "Drug Manufacturers - General" ;
+    spectre:industryBelongsToSector sector:Healthcare ;
+    spectre:industryName "Drug Manufacturers - General"^^xsd:string .
+
+industry:Internet_Retail a spectre:Industry ;
+    rdfs:label "Internet Retail" ;
+    spectre:industryBelongsToSector sector:Consumer_Cyclical ;
+    spectre:industryName "Internet Retail"^^xsd:string .
+
+industry:Oil_and_Gas_Integrated a spectre:Industry ;
+    rdfs:label "Oil & Gas Integrated" ;
+    spectre:industryBelongsToSector sector:Energy ;
+    spectre:industryName "Oil & Gas Integrated"^^xsd:string .
+
+metric:AAPL_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "AAPL Revenue 2024" ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (period ended Sep 28, 2024), SEC CIK 0000320193, Consolidated Statements of Operations — Total net sales $391,035M (replaces stale FY2018 us-gaap:Revenues value)"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 391035000000.0 .
+
+metric:AMD_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "AMD Revenue 2024" ;
+    dcterms:source "Advanced Micro Devices, Inc. FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000002488 — Net revenue $25,785M"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 25785000000.0 .
+
+metric:AMZN_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "AMZN Revenue 2024" ;
+    dcterms:source "Amazon.com, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001018724 — Total net sales $637,959M"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 637959000000.0 .
+
+metric:INTC_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "INTC Revenue 2024" ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000050863 — Net revenue $53,101M"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 53101000000.0 .
+
+metric:META_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "META Revenue 2024" ;
+    dcterms:source "Meta Platforms, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001326801 — Total revenue $164,501M (replaces stale FY2017 us-gaap:Revenues value)"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 164501000000.0 .
+
+metric:MSFT_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "MSFT Revenue 2024" ;
+    dcterms:source "Microsoft Corporation FY2024 Form 10-K (period ended Jun 30, 2024), SEC CIK 0000789019, Income Statements — Total revenue $245,122M (replaces stale FY2010 us-gaap:Revenues value)"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "USD"^^xsd:string ;
+    spectre:metricValue 245122000000.0 .
+
+metric:TSMC_NetIncome_2024 a spectre:FinancialMetric ;
+    rdfs:label "TSMC NetIncome 2024" ;
+    dcterms:source "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Income attributable to shareholders NT$1,173,267,703 thousand)"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "NetIncome"^^xsd:string ;
+    spectre:metricUnit "TWD"^^xsd:string ;
+    spectre:metricValue 1173267703000.0 .
+
+metric:TSMC_Revenue_2024 a spectre:FinancialMetric ;
+    rdfs:label "TSMC Revenue 2024" ;
+    dcterms:source "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Revenue NT$2,894,307,699 thousand)"^^xsd:string ;
+    spectre:fiscalYear "2024"^^xsd:gYear ;
+    spectre:metricName "Revenue"^^xsd:string ;
+    spectre:metricUnit "TWD"^^xsd:string ;
+    spectre:metricValue 2894307699000.0 .
+
+region:Japan a spectre:GeographicRegion ;
+    rdfs:label "Japan" ;
+    spectre:regionName "Japan"^^xsd:string .
+
+risk:RISK_LIQUIDITY_CRUNCH a spectre:FinancialRisk,
+        spectre:LiquidityRisk ;
+    rdfs:label "Market Liquidity Risk" ;
+    spectre:riskAffectsRegion region:European_Union,
+        region:United_States ;
+    spectre:riskAffectsSector sector:Financial_Services ;
+    spectre:riskDescription "Risk of reduced market liquidity affecting asset pricing and capital access."^^xsd:string ;
+    spectre:riskSeverity "low"^^xsd:string .
+
+sector:Consumer_Defensive a spectre:Sector ;
+    rdfs:label "Consumer Defensive" ;
+    spectre:sectorName "Consumer Defensive"^^xsd:string .
+
+tech:TECH_BLOCKCHAIN a spectre:Technology ;
+    rdfs:label "Blockchain / Distributed Ledger" .
+
+tech:TECH_GENOMICS a spectre:Technology ;
+    rdfs:label "Genomics / Biotechnology" .
+
+co:BA a spectre:Company ;
+    rdfs:label "The Boeing Company" ;
+    spectre:affectedByMarketEvent event:MKT_COVID_SUPPLY_2020 ;
+    spectre:belongsToIndustry industry:Aerospace_and_Defense ;
+    spectre:belongsToSector sector:Industrials ;
+    spectre:cik "0000012927"^^xsd:string ;
+    spectre:companyName "The Boeing Company"^^xsd:string ;
+    spectre:dependsOnSupplier co:GE ;
+    spectre:hasFinancialMetric metric:BA_NetIncome_2025,
+        metric:BA_OperatingIncome_2025,
+        metric:BA_RandD_Expense_2025,
+        metric:BA_Revenue_2025,
+        metric:BA_SharesOutstanding_2025,
+        metric:BA_StockholdersEquity_2025,
+        metric:BA_TotalAssets_2025,
+        metric:BA_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:GE ;
+    spectre:isExposedToRisk risk:RISK_ENERGY_PRICE ;
+    spectre:isListedAs stock:BA ;
+    spectre:marketCap 138674765824.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FAA,
+        reg:REG_SEC ;
+    spectre:wikidataID "Q66324"^^xsd:string .
+
+co:PFE a spectre:Company ;
+    rdfs:label "Pfizer Inc." ;
+    spectre:belongsToIndustry industry:Drug_Manufacturers_-_General ;
+    spectre:belongsToSector sector:Healthcare ;
+    spectre:cik "0000078003"^^xsd:string ;
+    spectre:companyName "Pfizer Inc."^^xsd:string ;
+    spectre:hasFinancialMetric metric:PFE_NetIncome_2025,
+        metric:PFE_Revenue_2025,
+        metric:PFE_StockholdersEquity_2025,
+        metric:PFE_TotalAssets_2025,
+        metric:PFE_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_PATENT_LITIGATION ;
+    spectre:isListedAs stock:PFE ;
+    spectre:marketCap 167005716480.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FDA,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_GENOMICS ;
+    spectre:wikidataID "Q206934"^^xsd:string .
+
+industry:Software_-_Infrastructure a spectre:Industry ;
+    rdfs:label "Software - Infrastructure" ;
+    spectre:industryBelongsToSector sector:Technology ;
+    spectre:industryName "Software - Infrastructure"^^xsd:string .
+
+region:Taiwan a spectre:GeographicRegion ;
+    rdfs:label "Taiwan" ;
+    spectre:regionName "Taiwan"^^xsd:string .
+
+stock:AMD a spectre:Stock ;
+    rdfs:label "AMD stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 499.78 ;
+    spectre:tickerSymbol "AMD"^^xsd:string .
+
+stock:AMZN a spectre:Stock ;
+    rdfs:label "AMZN stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 268.555 ;
+    spectre:tickerSymbol "AMZN"^^xsd:string .
+
+stock:BA a spectre:Stock ;
+    rdfs:label "BA stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 174.995 ;
+    spectre:tickerSymbol "BA"^^xsd:string .
+
+stock:GOOGL a spectre:Stock ;
+    rdfs:label "GOOGL stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 291.12 ;
+    spectre:tickerSymbol "GOOGL"^^xsd:string .
+
+stock:JNJ a spectre:Stock ;
+    rdfs:label "JNJ stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 279.53 ;
+    spectre:tickerSymbol "JNJ"^^xsd:string .
+
+stock:JPM a spectre:Stock ;
+    rdfs:label "JPM stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 341.64 ;
+    spectre:tickerSymbol "JPM"^^xsd:string .
+
+stock:META a spectre:Stock ;
+    rdfs:label "META stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 641.42 ;
+    spectre:tickerSymbol "META"^^xsd:string .
+
+stock:MSFT a spectre:Stock ;
+    rdfs:label "MSFT stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 541.4 ;
+    spectre:tickerSymbol "MSFT"^^xsd:string .
+
+stock:NVDA a spectre:Stock ;
+    rdfs:label "NVDA stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 176.8 ;
+    spectre:tickerSymbol "NVDA"^^xsd:string .
+
+stock:TSMC a spectre:Stock ;
+    rdfs:label "TSMC stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:tickerSymbol "TSMC"^^xsd:string .
+
+stock:WMT a spectre:Stock ;
+    rdfs:label "WMT stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 124.41 ;
+    spectre:tickerSymbol "WMT"^^xsd:string .
+
+stock:XOM a spectre:Stock ;
+    rdfs:label "XOM stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 165.24 ;
+    spectre:tickerSymbol "XOM"^^xsd:string .
+
+tech:TECH_5G a spectre:Technology ;
+    rdfs:label "5G Wireless Technology" .
+
+co:BAC a spectre:Company ;
+    rdfs:label "Bank of America Corporation" ;
+    spectre:affectedByMarketEvent event:MKT_FED_RATE_HIKES_2022 ;
+    spectre:belongsToIndustry industry:Banks_-_Diversified ;
+    spectre:belongsToSector sector:Financial_Services ;
+    spectre:cik "0000070858"^^xsd:string ;
+    spectre:companyName "Bank of America Corporation"^^xsd:string ;
+    spectre:hasExecutive exec:EXEC_MOYNIHAN ;
+    spectre:hasFinancialMetric metric:BAC_NetIncome_2025,
+        metric:BAC_Revenue_2025,
+        metric:BAC_SharesOutstanding_2025,
+        metric:BAC_StockholdersEquity_2025,
+        metric:BAC_TotalAssets_2025,
+        metric:BAC_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_INTEREST_RATE,
+        risk:RISK_LIQUIDITY_CRUNCH ;
+    spectre:isListedAs stock:BAC ;
+    spectre:marketCap 348909076480.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FED,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_BLOCKCHAIN ;
+    spectre:wikidataID "Q487097"^^xsd:string .
+
+industry:Internet_Content_and_Information a spectre:Industry ;
+    rdfs:label "Internet Content & Information" ;
+    spectre:industryBelongsToSector sector:Communication_Services ;
+    spectre:industryName "Internet Content & Information"^^xsd:string .
+
+reg:REG_FAA a spectre:RegulatoryBody ;
+    rdfs:label "Federal Aviation Administration (FAA)" ;
+    dcterms:source "Boeing and GE Aerospace FY2024 Form 10-K Item 1 (Aviation Safety Regulation)"^^xsd:string .
+
+reg:REG_FDA a spectre:RegulatoryBody ;
+    rdfs:label "U.S. Food and Drug Administration (FDA)" ;
+    dcterms:source "Johnson & Johnson and Pfizer FY2024 Form 10-K Item 1 (Government Regulation)"^^xsd:string .
+
+reg:REG_FED a spectre:RegulatoryBody ;
+    rdfs:label "Board of Governors of the Federal Reserve System" ;
+    dcterms:source "JPMorgan Chase and Bank of America FY2024 Form 10-K Item 1 (Supervision and Regulation)"^^xsd:string .
+
+risk:RISK_ENERGY_PRICE a spectre:FinancialRisk ;
+    rdfs:label "Energy Price Volatility" ;
+    spectre:riskAffectsRegion region:Middle_East,
+        region:United_States ;
+    spectre:riskAffectsSector sector:Energy,
+        sector:Industrials ;
+    spectre:riskDescription "Volatile oil and gas prices affecting energy sector revenues and costs."^^xsd:string ;
+    spectre:riskSeverity "high"^^xsd:string .
+
+sector:Energy a spectre:Sector ;
+    rdfs:label "Energy" ;
+    spectre:sectorName "Energy"^^xsd:string .
+
+co:GE a spectre:Company ;
+    rdfs:label "GE Aerospace" ;
+    spectre:affectedByMarketEvent event:MKT_COVID_SUPPLY_2020 ;
+    spectre:belongsToIndustry industry:Aerospace_and_Defense ;
+    spectre:belongsToSector sector:Industrials ;
+    spectre:cik "0000040987"^^xsd:string ;
+    spectre:companyName "GE Aerospace"^^xsd:string ;
+    spectre:dependsOnSupplier co:INTC ;
+    spectre:hasFinancialMetric metric:GE_NetIncome_2025,
+        metric:GE_OperatingIncome_2018,
+        metric:GE_SharesOutstanding_2025,
+        metric:GE_StockholdersEquity_2025,
+        metric:GE_TotalAssets_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_ENERGY_PRICE,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:GE ;
+    spectre:marketCap 345114017792.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FAA,
+        reg:REG_SEC ;
+    spectre:wikidataID "Q54173"^^xsd:string .
+
+industry:Semiconductors a spectre:Industry ;
+    rdfs:label "Semiconductors" ;
+    spectre:industryBelongsToSector sector:Technology ;
+    spectre:industryName "Semiconductors"^^xsd:string .
+
+risk:RISK_INTEREST_RATE a spectre:FinancialRisk ;
+    rdfs:label "Rising Interest Rate Risk" ;
+    spectre:riskAffectsRegion region:United_States ;
+    spectre:riskAffectsSector sector:Consumer_Cyclical,
+        sector:Financial_Services ;
+    spectre:riskDescription "Federal Reserve rate increases raising borrowing costs and compressing valuations."^^xsd:string ;
+    spectre:riskSeverity "medium"^^xsd:string ;
+    spectre:triggeredBy event:MKT_FED_RATE_HIKES_2022 .
+
+sector:Healthcare a spectre:Sector ;
+    rdfs:label "Healthcare" ;
+    spectre:sectorName "Healthcare"^^xsd:string .
+
+sector:Industrials a spectre:Sector ;
+    rdfs:label "Industrials" ;
+    spectre:sectorName "Industrials"^^xsd:string .
+
+stock:AAPL a spectre:Stock ;
+    rdfs:label "AAPL stock" ;
+    spectre:priceDate "2026-11-09"^^xsd:date ;
+    spectre:stockPrice 349.79 ;
+    spectre:tickerSymbol "AAPL"^^xsd:string .
+
+co:JPM a spectre:Company ;
+    rdfs:label "JPMorgan Chase & Co." ;
+    spectre:affectedByMarketEvent event:MKT_FED_RATE_HIKES_2022 ;
+    spectre:belongsToIndustry industry:Banks_-_Diversified ;
+    spectre:belongsToSector sector:Financial_Services ;
+    spectre:cik "0000019617"^^xsd:string ;
+    spectre:companyName "JPMorgan Chase & Co."^^xsd:string ;
+    spectre:dependsOnSupplier co:AMZN ;
+    spectre:hasExecutive exec:EXEC_JAMIE ;
+    spectre:hasFinancialMetric metric:JPM_NetIncome_2025,
+        metric:JPM_Revenue_2025,
+        metric:JPM_SharesOutstanding_2025,
+        metric:JPM_StockholdersEquity_2025,
+        metric:JPM_TotalAssets_2025,
+        metric:JPM_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:BAC ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_INTEREST_RATE,
+        risk:RISK_LIQUIDITY_CRUNCH ;
+    spectre:isListedAs stock:JPM ;
+    spectre:marketCap 907262492672.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FED,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_BLOCKCHAIN,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q192037"^^xsd:string .
+
+portfolio:PORTFOLIO_US_BLUECHIP a spectre:Portfolio ;
+    rdfs:label "US Diversified Blue-Chip Model Portfolio" ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    spectre:includesStock stock:AAPL,
+        stock:BA,
+        stock:JNJ,
+        stock:JPM,
+        stock:WMT,
+        stock:XOM .
+
+sector:Communication_Services a spectre:Sector ;
+    rdfs:label "Communication Services" ;
+    spectre:sectorName "Communication Services"^^xsd:string .
+
+sector:Financial_Services a spectre:Sector ;
+    rdfs:label "Financial Services" ;
+    spectre:sectorName "Financial Services"^^xsd:string .
+
+risk:RISK_CYBER_SECURITY a spectre:FinancialRisk ;
+    rdfs:label "Cybersecurity Breach Risk" ;
+    spectre:riskAffectsRegion region:Global ;
+    spectre:riskAffectsSector sector:Financial_Services,
+        sector:Healthcare,
+        sector:Technology ;
+    spectre:riskDescription "Risk of data breaches or cyberattacks compromising operations and customer data."^^xsd:string ;
+    spectre:riskSeverity "medium"^^xsd:string .
+
+risk:RISK_PATENT_LITIGATION a spectre:FinancialRisk ;
+    rdfs:label "Patent Litigation Risk" ;
+    spectre:riskAffectsRegion region:European_Union,
+        region:United_States ;
+    spectre:riskAffectsSector sector:Healthcare,
+        sector:Technology ;
+    spectre:riskDescription "Risk of costly intellectual property lawsuits affecting profitability."^^xsd:string ;
+    spectre:riskSeverity "medium"^^xsd:string .
+
+co:TSLA a spectre:Company ;
+    rdfs:label "Tesla, Inc." ;
+    spectre:affectedByMarketEvent event:MKT_COVID_SUPPLY_2020,
+        event:MKT_FED_RATE_HIKES_2022 ;
+    spectre:belongsToIndustry industry:Auto_Manufacturers ;
+    spectre:belongsToSector sector:Consumer_Cyclical ;
+    spectre:cik "0001318605"^^xsd:string ;
+    spectre:companyName "Tesla, Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:AMD,
+        co:NVDA,
+        co:SAMSUNG,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_TSLA_Q3_2023 ;
+    spectre:hasExecutive exec:EXEC_ELON ;
+    spectre:hasFinancialMetric metric:TSLA_NetIncome_2025,
+        metric:TSLA_OperatingIncome_2025,
+        metric:TSLA_RandD_Expense_2025,
+        metric:TSLA_Revenue_2025,
+        metric:TSLA_SharesOutstanding_2025,
+        metric:TSLA_StockholdersEquity_2025,
+        metric:TSLA_TotalAssets_2025,
+        metric:TSLA_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:TSLA ;
+    spectre:marketCap 1494458695680.0 ;
+    spectre:operatesIn region:China,
+        region:European_Union,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_EV ;
+    spectre:wikidataID "Q478214"^^xsd:string .
+
+portfolio:PORTFOLIO_AI_INFRA a spectre:Portfolio ;
+    rdfs:label "AI & Semiconductor Infrastructure Model Portfolio" ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    spectre:includesStock stock:AAPL,
+        stock:AMD,
+        stock:AMZN,
+        stock:GOOGL,
+        stock:META,
+        stock:MSFT,
+        stock:NVDA,
+        stock:TSMC .
+
+risk:RISK_REGULATORY_AI a spectre:FinancialRisk ;
+    rdfs:label "AI Regulatory Uncertainty" ;
+    spectre:riskAffectsRegion region:European_Union,
+        region:United_States ;
+    spectre:riskAffectsSector sector:Communication_Services,
+        sector:Technology ;
+    spectre:riskDescription "Emerging regulations on AI development and deployment creating compliance uncertainty."^^xsd:string ;
+    spectre:riskSeverity "medium"^^xsd:string .
+
+sector:Consumer_Cyclical a spectre:Sector ;
+    rdfs:label "Consumer Cyclical" ;
+    spectre:sectorName "Consumer Cyclical"^^xsd:string .
+
+tech:TECH_SEMICON a spectre:Technology ;
+    rdfs:label "Advanced Semiconductors" .
+
+event:MKT_FED_RATE_HIKES_2022 a spectre:MarketEvent ;
+    rdfs:label "Federal Reserve Rate Hikes 2022-2023" ;
+    spectre:eventDate "2022-03-16"^^xsd:date ;
+    spectre:eventDescription "Fed raised rates from 0.25% to 5.25-5.5% over 2022-2023."^^xsd:string .
+
+region:China a spectre:GeographicRegion ;
+    rdfs:label "China" ;
+    spectre:regionName "China"^^xsd:string .
+
+tech:TECH_CLOUD a spectre:Technology ;
+    rdfs:label "Cloud Computing" .
+
+co:WMT a spectre:Company ;
+    rdfs:label "Walmart Inc." ;
+    spectre:affectedByMarketEvent event:MKT_COVID_SUPPLY_2020 ;
+    spectre:belongsToIndustry industry:Discount_Stores ;
+    spectre:belongsToSector sector:Consumer_Defensive ;
+    spectre:cik "0000104169"^^xsd:string ;
+    spectre:companyName "Walmart Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:MSFT ;
+    spectre:hasFinancialMetric metric:WMT_NetIncome_2026,
+        metric:WMT_OperatingIncome_2026,
+        metric:WMT_Revenue_2026,
+        metric:WMT_SharesOutstanding_2011,
+        metric:WMT_StockholdersEquity_2026,
+        metric:WMT_TotalAssets_2026 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_INTEREST_RATE ;
+    spectre:isListedAs stock:WMT ;
+    spectre:marketCap 987037368320.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q483551"^^xsd:string .
+
+region:East_Asia a spectre:GeographicRegion ;
+    rdfs:label "East Asia" ;
+    spectre:regionName "East Asia"^^xsd:string .
+
+reg:REG_EU_COMMISSION a spectre:RegulatoryBody ;
+    rdfs:label "European Commission" ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string .
+
+event:MKT_CHIP_ACT_2022 a spectre:MarketEvent ;
+    rdfs:label "CHIPS and Science Act 2022" ;
+    spectre:eventDate "2022-08-09"^^xsd:date ;
+    spectre:eventDescription "US $52B subsidy program to boost domestic semiconductor manufacturing."^^xsd:string .
+
+event:MKT_COVID_SUPPLY_2020 a spectre:MarketEvent ;
+    rdfs:label "COVID-19 Global Supply Chain Disruption" ;
+    spectre:eventDate "2020-03-11"^^xsd:date ;
+    spectre:eventDescription "Pandemic caused massive disruptions to global supply chains."^^xsd:string .
+
+risk:RISK_CHINA_GEOPOLITICAL a spectre:FinancialRisk,
+        spectre:GeopoliticalRisk ;
+    rdfs:label "China-US Geopolitical Tensions" ;
+    spectre:riskAffectsRegion region:China,
+        region:East_Asia ;
+    spectre:riskAffectsSector sector:Consumer_Cyclical,
+        sector:Technology ;
+    spectre:riskDescription "Trade tensions between US and China creating supply chain and market access risks."^^xsd:string ;
+    spectre:riskSeverity "high"^^xsd:string ;
+    spectre:triggeredBy event:MKT_US_CHINA_SANCTIONS_2022 .
+
+event:MKT_US_CHINA_SANCTIONS_2022 a spectre:MarketEvent ;
+    rdfs:label "US China Chip Export Restrictions" ;
+    spectre:eventDate "2022-10-07"^^xsd:date ;
+    spectre:eventDescription "US imposed restrictions on exporting advanced semiconductors to China."^^xsd:string .
+
+region:Global a spectre:GeographicRegion ;
+    rdfs:label "Global" ;
+    spectre:regionName "Global"^^xsd:string .
+
+co:GOOGL a spectre:Company ;
+    rdfs:label "Alphabet Inc." ;
+    spectre:belongsToIndustry industry:Internet_Content_and_Information ;
+    spectre:belongsToSector sector:Communication_Services ;
+    spectre:cik "0001652044"^^xsd:string ;
+    spectre:companyName "Alphabet Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:AMD,
+        co:INTC,
+        co:NVDA,
+        co:SAMSUNG,
+        co:TSMC ;
+    spectre:hasExecutive exec:EXEC_SUNDAR ;
+    spectre:hasFinancialMetric metric:GOOGL_NetIncome_2025,
+        metric:GOOGL_OperatingIncome_2025,
+        metric:GOOGL_RandD_Expense_2025,
+        metric:GOOGL_Revenue_2025,
+        metric:GOOGL_SharesOutstanding_2025,
+        metric:GOOGL_StockholdersEquity_2025,
+        metric:GOOGL_TotalAssets_2025,
+        metric:GOOGL_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_REGULATORY_AI,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:GOOGL ;
+    spectre:marketCap 3579029225472.0 ;
+    spectre:operatesIn region:European_Union,
+        region:Global,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_EU_COMMISSION,
+        reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q95"^^xsd:string .
+
+reg:REG_FTC a spectre:RegulatoryBody ;
+    rdfs:label "Federal Trade Commission (FTC)" ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string .
+
+co:META a spectre:Company ;
+    rdfs:label "Meta Platforms, Inc." ;
+    spectre:belongsToIndustry industry:Internet_Content_and_Information ;
+    spectre:belongsToSector sector:Communication_Services ;
+    spectre:cik "0001326801"^^xsd:string ;
+    spectre:companyName "Meta Platforms, Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:AMD,
+        co:INTC,
+        co:NVDA,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_META_REBRANDING ;
+    spectre:hasExecutive exec:EXEC_ZUCK ;
+    spectre:hasFinancialMetric metric:META_NetIncome_2025,
+        metric:META_OperatingIncome_2025,
+        metric:META_RandD_Expense_2025,
+        metric:META_Revenue_2024,
+        metric:META_StockholdersEquity_2025,
+        metric:META_TotalAssets_2025,
+        metric:META_TotalLiabilities_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:GOOGL ;
+    spectre:isExposedToRisk risk:RISK_REGULATORY_AI,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:META ;
+    spectre:marketCap 1640003796992.0 ;
+    spectre:operatesIn region:European_Union,
+        region:Global,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_EU_COMMISSION,
+        reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q380"^^xsd:string .
+
+region:European_Union a spectre:GeographicRegion ;
+    rdfs:label "European Union" ;
+    spectre:regionName "European Union"^^xsd:string .
+
+risk:RISK_SEMICONDUCTOR_SHORTAGE a spectre:FinancialRisk,
+        spectre:SupplyChainRisk ;
+    rdfs:label "Semiconductor Supply Shortage" ;
+    spectre:riskAffectsRegion region:East_Asia ;
+    spectre:riskAffectsSector sector:Consumer_Cyclical,
+        sector:Industrials,
+        sector:Technology ;
+    spectre:riskDescription "Global shortage of semiconductor chips impacting production capacity."^^xsd:string ;
+    spectre:riskSeverity "high"^^xsd:string ;
+    spectre:triggeredBy event:MKT_CHIP_ACT_2022,
+        event:MKT_COVID_SUPPLY_2020,
+        event:MKT_US_CHINA_SANCTIONS_2022 .
+
+co:AAPL a spectre:Company ;
+    rdfs:label "Apple Inc." ;
+    spectre:affectedByMarketEvent event:MKT_COVID_SUPPLY_2020,
+        event:MKT_US_CHINA_SANCTIONS_2022 ;
+    spectre:belongsToIndustry industry:Consumer_Electronics ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0000320193"^^xsd:string ;
+    spectre:companyName "Apple Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:INTC,
+        co:SAMSUNG,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_AAPL_Q4_2023 ;
+    spectre:hasExecutive exec:EXEC_TIM_COOK ;
+    spectre:hasFinancialMetric metric:AAPL_NetIncome_2026,
+        metric:AAPL_OperatingIncome_2026,
+        metric:AAPL_RandD_Expense_2026,
+        metric:AAPL_Revenue_2024,
+        metric:AAPL_SharesOutstanding_2026,
+        metric:AAPL_StockholdersEquity_2026,
+        metric:AAPL_TotalAssets_2026,
+        metric:AAPL_TotalLiabilities_2026 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:AMZN,
+        co:GOOGL,
+        co:META,
+        co:MSFT,
+        co:SAMSUNG ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_PATENT_LITIGATION,
+        risk:RISK_REGULATORY_AI ;
+    spectre:isListedAs stock:AAPL ;
+    spectre:marketCap 5083212283904.0 ;
+    spectre:operatesIn region:China,
+        region:East_Asia,
+        region:European_Union,
+        region:Global,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_EU_COMMISSION,
+        reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_5G,
+        tech:TECH_AI_ML,
+        tech:TECH_SEMICON ;
+    spectre:wikidataID "Q312"^^xsd:string .
+
+co:AMD a spectre:Company ;
+    rdfs:label "Advanced Micro Devices, Inc." ;
+    spectre:affectedByMarketEvent event:MKT_CHIP_ACT_2022,
+        event:MKT_US_CHINA_SANCTIONS_2022 ;
+    spectre:belongsToIndustry industry:Semiconductors ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0000002488"^^xsd:string ;
+    spectre:companyName "Advanced Micro Devices, Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:SAMSUNG,
+        co:TSMC ;
+    spectre:hasExecutive exec:EXEC_LISA_SU ;
+    spectre:hasFinancialMetric metric:AMD_NetIncome_2025,
+        metric:AMD_OperatingIncome_2025,
+        metric:AMD_RandD_Expense_2025,
+        metric:AMD_Revenue_2024,
+        metric:AMD_SharesOutstanding_2025,
+        metric:AMD_StockholdersEquity_2025,
+        metric:AMD_TotalAssets_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:INTC ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_PATENT_LITIGATION,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:AMD ;
+    spectre:marketCap 819682803712.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_SEMICON ;
+    spectre:wikidataID "Q186045"^^xsd:string .
+
+co:MSFT a spectre:Company ;
+    rdfs:label "Microsoft Corporation" ;
+    spectre:belongsToIndustry industry:Software_-_Infrastructure ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0000789019"^^xsd:string ;
+    spectre:companyName "Microsoft Corporation"^^xsd:string ;
+    spectre:dependsOnSupplier co:AMD,
+        co:INTC,
+        co:NVDA,
+        co:SAMSUNG,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_MSFT_ACTIVISION ;
+    spectre:hasExecutive exec:EXEC_SATYA ;
+    spectre:hasFinancialMetric metric:MSFT_NetIncome_2026,
+        metric:MSFT_OperatingIncome_2026,
+        metric:MSFT_RandD_Expense_2026,
+        metric:MSFT_Revenue_2024,
+        metric:MSFT_SharesOutstanding_2026,
+        metric:MSFT_StockholdersEquity_2026,
+        metric:MSFT_TotalAssets_2026,
+        metric:MSFT_TotalLiabilities_2026 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:META ;
+    spectre:isExposedToRisk risk:RISK_CYBER_SECURITY,
+        risk:RISK_REGULATORY_AI ;
+    spectre:isListedAs stock:MSFT ;
+    spectre:marketCap 4020541849600.0 ;
+    spectre:operatesIn region:European_Union,
+        region:Global,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_EU_COMMISSION,
+        reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q2283"^^xsd:string .
+
+co:NVDA a spectre:Company ;
+    rdfs:label "NVIDIA Corporation" ;
+    spectre:affectedByMarketEvent event:MKT_CHIP_ACT_2022,
+        event:MKT_US_CHINA_SANCTIONS_2022 ;
+    spectre:belongsToIndustry industry:Semiconductors ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0001045810"^^xsd:string ;
+    spectre:companyName "NVIDIA Corporation"^^xsd:string ;
+    spectre:dependsOnSupplier co:SAMSUNG,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_NVDA_ARM_FAILED ;
+    spectre:hasExecutive exec:EXEC_JENSEN ;
+    spectre:hasFinancialMetric metric:NVDA_NetIncome_2026,
+        metric:NVDA_OperatingIncome_2026,
+        metric:NVDA_RandD_Expense_2026,
+        metric:NVDA_Revenue_2026,
+        metric:NVDA_SharesOutstanding_2026,
+        metric:NVDA_StockholdersEquity_2026,
+        metric:NVDA_TotalAssets_2026,
+        metric:NVDA_TotalLiabilities_2026 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:AMD,
+        co:AMZN,
+        co:GOOGL,
+        co:INTC ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_PATENT_LITIGATION,
+        risk:RISK_REGULATORY_AI,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:NVDA ;
+    spectre:marketCap 4269189627904.0 ;
+    spectre:operatesIn region:China,
+        region:East_Asia,
+        region:Global,
+        region:Taiwan,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_SEMICON ;
+    spectre:wikidataID "Q182477"^^xsd:string .
+
+sector:Technology a spectre:Sector ;
+    rdfs:label "Technology" ;
+    spectre:sectorName "Technology"^^xsd:string .
+
+tech:TECH_AI_ML a spectre:Technology ;
+    rdfs:label "Artificial Intelligence / Machine Learning" .
+
+co:AMZN a spectre:Company ;
+    rdfs:label "Amazon.com, Inc." ;
+    spectre:affectedByMarketEvent event:MKT_FED_RATE_HIKES_2022 ;
+    spectre:belongsToIndustry industry:Internet_Retail ;
+    spectre:belongsToSector sector:Consumer_Cyclical ;
+    spectre:cik "0001018724"^^xsd:string ;
+    spectre:companyName "Amazon.com, Inc."^^xsd:string ;
+    spectre:dependsOnSupplier co:AMD,
+        co:INTC,
+        co:NVDA,
+        co:SAMSUNG,
+        co:TSMC ;
+    spectre:experiencedEvent event:EVT_AMZN_MGM ;
+    spectre:hasExecutive exec:EXEC_ANDY_JASSY ;
+    spectre:hasFinancialMetric metric:AMZN_NetIncome_2025,
+        metric:AMZN_OperatingIncome_2025,
+        metric:AMZN_Revenue_2024,
+        metric:AMZN_SharesOutstanding_2025,
+        metric:AMZN_StockholdersEquity_2025,
+        metric:AMZN_TotalAssets_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isCompetitorOf co:GOOGL,
+        co:MSFT,
+        co:WMT ;
+    spectre:isExposedToRisk risk:RISK_INTEREST_RATE,
+        risk:RISK_REGULATORY_AI,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:AMZN ;
+    spectre:marketCap 2903922180096.0 ;
+    spectre:operatesIn region:European_Union,
+        region:Global,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_EU_COMMISSION,
+        reg:REG_FTC,
+        reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_AI_ML,
+        tech:TECH_CLOUD ;
+    spectre:wikidataID "Q3884"^^xsd:string .
+
+co:INTC a spectre:Company ;
+    rdfs:label "Intel Corporation" ;
+    spectre:affectedByMarketEvent event:MKT_CHIP_ACT_2022,
+        event:MKT_US_CHINA_SANCTIONS_2022 ;
+    spectre:belongsToIndustry industry:Semiconductors ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0000050863"^^xsd:string ;
+    spectre:companyName "Intel Corporation"^^xsd:string ;
+    spectre:dependsOnSupplier co:TSMC ;
+    spectre:experiencedEvent event:EVT_INTC_RESTRUCTURE ;
+    spectre:hasExecutive exec:EXEC_PAT_GROVE ;
+    spectre:hasFinancialMetric metric:INTC_NetIncome_2025,
+        metric:INTC_OperatingIncome_2025,
+        metric:INTC_RandD_Expense_2025,
+        metric:INTC_Revenue_2024,
+        metric:INTC_SharesOutstanding_2025,
+        metric:INTC_StockholdersEquity_2025,
+        metric:INTC_TotalAssets_2025 ;
+    spectre:headquartersCountry "United States"^^xsd:string ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_PATENT_LITIGATION,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:INTC ;
+    spectre:marketCap 311458988032.0 ;
+    spectre:operatesIn region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_5G,
+        tech:TECH_AI_ML,
+        tech:TECH_SEMICON ;
+    spectre:wikidataID "Q248751"^^xsd:string .
+
+co:SAMSUNG a spectre:Company ;
+    rdfs:label "Samsung Electronics Co., Ltd." ;
+    dcterms:source "Cached yfinance_data.json (SSNLF entry present in Iteration 1 raw data; lookup key mismatch fixed in v1.1)"^^xsd:string ;
+    spectre:affectedByMarketEvent event:MKT_CHIP_ACT_2022 ;
+    spectre:belongsToIndustry industry:Consumer_Electronics ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0001117261"^^xsd:string ;
+    spectre:companyName "Samsung Electronics Co., Ltd."^^xsd:string ;
+    spectre:headquartersCountry "South Korea"^^xsd:string ;
+    spectre:isCompetitorOf co:INTC ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:SAMSUNG ;
+    spectre:marketCap 424642772992.0 ;
+    spectre:operatesIn region:China,
+        region:East_Asia,
+        region:South_Korea,
+        region:United_States ;
+    spectre:usesTechnology tech:TECH_5G,
+        tech:TECH_AI_ML,
+        tech:TECH_SEMICON ;
+    spectre:wikidataID "Q20718"^^xsd:string .
+
+co:TSMC a spectre:Company ;
+    rdfs:label "Taiwan Semiconductor Manufacturing Company Limited" ;
+    dcterms:source "TSMC Form 20-F for Fiscal Year Ended December 31, 2024 (SEC CIK 0001046179, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001046179)"^^xsd:string ;
+    spectre:affectedByMarketEvent event:MKT_CHIP_ACT_2022,
+        event:MKT_US_CHINA_SANCTIONS_2022 ;
+    spectre:belongsToIndustry industry:Semiconductors ;
+    spectre:belongsToSector sector:Technology ;
+    spectre:cik "0001046179"^^xsd:string ;
+    spectre:companyName "Taiwan Semiconductor Manufacturing Company Limited"^^xsd:string ;
+    spectre:hasExecutive exec:EXEC_CC_WEI ;
+    spectre:hasFinancialMetric metric:TSMC_NetIncome_2024,
+        metric:TSMC_Revenue_2024 ;
+    spectre:headquartersCountry "Taiwan"^^xsd:string ;
+    spectre:isCompetitorOf co:INTC,
+        co:SAMSUNG ;
+    spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL,
+        risk:RISK_SEMICONDUCTOR_SHORTAGE ;
+    spectre:isListedAs stock:TSMC ;
+    spectre:operatesIn region:East_Asia,
+        region:Japan,
+        region:Taiwan,
+        region:United_States ;
+    spectre:regulatedBy reg:REG_SEC ;
+    spectre:usesTechnology tech:TECH_SEMICON ;
+    spectre:wikidataID "Q714641"^^xsd:string .
+
+region:United_States a spectre:GeographicRegion ;
+    rdfs:label "United States" ;
+    spectre:regionName "United States"^^xsd:string .
+
+reg:REG_SEC a spectre:RegulatoryBody ;
+    rdfs:label "U.S. Securities and Exchange Commission (SEC)" ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string .
+
+[] a owl:Axiom ;
+    dcterms:source "Boeing and GE Aerospace FY2024 Form 10-K Item 1 (Aviation Safety Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:GE ;
+    owl:annotatedTarget reg:REG_FAA .
+
+[] a owl:Axiom ;
+    dcterms:source "Alphabet / Google hardware disclosures (Google Tensor mobile SoC foundry & memory supply from Samsung)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget event:MKT_US_CHINA_SANCTIONS_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K (geographic revenue & Taiwan manufacturing concentration)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget region:Taiwan .
+
+[] a owl:Axiom ;
+    dcterms:source "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget event:MKT_CHIP_ACT_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Revenue NT$2,894,307,699 thousand)"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget metric:TSMC_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:GE ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta FY2024 Form 10-K (global Family of Apps operations)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget event:MKT_US_CHINA_SANCTIONS_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "Tesla, Inc. FY2024 Form 10-K (FSD end-to-end neural networks and AI training clusters)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "Enterprise datacenter DRAM/NAND SSD supply disclosures (Samsung Electronics memory for Azure infrastructure)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:BAC ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:XOM ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon AWS re:Invent & semiconductor supply disclosures (Graviton and Trainium silicon fabricated by TSMC)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget co:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "Advanced Micro Devices, Inc. FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000002488 — Net revenue $25,785M"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget metric:AMD_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget reg:REG_EU_COMMISSION .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (China semiconductor fab operations and US export control restrictions)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget risk:RISK_CHINA_GEOPOLITICAL .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Walmart Inc. FY2025 Form 10-K Item 1C (cybersecurity risk management and data security)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget risk:RISK_CYBER_SECURITY .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K Item 1A (substrate, wafer, and packaging supply constraints)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget risk:RISK_SEMICONDUCTOR_SHORTAGE .
+
+[] a owl:Axiom ;
+    dcterms:source "Tesla FY2024 Form 10-K (Gigafactory Shanghai and Gigafactory Berlin-Brandenburg)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget region:China .
+
+[] a owl:Axiom ;
+    dcterms:source "JPMorgan Chase & Amazon Web Services public multi-year cloud modernization partnership"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget co:AMZN .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel FY2024 Form 10-K (Gaudi AI accelerators and AI PC NPU architecture)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (manufacturing in South Korea, Texas US, Xi'an China)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget region:China .
+
+[] a owl:Axiom ;
+    dcterms:source "Federal Reserve FOMC 2022–2023 tightening cycle & company FY2024 10-K interest-rate sensitivity disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget event:MKT_FED_RATE_HIKES_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:JNJ .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K Item 1A (China revenue exposure and US export control licensing)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget risk:RISK_CHINA_GEOPOLITICAL .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:CVX ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta Platforms, Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:INSTAGRAM ;
+    owl:annotatedTarget co:META .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft Corporation FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:LINKEDIN ;
+    owl:annotatedTarget co:MSFT .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (HBM/foundry supply chain bottlenecks)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget risk:RISK_SEMICONDUCTOR_SHORTAGE .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget event:MKT_CHIP_ACT_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K Item 1A (EU Digital Markets Act and emerging global AI regulations)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget risk:RISK_REGULATORY_AI .
+
+[] a owl:Axiom ;
+    dcterms:source "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:BA ;
+    owl:annotatedTarget event:MKT_COVID_SUPPLY_2020 .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:MSFT .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD & Google Cloud public disclosures (Google Cloud Compute Engine powered by AMD EPYC processors)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget co:AMD .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (period ended Sep 28, 2024), SEC CIK 0000320193, Consolidated Statements of Operations — Total net sales $391,035M (replaces stale FY2018 us-gaap:Revenues value)"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget metric:AAPL_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. & Meta Platforms FY2024 Form 10-K (spatial computing / AR-VR headsets)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget co:META .
+
+[] a owl:Axiom ;
+    dcterms:source "Tesla & Samsung Foundry public disclosures (FSD/HW3 silicon fabrication and automotive components)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon.com, Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:WHOLE_FOODS ;
+    owl:annotatedTarget co:AMZN .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K Item 1 (Competition: AWS Trainium/Inferentia custom AI silicon)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget co:AMZN .
+
+[] a owl:Axiom ;
+    dcterms:source "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget event:MKT_CHIP_ACT_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K (period ended Dec 28, 2024), SEC CIK 0000050863 — Net revenue $53,101M"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget metric:INTC_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:WMT .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F (fab sites in Taiwan, Arizona US, Kumamoto Japan)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget region:United_States .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta Platforms FY2024 Form 10-K (hyperscale cloud/AI datacenter infrastructure)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget tech:TECH_CLOUD .
+
+[] a owl:Axiom ;
+    dcterms:source "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget event:MKT_CHIP_ACT_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F (fab sites in Taiwan, Arizona US, Kumamoto Japan)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget region:East_Asia .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon FY2024 Form 10-K (International retail and global AWS regions)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel FY2024 Form 10-K (semiconductor manufacturing and foundry competition)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget co:INTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K & Samsung Electronics Annual Report (smartphones, tablets, wearables)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (manufacturing in South Korea, Texas US, Xi'an China)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget region:United_States .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft FY2024 Form 10-K (global Azure datacenter regions)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F Item 4.B (Competition: Samsung Foundry in advanced logic manufacturing)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "US CHIPS and Science Act (Public Law 117-167) & Commerce Dept CHIPS funding disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget event:MKT_CHIP_ACT_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA Form 10-K / memory supply disclosures (GDDR/HBM memory and foundry supply from Samsung Electronics)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "JPMorgan Chase and Bank of America FY2024 Form 10-K Item 1 (Supervision and Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget reg:REG_FED .
+
+[] a owl:Axiom ;
+    dcterms:source "Alphabet Inc. FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:YOUTUBE ;
+    owl:annotatedTarget co:GOOGL .
+
+[] a owl:Axiom ;
+    dcterms:source "Johnson & Johnson and Pfizer FY2024 Form 10-K Item 1 (Government Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:PFE ;
+    owl:annotatedTarget reg:REG_FDA .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft Corporation FY2024 Form 10-K Exhibit 21 (Subsidiaries of Registrant)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:GITHUB ;
+    owl:annotatedTarget co:MSFT .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (Greater China, Europe, Asia-Pacific reportable segments)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget region:China .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Walmart FY2025 Form 10-K (multi-cloud retail and supply-chain platforms)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget tech:TECH_CLOUD .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:META .
+
+[] a owl:Axiom ;
+    dcterms:source "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget event:MKT_US_CHINA_SANCTIONS_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta Platforms, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001326801 — Total revenue $164,501M (replaces stale FY2017 us-gaap:Revenues value)"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget metric:META_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget reg:REG_EU_COMMISSION .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F Item 3.D (leading-edge lithography equipment and wafer capacity constraints)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget risk:RISK_SEMICONDUCTOR_SHORTAGE .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta AI Infrastructure disclosures (Meta Training and Inference Accelerator MTIA fabricated by TSMC)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget co:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget event:MKT_COVID_SUPPLY_2020 .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD FY2024 Form 10-K Item 1A (dependence on single-source third-party wafer foundry)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget risk:RISK_SEMICONDUCTOR_SHORTAGE .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:GE ;
+    owl:annotatedTarget event:MKT_COVID_SUPPLY_2020 .
+
+[] a owl:Axiom ;
+    dcterms:source "Federal Reserve FOMC 2022–2023 tightening cycle & company FY2024 10-K interest-rate sensitivity disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:BAC ;
+    owl:annotatedTarget event:MKT_FED_RATE_HIKES_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F Item 3.D (Risk Factors: cross-strait geopolitical tensions and export controls)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget risk:RISK_CHINA_GEOPOLITICAL .
+
+[] a owl:Axiom ;
+    dcterms:source "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget event:MKT_COVID_SUPPLY_2020 .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:XOM .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:NVDA .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon FY2024 Form 10-K (International retail and global AWS regions)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (Greater China, Europe, Asia-Pacific reportable segments)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "JPMorgan Chase FY2024 Form 10-K (cloud modernization across core banking platforms)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget tech:TECH_CLOUD .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD & AWS public disclosures (AWS EC2 instances powered by AMD EPYC server processors)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget co:AMD .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K Item 1A & Item 3 (intellectual property and patent litigation proceedings)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget risk:RISK_PATENT_LITIGATION .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:PFE ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Enterprise datacenter DRAM/NAND SSD supply disclosures (Samsung Electronics memory for AWS infrastructure)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K (geographic revenue & Taiwan manufacturing concentration)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft Corporation FY2024 Form 10-K (period ended Jun 30, 2024), SEC CIK 0000789019, Income Statements — Total revenue $245,122M (replaces stale FY2010 us-gaap:Revenues value)"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget metric:MSFT_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (Device Solutions semiconductor foundry and HBM memory)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget tech:TECH_SEMICON .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (Greater China, Europe, Asia-Pacific reportable segments)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget region:East_Asia .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon.com, Inc. FY2024 Form 10-K (period ended Dec 31, 2024), SEC CIK 0001018724 — Total net sales $637,959M"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget metric:AMZN_Revenue_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (Greater China, Europe, Asia-Pacific reportable segments)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:JNJ ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Walmart Inc. & Microsoft Corporation strategic cloud partnership announcement (Microsoft Azure & Microsoft 365)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget co:MSFT .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (manufacturing in South Korea, Texas US, Xi'an China)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget region:East_Asia .
+
+[] a owl:Axiom ;
+    dcterms:source "Alphabet FY2024 Form 10-K (global search, YouTube, and Cloud operations)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft Ignite / FY2024 disclosures (Azure Maia AI Accelerator and Cobalt CPU fabricated by TSMC)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget co:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft & Meta FY2024 Form 10-K (enterprise software, AI models, and XR platforms)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget co:META .
+
+[] a owl:Axiom ;
+    dcterms:source "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget event:MKT_US_CHINA_SANCTIONS_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "US antitrust and consumer protection regulatory oversight disclosures in FY2024 Form 10-K"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget reg:REG_FTC .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K (geographic revenue & Taiwan manufacturing concentration)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget region:China .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD FY2024 Form 10-K Item 1A (US export restrictions on data-center GPUs to China)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget risk:RISK_CHINA_GEOPOLITICAL .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K Item 1 (Competition: cloud providers designing custom AI chips such as Google TPU)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget co:GOOGL .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Boeing and GE Aerospace FY2024 Form 10-K Item 1 (Aviation Safety Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:BA ;
+    owl:annotatedTarget reg:REG_FAA .
+
+[] a owl:Axiom ;
+    dcterms:source "JPMorgan Chase and Bank of America FY2024 Form 10-K Item 1 (Supervision and Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:BAC ;
+    owl:annotatedTarget reg:REG_FED .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F & Intel FY2024 Form 10-K (semiconductor foundry competition)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget co:INTC .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K (Item 1A Risk Factors: reliance on third-party foundry TSMC for leading-edge compute tiles)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:INTC ;
+    owl:annotatedTarget co:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F Consolidated Statements of Profit or Loss (Net Income attributable to shareholders NT$1,173,267,703 thousand)"^^xsd:string ;
+    owl:annotatedProperty spectre:hasFinancialMetric ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget metric:TSMC_NetIncome_2024 .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon.com, Inc. FY2024 Form 10-K Item 1A (emerging regulatory frameworks governing AI)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget risk:RISK_REGULATORY_AI .
+
+[] a owl:Axiom ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget reg:REG_EU_COMMISSION .
+
+[] a owl:Axiom ;
+    dcterms:source "Meta FY2024 Form 10-K (global Family of Apps operations)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "Tesla FY2024 Form 10-K (Gigafactory Shanghai and Gigafactory Berlin-Brandenburg)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget reg:REG_EU_COMMISSION .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:AMZN .
+
+[] a owl:Axiom ;
+    dcterms:source "Federal Reserve FOMC 2022–2023 tightening cycle & company FY2024 10-K interest-rate sensitivity disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget event:MKT_FED_RATE_HIKES_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "EU Digital Markets Act (DMA) gatekeeper designations (European Commission, 2023–2024)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget reg:REG_EU_COMMISSION .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:JPM .
+
+[] a owl:Axiom ;
+    dcterms:source "Company FY2020–FY2023 Form 10-K supply-chain disruption disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget event:MKT_COVID_SUPPLY_2020 .
+
+[] a owl:Axiom ;
+    dcterms:source "JPMorgan Chase FY2024 Form 10-K (AI/ML models for fraud detection, trading, and risk management)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:JPM ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "Amazon.com & Walmart FY2024 Form 10-K (Item 1 Competition: retail, e-commerce, grocery)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget co:WMT .
+
+[] a owl:Axiom ;
+    dcterms:source "TSMC FY2024 Form 20-F (fab sites in Taiwan, Arizona US, Kumamoto Japan)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:TSMC ;
+    owl:annotatedTarget region:Japan .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "Federal Reserve FOMC 2022–2023 tightening cycle & company FY2024 10-K interest-rate sensitivity disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:AMZN ;
+    owl:annotatedTarget event:MKT_FED_RATE_HIKES_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:AAPL .
+
+[] a owl:Axiom ;
+    dcterms:source "Tesla AI/FSD hardware disclosures & TSMC automotive foundry disclosures (HW4/AI4 fabrication)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:TSLA ;
+    owl:annotatedTarget co:TSMC .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (digital media streaming, smart-home devices, services)"^^xsd:string ;
+    owl:annotatedProperty spectre:isCompetitorOf ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget co:AMZN .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:AMD .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD & Meta public disclosures (Meta AI inference and datacenter deployment of AMD Instinct MI300X & EPYC)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget co:AMD .
+
+[] a owl:Axiom ;
+    dcterms:source "Walmart FY2025 Form 10-K (AI inventory forecasting and generative AI shopping assistants)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 cross-sector risk comparison (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_US_BLUECHIP ;
+    owl:annotatedTarget stock:BA .
+
+[] a owl:Axiom ;
+    dcterms:source "Alphabet FY2024 Form 10-K (global search, YouTube, and Cloud operations)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:GOOGL ;
+    owl:annotatedTarget region:Global .
+
+[] a owl:Axiom ;
+    dcterms:source "Walmart Inc. FY2025 Form 10-K Item 1A (macroeconomic conditions, inflation, and interest rates)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:WMT ;
+    owl:annotatedTarget risk:RISK_INTEREST_RATE .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (in-house Apple Silicon M-series and A-series SoC design)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget tech:TECH_SEMICON .
+
+[] a owl:Axiom ;
+    dcterms:source "Johnson & Johnson and Pfizer FY2024 Form 10-K Item 1 (Government Regulation)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:JNJ ;
+    owl:annotatedTarget reg:REG_FDA .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:AAPL .
+
+[] a owl:Axiom ;
+    dcterms:source "Intel Corporation FY2024 Form 10-K (majority-owned consolidated subsidiary)"^^xsd:string ;
+    owl:annotatedProperty spectre:isSubsidiaryOf ;
+    owl:annotatedSource co:MOBILEYE ;
+    owl:annotatedTarget co:INTC .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD FY2024 Form 10-K (Instinct MI300 AI accelerators and ROCm software stack)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:META ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "BIS Oct 2022 semiconductor export control interim final rule & company FY2024 10-K/20-F disclosures"^^xsd:string ;
+    owl:annotatedProperty spectre:affectedByMarketEvent ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget event:MKT_US_CHINA_SANCTIONS_2022 .
+
+[] a owl:Axiom ;
+    dcterms:source "AMD Form 10-K / datacenter memory supply disclosures (HBM/GDDR memory supplied by Samsung Electronics)"^^xsd:string ;
+    owl:annotatedProperty spectre:dependsOnSupplier ;
+    owl:annotatedSource co:AMD ;
+    owl:annotatedTarget co:SAMSUNG .
+
+[] a owl:Axiom ;
+    dcterms:source "Microsoft FY2024 Form 10-K (global Azure datacenter regions)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:MSFT ;
+    owl:annotatedTarget region:European_Union .
+
+[] a owl:Axiom ;
+    dcterms:source "Apple Inc. FY2024 Form 10-K (Apple Intelligence on-device and Private Cloud Compute AI)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:AAPL ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K (geographic revenue & Taiwan manufacturing concentration)"^^xsd:string ;
+    owl:annotatedProperty spectre:operatesIn ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget region:East_Asia .
+
+[] a owl:Axiom ;
+    dcterms:source "SPECTRE analytical model portfolio constructed for CQ14 correlated supply-chain risk clustering (non-investment illustrative grouping)"^^xsd:string ;
+    owl:annotatedProperty spectre:includesStock ;
+    owl:annotatedSource portfolio:PORTFOLIO_AI_INFRA ;
+    owl:annotatedTarget stock:GOOGL .
+
+[] a owl:Axiom ;
+    dcterms:source "SEC EDGAR registrant filings (Form 10-K and Form 20-F)"^^xsd:string ;
+    owl:annotatedProperty spectre:regulatedBy ;
+    owl:annotatedSource co:BA ;
+    owl:annotatedTarget reg:REG_SEC .
+
+[] a owl:Axiom ;
+    dcterms:source "NVIDIA FY2025 Form 10-K Item 1A (CoWoS advanced packaging and foundry supply constraints)"^^xsd:string ;
+    owl:annotatedProperty spectre:isExposedToRisk ;
+    owl:annotatedSource co:NVDA ;
+    owl:annotatedTarget risk:RISK_SEMICONDUCTOR_SHORTAGE .
+
+[] a owl:Axiom ;
+    dcterms:source "Samsung Electronics Annual Report (Galaxy AI and on-device ML capabilities)"^^xsd:string ;
+    owl:annotatedProperty spectre:usesTechnology ;
+    owl:annotatedSource co:SAMSUNG ;
+    owl:annotatedTarget tech:TECH_AI_ML .
+

@@ -1,0 +1,509 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix spectre: <http://spectre.kg/ontology#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+# ============================================================
+# SPECTRE Ontology — T-Box (v1.1)
+# Stock & Portfolio Exposure, Connections, Threat Reasoning Engine
+# AI-3001 | KRR | Team krr-36-spectre
+# ============================================================
+# Independent Iteration 2 improvements over v1.0:
+#   1. Added second owl:propertyChainAxiom on isIndirectlyExposedToRisk
+#      for subsidiary risk inheritance (isSubsidiaryOf o isExposedToRisk).
+#   2. Removed overly narrow rdfs:domain spectre:CorporateEvent from
+#      spectre:eventDate and spectre:eventDescription so MarketEvent
+#      instances are not spuriously typed as CorporateEvent under OWL2-RL
+#      (domain validation is enforced via SHACL in spectre_shapes.ttl).
+#   3. Declared dcterms:source as an owl:AnnotationProperty for edge-level
+#      provenance on owl:Axiom annotations (Protégé + GraphDB OWL2-RL safe).
+#   4. Preserved all 22 classes, 22 object properties, and 23 datatype
+#      properties from v1.0 for 100% backward compatibility.
+# ============================================================
+
+<http://spectre.kg/ontology>
+    a owl:Ontology ;
+    dc:title "SPECTRE Financial Knowledge Graph Ontology" ;
+    dc:description "OWL 2 RL ontology for representing companies, financial entities, supply chains, risks, corporate/market events, portfolios, and regulatory oversight for multi-hop and hybrid risk reasoning." ;
+    dc:creator "Hammad Ullah Khan (24i-2539), M. Sameer Saadi (24i-2615)" ;
+    dcterms:modified "2026-11-22"^^xsd:date ;
+    owl:versionInfo "1.1" .
+
+dcterms:source
+    a owl:AnnotationProperty ;
+    rdfs:label "source" ;
+    rdfs:comment "Provenance reference (SEC filing, official report, or dataset) supporting an assertion or axiom." .
+
+# ============================================================
+# CLASSES (T-Box) — 13 top-level classes + 9 subclasses = 22
+# ============================================================
+
+spectre:Company
+    a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:comment "A publicly traded or privately held corporate entity." .
+
+spectre:Stock
+    a owl:Class ;
+    rdfs:label "Stock" ;
+    rdfs:comment "A tradable equity instrument associated with a company." .
+
+spectre:Sector
+    a owl:Class ;
+    rdfs:label "Sector" ;
+    rdfs:comment "A broad economic classification grouping related industries (e.g., Technology, Energy)." .
+
+spectre:Industry
+    a owl:Class ;
+    rdfs:label "Industry" ;
+    rdfs:comment "A more specific business classification within a sector (e.g., Semiconductors within Technology)." .
+
+spectre:FinancialRisk
+    a owl:Class ;
+    rdfs:label "Financial Risk" ;
+    rdfs:comment "A threat or uncertainty that may negatively affect the financial performance or valuation of an entity." .
+
+spectre:FinancialMetric
+    a owl:Class ;
+    rdfs:label "Financial Metric" ;
+    rdfs:comment "A quantitative measure of a company's financial condition or performance (e.g., revenue, net income)." .
+
+spectre:CorporateEvent
+    a owl:Class ;
+    rdfs:label "Corporate Event" ;
+    rdfs:comment "A significant business event affecting a company such as a merger, acquisition, restructuring, or earnings announcement." .
+
+spectre:MarketEvent
+    a owl:Class ;
+    rdfs:label "Market Event" ;
+    rdfs:comment "A macro-level financial market event such as a rate hike, trade sanction, or supply disruption." .
+
+spectre:Executive
+    a owl:Class ;
+    rdfs:label "Executive" ;
+    rdfs:comment "A senior officer or director of a company (e.g., CEO, CFO, Board Member)." .
+
+spectre:GeographicRegion
+    a owl:Class ;
+    rdfs:label "Geographic Region" ;
+    rdfs:comment "A country, region, or market in which a company operates or has exposure." .
+
+spectre:Technology
+    a owl:Class ;
+    rdfs:label "Technology" ;
+    rdfs:comment "A specific technology, product, or platform that a company develops, uses, or depends on." .
+
+spectre:Portfolio
+    a owl:Class ;
+    rdfs:label "Portfolio" ;
+    rdfs:comment "A collection of financial assets held by an investor or analytical model fund." .
+
+spectre:RegulatoryBody
+    a owl:Class ;
+    rdfs:label "Regulatory Body" ;
+    rdfs:comment "A government or quasi-government authority that regulates financial markets or specific industries." .
+
+# ============================================================
+# SUBCLASSES (9 subclasses)
+# ============================================================
+
+spectre:SupplyChainRisk
+    a owl:Class ;
+    rdfs:subClassOf spectre:FinancialRisk ;
+    rdfs:label "Supply Chain Risk" ;
+    rdfs:comment "Risk arising from dependencies on suppliers or supply-chain disruptions." .
+
+spectre:GeopoliticalRisk
+    a owl:Class ;
+    rdfs:subClassOf spectre:FinancialRisk ;
+    rdfs:label "Geopolitical Risk" ;
+    rdfs:comment "Risk arising from political events, trade sanctions, or cross-border instability." .
+
+spectre:LiquidityRisk
+    a owl:Class ;
+    rdfs:subClassOf spectre:FinancialRisk ;
+    rdfs:label "Liquidity Risk" ;
+    rdfs:comment "Risk that an entity cannot meet its short-term financial obligations." .
+
+spectre:CreditRisk
+    a owl:Class ;
+    rdfs:subClassOf spectre:FinancialRisk ;
+    rdfs:label "Credit Risk" ;
+    rdfs:comment "Risk that a counterparty will default on a financial obligation." .
+
+spectre:Merger
+    a owl:Class ;
+    rdfs:subClassOf spectre:CorporateEvent ;
+    rdfs:label "Merger" ;
+    rdfs:comment "A corporate event where two companies combine to form a single entity." .
+
+spectre:Acquisition
+    a owl:Class ;
+    rdfs:subClassOf spectre:CorporateEvent ;
+    rdfs:label "Acquisition" ;
+    rdfs:comment "A corporate event where one company purchases another." .
+
+spectre:EarningsReport
+    a owl:Class ;
+    rdfs:subClassOf spectre:CorporateEvent ;
+    rdfs:label "Earnings Report" ;
+    rdfs:comment "A quarterly or annual financial results announcement by a company." .
+
+spectre:CEO
+    a owl:Class ;
+    rdfs:subClassOf spectre:Executive ;
+    rdfs:label "CEO" ;
+    rdfs:comment "Chief Executive Officer of a company." .
+
+spectre:CFO
+    a owl:Class ;
+    rdfs:subClassOf spectre:Executive ;
+    rdfs:label "CFO" ;
+    rdfs:comment "Chief Financial Officer of a company." .
+
+# ============================================================
+# OBJECT PROPERTIES (22 object properties)
+# ============================================================
+
+spectre:isListedAs
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Stock ;
+    rdfs:label "is listed as" ;
+    rdfs:comment "Links a company to its traded stock instrument." .
+
+spectre:belongsToSector
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Sector ;
+    rdfs:label "belongs to sector" ;
+    rdfs:comment "Associates a company with its primary economic sector." .
+
+spectre:belongsToIndustry
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Industry ;
+    rdfs:label "belongs to industry" ;
+    rdfs:comment "Associates a company with its specific industry classification." .
+
+spectre:isSubsidiaryOf
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Company ;
+    rdfs:label "is subsidiary of" ;
+    rdfs:comment "Indicates that one company is a subsidiary of another." .
+
+spectre:hasParentCompany
+    a owl:ObjectProperty ;
+    owl:inverseOf spectre:isSubsidiaryOf ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Company ;
+    rdfs:label "has parent company" ;
+    rdfs:comment "Inverse of isSubsidiaryOf — links a parent company to its subsidiary." .
+
+spectre:isCompetitorOf
+    a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Company ;
+    rdfs:label "is competitor of" ;
+    rdfs:comment "Symmetric relationship indicating two companies compete in the same market." .
+
+spectre:isSupplierOf
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Company ;
+    rdfs:label "is supplier of" ;
+    rdfs:comment "Indicates that one company supplies goods or services to another." .
+
+spectre:dependsOnSupplier
+    a owl:ObjectProperty ;
+    owl:inverseOf spectre:isSupplierOf ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Company ;
+    rdfs:label "depends on supplier" ;
+    rdfs:comment "Inverse of isSupplierOf — indicates a company depends on a supplier." .
+
+spectre:isExposedToRisk
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:FinancialRisk ;
+    rdfs:label "is exposed to risk" ;
+    rdfs:comment "States that a company has direct exposure to a financial risk." .
+
+spectre:isIndirectlyExposedToRisk
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:FinancialRisk ;
+    rdfs:label "is indirectly exposed to risk" ;
+    owl:propertyChainAxiom ( spectre:dependsOnSupplier spectre:isExposedToRisk ) ;
+    owl:propertyChainAxiom ( spectre:isSubsidiaryOf spectre:isExposedToRisk ) ;
+    rdfs:comment "Inferred property: a company is indirectly exposed to a risk via a supplier (dependsOnSupplier o isExposedToRisk) or parent company (isSubsidiaryOf o isExposedToRisk)." .
+
+spectre:hasFinancialMetric
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:FinancialMetric ;
+    rdfs:label "has financial metric" ;
+    rdfs:comment "Associates a company with a specific quantitative financial metric." .
+
+spectre:experiencedEvent
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:CorporateEvent ;
+    rdfs:label "experienced event" ;
+    rdfs:comment "Links a company to a corporate event it was party to." .
+
+spectre:affectedByMarketEvent
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:MarketEvent ;
+    rdfs:label "affected by market event" ;
+    rdfs:comment "Links a company to a macro-market event that affected it." .
+
+spectre:hasExecutive
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Executive ;
+    rdfs:label "has executive" ;
+    rdfs:comment "Associates a company with one of its senior officers." .
+
+spectre:operatesIn
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:GeographicRegion ;
+    rdfs:label "operates in" ;
+    rdfs:comment "States that a company operates or has significant business in a geographic region." .
+
+spectre:usesTechnology
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:Technology ;
+    rdfs:label "uses technology" ;
+    rdfs:comment "States that a company uses or depends on a specific technology or platform." .
+
+spectre:riskAffectsSector
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:FinancialRisk ;
+    rdfs:range spectre:Sector ;
+    rdfs:label "risk affects sector" ;
+    rdfs:comment "Indicates that a financial risk broadly affects companies within a sector." .
+
+spectre:riskAffectsRegion
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:FinancialRisk ;
+    rdfs:range spectre:GeographicRegion ;
+    rdfs:label "risk affects region" ;
+    rdfs:comment "Indicates a risk is associated with a particular geographic region." .
+
+spectre:triggeredBy
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:FinancialRisk ;
+    rdfs:range spectre:MarketEvent ;
+    rdfs:label "triggered by" ;
+    rdfs:comment "Links a financial risk to the market event that triggered or amplified it." .
+
+spectre:includesStock
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Portfolio ;
+    rdfs:range spectre:Stock ;
+    rdfs:label "includes stock" ;
+    rdfs:comment "States that a portfolio holds a particular stock." .
+
+spectre:regulatedBy
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range spectre:RegulatoryBody ;
+    rdfs:label "regulated by" ;
+    rdfs:comment "Links a company to the regulatory authority that oversees it." .
+
+spectre:industryBelongsToSector
+    a owl:ObjectProperty ;
+    rdfs:domain spectre:Industry ;
+    rdfs:range spectre:Sector ;
+    rdfs:label "industry belongs to sector" ;
+    rdfs:comment "Associates an industry classification with its parent sector." .
+
+# ============================================================
+# DATATYPE PROPERTIES (23 datatype properties)
+# ============================================================
+
+spectre:tickerSymbol
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Stock ;
+    rdfs:range xsd:string ;
+    rdfs:label "ticker symbol" ;
+    rdfs:comment "The official stock exchange ticker symbol (e.g., AAPL, MSFT)." .
+
+spectre:companyName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:string ;
+    rdfs:label "company name" ;
+    rdfs:comment "The official registered name of the company." .
+
+spectre:cik
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:string ;
+    rdfs:label "CIK" ;
+    rdfs:comment "SEC Central Index Key — unique identifier for SEC filers." .
+
+spectre:isin
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Stock ;
+    rdfs:range xsd:string ;
+    rdfs:label "ISIN" ;
+    rdfs:comment "International Securities Identification Number." .
+
+spectre:metricName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "metric name" ;
+    rdfs:comment "The name of the financial metric (e.g., 'Revenue', 'NetIncome')." .
+
+spectre:metricValue
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialMetric ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "metric value" ;
+    rdfs:comment "The numerical value of the financial metric." .
+
+spectre:metricUnit
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "metric unit" ;
+    rdfs:comment "Unit of the metric value (e.g., 'USD', 'TWD', 'shares')." .
+
+spectre:fiscalYear
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialMetric ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "fiscal year" ;
+    rdfs:comment "The fiscal year for which this metric applies." .
+
+spectre:stockPrice
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Stock ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "stock price" ;
+    rdfs:comment "The closing stock price on the reference date." .
+
+spectre:priceDate
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Stock ;
+    rdfs:range xsd:date ;
+    rdfs:label "price date" ;
+    rdfs:comment "The trading date for which the stock price is recorded." .
+
+spectre:marketCap
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "market capitalization" ;
+    rdfs:comment "The total market value of a company's outstanding shares (in USD)." .
+
+spectre:foundedYear
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "founded year" ;
+    rdfs:comment "The year the company was founded." .
+
+spectre:headquartersCountry
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:string ;
+    rdfs:label "headquarters country" ;
+    rdfs:comment "The country where the company is headquartered." .
+
+spectre:riskDescription
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialRisk ;
+    rdfs:range xsd:string ;
+    rdfs:label "risk description" ;
+    rdfs:comment "A textual description of the nature of the financial risk." .
+
+spectre:riskSeverity
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:FinancialRisk ;
+    rdfs:range xsd:string ;
+    rdfs:label "risk severity" ;
+    rdfs:comment "Severity level of the risk: 'low', 'medium', 'high', or 'critical'." .
+
+spectre:eventDate
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "event date" ;
+    rdfs:comment "The date on which a CorporateEvent or MarketEvent occurred or was announced (domain validated via SHACL)." .
+
+spectre:eventDescription
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "event description" ;
+    rdfs:comment "A brief description of a CorporateEvent or MarketEvent (domain validated via SHACL)." .
+
+spectre:executiveName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Executive ;
+    rdfs:range xsd:string ;
+    rdfs:label "executive name" ;
+    rdfs:comment "Full name of the executive." .
+
+spectre:executiveRole
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Executive ;
+    rdfs:range xsd:string ;
+    rdfs:label "executive role" ;
+    rdfs:comment "The executive's title or role at the company (e.g., 'CEO', 'CFO')." .
+
+spectre:sectorName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Sector ;
+    rdfs:range xsd:string ;
+    rdfs:label "sector name" .
+
+spectre:industryName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Industry ;
+    rdfs:range xsd:string ;
+    rdfs:label "industry name" .
+
+spectre:regionName
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:GeographicRegion ;
+    rdfs:range xsd:string ;
+    rdfs:label "region name" .
+
+spectre:wikidataID
+    a owl:DatatypeProperty ;
+    rdfs:domain spectre:Company ;
+    rdfs:range xsd:string ;
+    rdfs:label "Wikidata ID" ;
+    rdfs:comment "The Wikidata entity Q-identifier for this company." .
+
+# ============================================================
+# DISJOINTNESS CONSTRAINTS (OWL 2 RL compatible)
+# ============================================================
+
+spectre:Company       owl:disjointWith spectre:FinancialRisk .
+spectre:Sector        owl:disjointWith spectre:Industry .
+spectre:Company       owl:disjointWith spectre:Stock .
+spectre:CorporateEvent owl:disjointWith spectre:MarketEvent .
+
+# ============================================================
+# DOCUMENTED SYMBOLIC RULES (OWL2-RL + SPARQL CONSTRUCT Layer)
+# ============================================================
+
+<http://spectre.kg/ontology>
+    rdfs:comment "Rule R1 (OWL2-RL Property Chain — Supply Chain Risk Propagation): dependsOnSupplier(?a, ?b) ^ isExposedToRisk(?b, ?r) -> isIndirectlyExposedToRisk(?a, ?r)." ;
+    rdfs:comment "Rule R2 (OWL2-RL Property Chain — Subsidiary Risk Inheritance): isSubsidiaryOf(?a, ?p) ^ isExposedToRisk(?p, ?r) -> isIndirectlyExposedToRisk(?a, ?r)." ;
+    rdfs:comment "Rule R3 (OWL2-RL Symmetric Property): isCompetitorOf(?a, ?b) -> isCompetitorOf(?b, ?a)." ;
+    rdfs:comment "Rule R4 (OWL2-RL Inverse Properties): dependsOnSupplier(?a, ?b) <-> isSupplierOf(?b, ?a); isSubsidiaryOf(?a, ?p) <-> hasParentCompany(?p, ?a)." ;
+    rdfs:comment "Rule R5 (Domain Rule — Sector Risk Exposure): belongsToSector(?c, ?s) ^ riskAffectsSector(?r, ?s) -> isIndirectlyExposedToRisk(?c, ?r) [materialized in symbolic layer with explicit rule provenance]." ;
+    rdfs:comment "Rule R6 (Domain Rule — Competitor Risk Pressure): isCompetitorOf(?a, ?b) ^ isExposedToRisk(?b, ?r) -> isIndirectlyExposedToRisk(?a, ?r) [scoped to high-severity risks in symbolic layer with rule provenance]." .
