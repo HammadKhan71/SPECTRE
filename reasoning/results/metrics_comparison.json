@@ -1,0 +1,180 @@
+{
+  "subgraph_stats": {
+    "num_entities": 98,
+    "num_relations": 16,
+    "num_triples": 363,
+    "target_relations": [
+      "dependsOnSupplier",
+      "isCompetitorOf",
+      "isExposedToRisk",
+      "usesTechnology"
+    ],
+    "target_edge_count": 134,
+    "excluded": [
+      "rdfs:Literal values",
+      "spectre:FinancialMetric nodes",
+      "owl:Axiom blank nodes"
+    ],
+    "counts_by_relation": {
+      "affectedByMarketEvent": 19,
+      "belongsToIndustry": 26,
+      "belongsToSector": 26,
+      "dependsOnSupplier": 35,
+      "experiencedEvent": 7,
+      "hasExecutive": 12,
+      "industryBelongsToSector": 11,
+      "isCompetitorOf": 22,
+      "isExposedToRisk": 45,
+      "isSubsidiaryOf": 6,
+      "operatesIn": 50,
+      "regulatedBy": 37,
+      "riskAffectsRegion": 13,
+      "riskAffectsSector": 17,
+      "triggeredBy": 5,
+      "usesTechnology": 32
+    }
+  },
+  "protocol": {
+    "cv_folds": 5,
+    "seeds": [
+      42,
+      101,
+      2026
+    ],
+    "total_evaluations_per_method": 15,
+    "ranking_mode": "filtered (head + tail, realistic tie-breaking)",
+    "embedding_dim": 32,
+    "num_epochs": 120,
+    "device": "cpu"
+  },
+  "best_kge_model": "RotatE",
+  "results": {
+    "Baseline_Random": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.0618,
+          "std": 0.0157
+        },
+        "hits_at_1": {
+          "mean": 0.0187,
+          "std": 0.014
+        },
+        "hits_at_3": {
+          "mean": 0.0387,
+          "std": 0.0199
+        },
+        "hits_at_10": {
+          "mean": 0.1062,
+          "std": 0.0339
+        }
+      }
+    },
+    "Baseline_Popularity": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.4801,
+          "std": 0.0401
+        },
+        "hits_at_1": {
+          "mean": 0.3001,
+          "std": 0.0541
+        },
+        "hits_at_3": {
+          "mean": 0.5599,
+          "std": 0.0548
+        },
+        "hits_at_10": {
+          "mean": 0.835,
+          "std": 0.0454
+        }
+      }
+    },
+    "Baseline_CommonNeighbours": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.2908,
+          "std": 0.0408
+        },
+        "hits_at_1": {
+          "mean": 0.1388,
+          "std": 0.0583
+        },
+        "hits_at_3": {
+          "mean": 0.3167,
+          "std": 0.0451
+        },
+        "hits_at_10": {
+          "mean": 0.6853,
+          "std": 0.0456
+        }
+      }
+    },
+    "TransE": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.5429,
+          "std": 0.0931
+        },
+        "hits_at_1": {
+          "mean": 0.3535,
+          "std": 0.1238
+        },
+        "hits_at_3": {
+          "mean": 0.6639,
+          "std": 0.0929
+        },
+        "hits_at_10": {
+          "mean": 0.9121,
+          "std": 0.0596
+        }
+      }
+    },
+    "ComplEx": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.1717,
+          "std": 0.0616
+        },
+        "hits_at_1": {
+          "mean": 0.0579,
+          "std": 0.0519
+        },
+        "hits_at_3": {
+          "mean": 0.1673,
+          "std": 0.0843
+        },
+        "hits_at_10": {
+          "mean": 0.4295,
+          "std": 0.1011
+        }
+      }
+    },
+    "RotatE": {
+      "num_eval_folds": 15,
+      "metrics": {
+        "mrr": {
+          "mean": 0.6803,
+          "std": 0.0485
+        },
+        "hits_at_1": {
+          "mean": 0.5135,
+          "std": 0.0597
+        },
+        "hits_at_3": {
+          "mean": 0.8219,
+          "std": 0.0714
+        },
+        "hits_at_10": {
+          "mean": 0.9638,
+          "std": 0.0344
+        }
+      }
+    }
+  },
+  "small_data_caveat": "The entity-entity subgraph has only 98 entities and 363 triples (134 edges across the 4 target relations). In this small-data regime, embedding rankings exhibit high fold-to-fold variance and can be rivaled by simple structural baselines (Popularity / Common Neighbours). Therefore, SPECTRE never treats embedding outputs as confirmed facts; they are ontology-type-filtered, deduplicated against symbolic OWL2-RL inferences, and surfaced strictly as scored PREDICTED hypotheses."
+}
