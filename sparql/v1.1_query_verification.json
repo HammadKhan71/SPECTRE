@@ -1,0 +1,808 @@
+{
+  "explicit_triples": 2923,
+  "inferred_triples": 3039,
+  "query_count": 17,
+  "results": {
+    "CQ1": {
+      "explicit_rows": 106,
+      "inferred_rows": 106,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Samsung Electronics Co., Ltd.",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Samsung Electronics Co., Ltd.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Patent Litigation Risk",
+          "severity": "medium"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "linkType": "dependsOnSupplier",
+          "viaEntityName": "Intel Corporation",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        }
+      ]
+    },
+    "CQ2": {
+      "explicit_rows": 229,
+      "inferred_rows": 229,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Amazon.com, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Amazon.com, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Patent Litigation Risk"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Amazon.com, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Meta Platforms, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Meta Platforms, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Patent Litigation Risk"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Meta Platforms, Inc.",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Microsoft Corporation",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Microsoft Corporation",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "Patent Litigation Risk"
+        }
+      ]
+    },
+    "CQ3": {
+      "explicit_rows": 33,
+      "inferred_rows": 33,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "executiveName": "Andy Jassy",
+          "executiveRole": "CEO",
+          "companyName": "Amazon.com, Inc.",
+          "riskLabel": "Rising Interest Rate Risk",
+          "marketEventLabel": "Federal Reserve Rate Hikes 2022-2023",
+          "eventDate": "2022-03-16"
+        },
+        {
+          "executiveName": "Andy Jassy",
+          "executiveRole": "CEO",
+          "companyName": "Amazon.com, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "marketEventLabel": "COVID-19 Global Supply Chain Disruption",
+          "eventDate": "2020-03-11"
+        },
+        {
+          "executiveName": "Andy Jassy",
+          "executiveRole": "CEO",
+          "companyName": "Amazon.com, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "marketEventLabel": "CHIPS and Science Act 2022",
+          "eventDate": "2022-08-09"
+        },
+        {
+          "executiveName": "Andy Jassy",
+          "executiveRole": "CEO",
+          "companyName": "Amazon.com, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "marketEventLabel": "US China Chip Export Restrictions",
+          "eventDate": "2022-10-07"
+        },
+        {
+          "executiveName": "Brian Moynihan",
+          "executiveRole": "CEO",
+          "companyName": "Bank of America Corporation",
+          "riskLabel": "Rising Interest Rate Risk",
+          "marketEventLabel": "Federal Reserve Rate Hikes 2022-2023",
+          "eventDate": "2022-03-16"
+        },
+        {
+          "executiveName": "C.C. Wei",
+          "executiveRole": "CEO",
+          "companyName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "marketEventLabel": "US China Chip Export Restrictions",
+          "eventDate": "2022-10-07"
+        },
+        {
+          "executiveName": "C.C. Wei",
+          "executiveRole": "CEO",
+          "companyName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "marketEventLabel": "COVID-19 Global Supply Chain Disruption",
+          "eventDate": "2020-03-11"
+        },
+        {
+          "executiveName": "C.C. Wei",
+          "executiveRole": "CEO",
+          "companyName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "marketEventLabel": "CHIPS and Science Act 2022",
+          "eventDate": "2022-08-09"
+        }
+      ]
+    },
+    "CQ4": {
+      "explicit_rows": 13,
+      "inferred_rows": 20,
+      "inference_delta": 7,
+      "sample_rows": [
+        {
+          "companyName": "Alphabet Inc.",
+          "techLabel": "Artificial Intelligence / Machine Learning"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "techLabel": "Cloud Computing"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "techLabel": "Artificial Intelligence / Machine Learning"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "techLabel": "Cloud Computing"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "techLabel": "5G Wireless Technology"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "techLabel": "Advanced Semiconductors"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "techLabel": "Artificial Intelligence / Machine Learning"
+        },
+        {
+          "companyName": "JPMorgan Chase & Co.",
+          "techLabel": "Artificial Intelligence / Machine Learning"
+        }
+      ]
+    },
+    "CQ5": {
+      "explicit_rows": 13,
+      "inferred_rows": 13,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "shortestHops": "1",
+          "examplePath": "Advanced Micro Devices, Inc. -> TSMC"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "shortestHops": "1",
+          "examplePath": "Alphabet Inc. -> TSMC"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "shortestHops": "1",
+          "examplePath": "Amazon.com, Inc. -> TSMC"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "shortestHops": "1",
+          "examplePath": "Apple Inc. -> TSMC"
+        },
+        {
+          "companyName": "Intel Corporation",
+          "shortestHops": "1",
+          "examplePath": "Intel Corporation -> TSMC"
+        },
+        {
+          "companyName": "Meta Platforms, Inc.",
+          "shortestHops": "1",
+          "examplePath": "Meta Platforms, Inc. -> TSMC"
+        },
+        {
+          "companyName": "Microsoft Corporation",
+          "shortestHops": "1",
+          "examplePath": "Microsoft Corporation -> TSMC"
+        },
+        {
+          "companyName": "NVIDIA Corporation",
+          "shortestHops": "1",
+          "examplePath": "NVIDIA Corporation -> TSMC"
+        }
+      ]
+    },
+    "CQ6": {
+      "explicit_rows": 0,
+      "inferred_rows": 11,
+      "inference_delta": 11,
+      "sample_rows": [
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "GE Aerospace",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Intel Corporation",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Meta Platforms, Inc.",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Microsoft Corporation",
+          "riskLabel": "China-US Geopolitical Tensions"
+        }
+      ]
+    },
+    "CQ7": {
+      "explicit_rows": 25,
+      "inferred_rows": 52,
+      "inference_delta": 27,
+      "sample_rows": [
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "competitorName": "Intel Corporation",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "competitorName": "Intel Corporation",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "competitorName": "NVIDIA Corporation",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "competitorName": "NVIDIA Corporation",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "competitorName": "Amazon.com, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "competitorName": "Apple Inc.",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "competitorName": "Meta Platforms, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "competitorName": "NVIDIA Corporation",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        }
+      ]
+    },
+    "CQ8": {
+      "explicit_rows": 79,
+      "inferred_rows": 79,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "companyName": "Alphabet Inc.",
+          "sectorName": "Communication Services",
+          "riskLabel": "AI Regulatory Uncertainty",
+          "hasDirectExposure": "true"
+        },
+        {
+          "companyName": "Instagram, LLC",
+          "sectorName": "Communication Services",
+          "riskLabel": "AI Regulatory Uncertainty",
+          "hasDirectExposure": "false"
+        },
+        {
+          "companyName": "Meta Platforms, Inc.",
+          "sectorName": "Communication Services",
+          "riskLabel": "AI Regulatory Uncertainty",
+          "hasDirectExposure": "true"
+        },
+        {
+          "companyName": "YouTube, LLC",
+          "sectorName": "Communication Services",
+          "riskLabel": "AI Regulatory Uncertainty",
+          "hasDirectExposure": "false"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "hasDirectExposure": "false"
+        },
+        {
+          "companyName": "Tesla, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "hasDirectExposure": "true"
+        },
+        {
+          "companyName": "Whole Foods Market, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "hasDirectExposure": "false"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "Rising Interest Rate Risk",
+          "hasDirectExposure": "true"
+        }
+      ]
+    },
+    "CQ9": {
+      "explicit_rows": 20,
+      "inferred_rows": 26,
+      "inference_delta": 6,
+      "sample_rows": [
+        {
+          "companyName": "Amazon.com, Inc.",
+          "totalExposures": "5"
+        },
+        {
+          "companyName": "JPMorgan Chase & Co.",
+          "totalExposures": "5"
+        },
+        {
+          "companyName": "Microsoft Corporation",
+          "totalExposures": "5"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "totalExposures": "4"
+        },
+        {
+          "companyName": "Apple Inc.",
+          "totalExposures": "4"
+        },
+        {
+          "companyName": "GE Aerospace",
+          "totalExposures": "4"
+        },
+        {
+          "companyName": "Meta Platforms, Inc.",
+          "totalExposures": "4"
+        },
+        {
+          "companyName": "NVIDIA Corporation",
+          "totalExposures": "4"
+        }
+      ]
+    },
+    "CQ10": {
+      "explicit_rows": 2,
+      "inferred_rows": 2,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "exposureGroup": "Exposed (Direct or Indirect)",
+          "companyCount": "13",
+          "avgMarketCapUSD": "1995168730820.923076923076923"
+        },
+        {
+          "exposureGroup": "Unexposed",
+          "companyCount": "6",
+          "avgMarketCapUSD": "543982720341.3333333333333333"
+        }
+      ]
+    },
+    "CQ11": {
+      "explicit_rows": 21,
+      "inferred_rows": 21,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "companyName": "Alphabet Inc.",
+          "sectorName": "Communication Services",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Meta Platforms, Inc.",
+          "sectorName": "Communication Services",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Tesla, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "China-US Geopolitical Tensions",
+          "severity": "high"
+        },
+        {
+          "companyName": "Tesla, Inc.",
+          "sectorName": "Consumer Cyclical",
+          "riskLabel": "Semiconductor Supply Shortage",
+          "severity": "high"
+        },
+        {
+          "companyName": "Chevron Corporation",
+          "sectorName": "Energy",
+          "riskLabel": "Energy Price Volatility",
+          "severity": "high"
+        },
+        {
+          "companyName": "ExxonMobil Holdings Corporation",
+          "sectorName": "Energy",
+          "riskLabel": "Energy Price Volatility",
+          "severity": "high"
+        },
+        {
+          "companyName": "GE Aerospace",
+          "sectorName": "Industrials",
+          "riskLabel": "Energy Price Volatility",
+          "severity": "high"
+        }
+      ]
+    },
+    "CQ12": {
+      "explicit_rows": 15,
+      "inferred_rows": 15,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Microsoft Corporation",
+          "sharedSuppliers": "5",
+          "sharedTechs": "2"
+        },
+        {
+          "company1Name": "Amazon.com, Inc.",
+          "company2Name": "Meta Platforms, Inc.",
+          "sharedSuppliers": "4",
+          "sharedTechs": "2"
+        },
+        {
+          "company1Name": "Alphabet Inc.",
+          "company2Name": "Tesla, Inc.",
+          "sharedSuppliers": "4",
+          "sharedTechs": "1"
+        },
+        {
+          "company1Name": "Amazon.com, Inc.",
+          "company2Name": "Tesla, Inc.",
+          "sharedSuppliers": "4",
+          "sharedTechs": "1"
+        },
+        {
+          "company1Name": "Microsoft Corporation",
+          "company2Name": "Tesla, Inc.",
+          "sharedSuppliers": "4",
+          "sharedTechs": "1"
+        },
+        {
+          "company1Name": "Meta Platforms, Inc.",
+          "company2Name": "Tesla, Inc.",
+          "sharedSuppliers": "3",
+          "sharedTechs": "1"
+        },
+        {
+          "company1Name": "Advanced Micro Devices, Inc.",
+          "company2Name": "Apple Inc.",
+          "sharedSuppliers": "2",
+          "sharedTechs": "2"
+        },
+        {
+          "company1Name": "Apple Inc.",
+          "company2Name": "NVIDIA Corporation",
+          "sharedSuppliers": "2",
+          "sharedTechs": "2"
+        }
+      ]
+    },
+    "CQ13": {
+      "explicit_rows": 60,
+      "inferred_rows": 60,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "eventKind": "MarketEvent",
+          "eventDate": "2020-03-11",
+          "eventDesc": "Pandemic caused massive disruptions to global supply chains.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "eventKind": "MarketEvent",
+          "eventDate": "2022-08-09",
+          "eventDesc": "US $52B subsidy program to boost domestic semiconductor manufacturing.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "eventKind": "MarketEvent",
+          "eventDate": "2022-10-07",
+          "eventDesc": "US imposed restrictions on exporting advanced semiconductors to China.",
+          "relatedRisk": "China-US Geopolitical Tensions"
+        },
+        {
+          "companyName": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "eventKind": "MarketEvent",
+          "eventDate": "2022-10-07",
+          "eventDesc": "US imposed restrictions on exporting advanced semiconductors to China.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "ticker": "GOOGL",
+          "eventKind": "MarketEvent",
+          "eventDate": "2020-03-11",
+          "eventDesc": "Pandemic caused massive disruptions to global supply chains.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "ticker": "GOOGL",
+          "eventKind": "MarketEvent",
+          "eventDate": "2022-08-09",
+          "eventDesc": "US $52B subsidy program to boost domestic semiconductor manufacturing.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Alphabet Inc.",
+          "ticker": "GOOGL",
+          "eventKind": "MarketEvent",
+          "eventDate": "2022-10-07",
+          "eventDesc": "US imposed restrictions on exporting advanced semiconductors to China.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        },
+        {
+          "companyName": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "eventKind": "MarketEvent",
+          "eventDate": "2020-03-11",
+          "eventDesc": "Pandemic caused massive disruptions to global supply chains.",
+          "relatedRisk": "Semiconductor Supply Shortage"
+        }
+      ]
+    },
+    "CQ14": {
+      "explicit_rows": 5,
+      "inferred_rows": 5,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+          "supplierName": "Taiwan Semiconductor Manufacturing Company Limited",
+          "exposedHoldings": "7",
+          "tickers": "AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA",
+          "propagatedRisks": "China-US Geopolitical Tensions; Semiconductor Supply Shortage"
+        },
+        {
+          "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+          "supplierName": "Samsung Electronics Co., Ltd.",
+          "exposedHoldings": "6",
+          "tickers": "AAPL, AMD, AMZN, GOOGL, MSFT, NVDA",
+          "propagatedRisks": "China-US Geopolitical Tensions; Semiconductor Supply Shortage"
+        },
+        {
+          "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+          "supplierName": "Intel Corporation",
+          "exposedHoldings": "5",
+          "tickers": "AAPL, AMZN, GOOGL, META, MSFT",
+          "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; Semiconductor Supply Shortage"
+        },
+        {
+          "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "exposedHoldings": "4",
+          "tickers": "AMZN, GOOGL, META, MSFT",
+          "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; Semiconductor Supply Shortage"
+        },
+        {
+          "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+          "supplierName": "NVIDIA Corporation",
+          "exposedHoldings": "4",
+          "tickers": "AMZN, GOOGL, META, MSFT",
+          "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; AI Regulatory Uncertainty; Semiconductor Supply Shortage"
+        }
+      ]
+    },
+    "CQ15": {
+      "explicit_rows": 1,
+      "inferred_rows": 1,
+      "inference_delta": 0,
+      "sample_rows": [
+        {
+          "sectorName": "Technology",
+          "companyCount": "5",
+          "totalRevenueUSD": "1225805000000.0"
+        }
+      ]
+    },
+    "SUPPORT_INV_SUPPLIER": {
+      "explicit_rows": 0,
+      "inferred_rows": 35,
+      "inference_delta": 35,
+      "sample_rows": [
+        {
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "buyerName": "Alphabet Inc."
+        },
+        {
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "buyerName": "Amazon.com, Inc."
+        },
+        {
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "buyerName": "Meta Platforms, Inc."
+        },
+        {
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "buyerName": "Microsoft Corporation"
+        },
+        {
+          "supplierName": "Advanced Micro Devices, Inc.",
+          "buyerName": "Tesla, Inc."
+        },
+        {
+          "supplierName": "Amazon.com, Inc.",
+          "buyerName": "JPMorgan Chase & Co."
+        },
+        {
+          "supplierName": "GE Aerospace",
+          "buyerName": "The Boeing Company"
+        },
+        {
+          "supplierName": "Intel Corporation",
+          "buyerName": "Alphabet Inc."
+        }
+      ]
+    },
+    "SUPPORT_SUBSIDIARY_INHERITANCE": {
+      "explicit_rows": 0,
+      "inferred_rows": 14,
+      "inference_delta": 14,
+      "sample_rows": [
+        {
+          "subsidiaryName": "YouTube, LLC",
+          "parentName": "Alphabet Inc.",
+          "riskLabel": "AI Regulatory Uncertainty"
+        },
+        {
+          "subsidiaryName": "YouTube, LLC",
+          "parentName": "Alphabet Inc.",
+          "riskLabel": "Semiconductor Supply Shortage"
+        },
+        {
+          "subsidiaryName": "Whole Foods Market, Inc.",
+          "parentName": "Amazon.com, Inc.",
+          "riskLabel": "AI Regulatory Uncertainty"
+        },
+        {
+          "subsidiaryName": "Whole Foods Market, Inc.",
+          "parentName": "Amazon.com, Inc.",
+          "riskLabel": "Rising Interest Rate Risk"
+        },
+        {
+          "subsidiaryName": "Whole Foods Market, Inc.",
+          "parentName": "Amazon.com, Inc.",
+          "riskLabel": "Semiconductor Supply Shortage"
+        },
+        {
+          "subsidiaryName": "Mobileye Global Inc.",
+          "parentName": "Intel Corporation",
+          "riskLabel": "China-US Geopolitical Tensions"
+        },
+        {
+          "subsidiaryName": "Mobileye Global Inc.",
+          "parentName": "Intel Corporation",
+          "riskLabel": "Patent Litigation Risk"
+        },
+        {
+          "subsidiaryName": "Mobileye Global Inc.",
+          "parentName": "Intel Corporation",
+          "riskLabel": "Semiconductor Supply Shortage"
+        }
+      ]
+    }
+  }
+}

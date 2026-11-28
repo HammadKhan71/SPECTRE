@@ -1,0 +1,122 @@
+[
+  {
+    "cq_id": "CQ1",
+    "category": "Multi-Hop",
+    "question": "Which companies are indirectly exposed to a risk affecting a given company, and through which supplier or subsidiary chain does it propagate?",
+    "sparql_id": "CQ1",
+    "v1_status": "Answered (Q5)",
+    "v1_1_status": "Upgraded (covers supplier + subsidiary chains; clean type filter)"
+  },
+  {
+    "cq_id": "CQ2",
+    "category": "Multi-Hop",
+    "question": "Which companies share indirect exposure to a risk because they both depend on the same supplier?",
+    "sparql_id": "CQ2",
+    "v1_status": "Answered (Q10)",
+    "v1_1_status": "Complete (enriched supplier graph)"
+  },
+  {
+    "cq_id": "CQ3",
+    "category": "Multi-Hop",
+    "question": "For a given executive, which financial risks affect the company they lead, and what market events triggered those risks?",
+    "sparql_id": "CQ3",
+    "v1_status": "Answered (Q7)",
+    "v1_1_status": "Complete (4-class join)"
+  },
+  {
+    "cq_id": "CQ4",
+    "category": "Multi-Hop",
+    "question": "What technologies are used by companies exposed (directly or indirectly) to AI Regulatory Uncertainty?",
+    "sparql_id": "CQ4",
+    "v1_status": "Answered (Q11; broken tech: prefix)",
+    "v1_1_status": "Fixed tech: prefix + enriched tech links"
+  },
+  {
+    "cq_id": "CQ5",
+    "category": "Multi-Hop",
+    "question": "Through how many intermediate entities (hops) does a supply-chain risk propagate from TSMC to downstream companies?",
+    "sparql_id": "CQ5",
+    "v1_status": "Partial (Q6 reachability only, no hop counts)",
+    "v1_1_status": "Fixed (returns exact shortest hop count 1-3 + sample path)"
+  },
+  {
+    "cq_id": "CQ6",
+    "category": "Inference",
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions even when no direct exposure triple is stored?",
+    "sparql_id": "CQ6",
+    "v1_status": "Answered (Q8; partly hardcoded in A-Box)",
+    "v1_1_status": "Fixed (0 hardcoded indirect triples; 100% OWL2-RL property-chain inferred)"
+  },
+  {
+    "cq_id": "CQ7",
+    "category": "Inference",
+    "question": "Which companies face indirect competitive risk pressure from high-severity risks affecting their competitors across symmetric isCompetitorOf relationships?",
+    "sparql_id": "CQ7",
+    "v1_status": "Missing",
+    "v1_1_status": "Added (relies on owl:SymmetricProperty closure)"
+  },
+  {
+    "cq_id": "CQ8",
+    "category": "Inference",
+    "question": "Which companies belong to a sector broadly affected by a financial risk (riskAffectsSector), and which lack a direct exposure edge?",
+    "sparql_id": "CQ8",
+    "v1_status": "Missing",
+    "v1_1_status": "Added"
+  },
+  {
+    "cq_id": "CQ9",
+    "category": "Aggregation",
+    "question": "Which companies have the highest total number of financial risk exposures (direct and indirect), ranked by count?",
+    "sparql_id": "CQ9",
+    "v1_status": "Answered (Q4)",
+    "v1_1_status": "Complete (uses OWL2-RL inferred indirect risks)"
+  },
+  {
+    "cq_id": "CQ10",
+    "category": "Aggregation",
+    "question": "What is the average market capitalization of companies exposed to Semiconductor Supply Shortage versus unexposed peers?",
+    "sparql_id": "CQ10",
+    "v1_status": "Missing",
+    "v1_1_status": "Added (AVG + GROUP BY)"
+  },
+  {
+    "cq_id": "CQ11",
+    "category": "Filtering",
+    "question": "Which companies are directly exposed to high-severity financial risks and what sectors do they belong to?",
+    "sparql_id": "CQ11",
+    "v1_status": "Answered (Q2; missing sector column)",
+    "v1_1_status": "Upgraded (includes sectorName)"
+  },
+  {
+    "cq_id": "CQ12",
+    "category": "LLM-Difficult",
+    "question": "Which pairs of companies share multiple suppliers and technologies yet have no explicit competitor edge in the graph?",
+    "sparql_id": "CQ12",
+    "v1_status": "Missing",
+    "v1_1_status": "Added (structural candidate discovery; connects to Option D link prediction)"
+  },
+  {
+    "cq_id": "CQ13",
+    "category": "LLM-Difficult",
+    "question": "What structured chronological chain of corporate events, market events, and financial risks is recorded for a company?",
+    "sparql_id": "CQ13",
+    "v1_status": "Missing",
+    "v1_1_status": "Added (temporal event-risk chain)"
+  },
+  {
+    "cq_id": "CQ14",
+    "category": "LLM-Difficult",
+    "question": "Which holdings in the AI & Semiconductor Infrastructure portfolio form correlated indirect risk clusters, and which upstream suppliers are the key choke points?",
+    "sparql_id": "CQ14",
+    "v1_status": "Missing",
+    "v1_1_status": "Added (portfolio choke-point aggregation)"
+  },
+  {
+    "cq_id": "CQ15",
+    "category": "Aggregation",
+    "question": "What is the total reported USD revenue (SUM) of Technology-sector companies exposed directly or indirectly to Semiconductor Supply Shortage?",
+    "sparql_id": "CQ15",
+    "v1_status": "Partial (Q9; no SUM, stale FY2018 Apple revenue)",
+    "v1_1_status": "Fixed (SUM aggregation + USD unit filter + updated FY2024 10-K revenues)"
+  }
+]

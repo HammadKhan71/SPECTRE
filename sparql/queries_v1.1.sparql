@@ -1,0 +1,328 @@
+# ============================================================
+# SPECTRE SPARQL Queries — v1.1 (Complete 15-CQ Suite)
+# AI-3001 | Knowledge Representation & Reasoning | Iteration 2
+# Team: krr-36-spectre
+# ============================================================
+# Improvements over Iteration 1 (sparql/v1/queries.sparql):
+#   - Fixed tech: prefix from <http://spectre.kg/tech/> to
+#     <http://spectre.kg/technology/> to match KG URIs.
+#   - Added dedicated queries for CQ7, CQ8, CQ10, CQ12, CQ13, CQ14.
+#   - Upgraded CQ5 to compute exact shortest hop counts (1-3 hops).
+#   - Upgraded CQ15 to use SUM aggregation with USD unit guard.
+#   - Fixed CQ1 riskType filter to exclude owl:Thing / rdfs:Resource.
+# ============================================================
+
+PREFIX spectre:   <http://spectre.kg/ontology#>
+PREFIX co:        <http://spectre.kg/company/>
+PREFIX stock:     <http://spectre.kg/stock/>
+PREFIX sector:    <http://spectre.kg/sector/>
+PREFIX industry:  <http://spectre.kg/industry/>
+PREFIX risk:      <http://spectre.kg/risk/>
+PREFIX metric:    <http://spectre.kg/metric/>
+PREFIX event:     <http://spectre.kg/event/>
+PREFIX exec:      <http://spectre.kg/executive/>
+PREFIX region:    <http://spectre.kg/region/>
+PREFIX tech:      <http://spectre.kg/technology/>
+PREFIX portfolio: <http://spectre.kg/portfolio/>
+PREFIX reg:       <http://spectre.kg/regulator/>
+PREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:       <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>
+
+# === QUERY: CQ1 ===
+# Multi-Hop: Companies indirectly exposed to a risk via supplier or parent company
+SELECT DISTINCT ?companyName ?linkType ?viaEntityName ?riskLabel ?severity
+WHERE {
+    {
+        ?company spectre:dependsOnSupplier ?via .
+        BIND("dependsOnSupplier" AS ?linkType)
+    } UNION {
+        ?company spectre:isSubsidiaryOf ?via .
+        BIND("isSubsidiaryOf" AS ?linkType)
+    }
+    ?company rdfs:label ?companyName .
+    ?via     rdfs:label ?viaEntityName ;
+             spectre:isExposedToRisk ?risk .
+    ?risk    rdfs:label ?riskLabel ;
+             spectre:riskSeverity ?severity .
+}
+ORDER BY ?companyName ?linkType ?viaEntityName ?riskLabel
+
+# === QUERY: CQ2 ===
+# Multi-Hop: Pairs of companies sharing indirect risk exposure via the same supplier
+SELECT DISTINCT ?company1Name ?company2Name ?supplierName ?riskLabel
+WHERE {
+    ?company1 spectre:dependsOnSupplier ?supplier ;
+              rdfs:label                ?company1Name .
+    ?company2 spectre:dependsOnSupplier ?supplier ;
+              rdfs:label                ?company2Name .
+    ?supplier spectre:isExposedToRisk   ?risk ;
+              rdfs:label                ?supplierName .
+    ?risk     rdfs:label                ?riskLabel .
+    FILTER (?company1 != ?company2)
+    FILTER (STR(?company1Name) < STR(?company2Name))
+}
+ORDER BY ?supplierName ?company1Name ?company2Name ?riskLabel
+
+# === QUERY: CQ3 ===
+# Multi-Hop (4-class join): Executive -> Company -> Risk -> Triggering MarketEvent
+SELECT DISTINCT ?executiveName ?executiveRole ?companyName ?riskLabel ?marketEventLabel ?eventDate
+WHERE {
+    ?executive   rdf:type                spectre:Executive ;
+                 spectre:executiveName   ?executiveName ;
+                 spectre:executiveRole   ?executiveRole .
+    ?company     spectre:hasExecutive    ?executive ;
+                 rdfs:label              ?companyName ;
+                 spectre:isExposedToRisk ?risk .
+    ?risk        rdfs:label              ?riskLabel ;
+                 spectre:triggeredBy     ?marketEvent .
+    ?marketEvent rdfs:label              ?marketEventLabel ;
+                 spectre:eventDate       ?eventDate .
+}
+ORDER BY ?executiveName ?riskLabel ?eventDate
+
+# === QUERY: CQ4 ===
+# Multi-Hop (3-class join): Technologies used by companies exposed to AI Regulatory Uncertainty
+SELECT DISTINCT ?companyName ?techLabel
+WHERE {
+    ?company rdf:type   spectre:Company ;
+             rdfs:label ?companyName .
+    {
+        ?company spectre:isExposedToRisk risk:RISK_REGULATORY_AI .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk risk:RISK_REGULATORY_AI .
+    }
+    ?company spectre:usesTechnology ?tech .
+    ?tech    rdfs:label             ?techLabel .
+}
+ORDER BY ?companyName ?techLabel
+
+# === QUERY: CQ5 ===
+# Multi-Hop with Exact Hop Counts: Downstream supply-chain distance to TSMC (1 to 3 hops)
+SELECT ?companyName (MIN(?hops) AS ?shortestHops) (SAMPLE(?pathDesc) AS ?examplePath)
+WHERE {
+    {
+        ?downstream spectre:dependsOnSupplier co:TSMC ;
+                    rdfs:label ?companyName .
+        BIND(1 AS ?hops)
+        BIND(CONCAT(?companyName, " -> TSMC") AS ?pathDesc)
+    } UNION {
+        ?downstream spectre:dependsOnSupplier ?mid1 .
+        ?mid1       spectre:dependsOnSupplier co:TSMC .
+        ?downstream rdfs:label ?companyName .
+        ?mid1       rdfs:label ?m1Name .
+        FILTER (?downstream != co:TSMC && ?mid1 != co:TSMC)
+        BIND(2 AS ?hops)
+        BIND(CONCAT(?companyName, " -> ", ?m1Name, " -> TSMC") AS ?pathDesc)
+    } UNION {
+        ?downstream spectre:dependsOnSupplier ?mid1 .
+        ?mid1       spectre:dependsOnSupplier ?mid2 .
+        ?mid2       spectre:dependsOnSupplier co:TSMC .
+        ?downstream rdfs:label ?companyName .
+        ?mid1       rdfs:label ?m1Name .
+        ?mid2       rdfs:label ?m2Name .
+        FILTER (?downstream != co:TSMC && ?mid1 != ?mid2)
+        BIND(3 AS ?hops)
+        BIND(CONCAT(?companyName, " -> ", ?m1Name, " -> ", ?m2Name, " -> TSMC") AS ?pathDesc)
+    }
+}
+GROUP BY ?companyName
+ORDER BY ?shortestHops ?companyName
+
+# === QUERY: CQ6 ===
+# Inference-Dependent (owl:propertyChainAxiom): Indirect exposure to China-US Geopolitical Tensions
+# Returns 0 rows on explicit-only v1.1 KG; returns inferred exposures with OWL2-RL reasoning ON.
+SELECT DISTINCT ?companyName ?riskLabel
+WHERE {
+    ?company rdf:type                          spectre:Company ;
+             rdfs:label                        ?companyName ;
+             spectre:isIndirectlyExposedToRisk risk:RISK_CHINA_GEOPOLITICAL .
+    risk:RISK_CHINA_GEOPOLITICAL rdfs:label    ?riskLabel .
+}
+ORDER BY ?companyName
+
+# === QUERY: CQ7 ===
+# Inference-Dependent (owl:SymmetricProperty): Indirect competitive risk pressure via symmetric isCompetitorOf
+SELECT DISTINCT ?companyName ?competitorName ?riskLabel ?severity
+WHERE {
+    ?company    rdf:type                spectre:Company ;
+                rdfs:label              ?companyName ;
+                spectre:isCompetitorOf  ?competitor .
+    ?competitor rdfs:label              ?competitorName ;
+                spectre:isExposedToRisk ?risk .
+    ?risk       rdfs:label              ?riskLabel ;
+                spectre:riskSeverity    ?severity .
+    FILTER (?severity = "high")
+}
+ORDER BY ?companyName ?competitorName ?riskLabel
+
+# === QUERY: CQ8 ===
+# Inference / Sector-Level Risk: Companies in sectors broadly affected by a risk (riskAffectsSector)
+SELECT DISTINCT ?companyName ?sectorName ?riskLabel ?hasDirectExposure
+WHERE {
+    ?company rdf:type                spectre:Company ;
+             rdfs:label              ?companyName ;
+             spectre:belongsToSector ?sector .
+    ?sector  spectre:sectorName      ?sectorName .
+    ?risk    spectre:riskAffectsSector ?sector ;
+             rdfs:label              ?riskLabel .
+    BIND(EXISTS { ?company spectre:isExposedToRisk ?risk } AS ?hasDirectExposure)
+}
+ORDER BY ?sectorName ?riskLabel ?companyName
+
+# === QUERY: CQ9 ===
+# Aggregation: Companies ranked by total distinct risk exposures (direct + indirect)
+SELECT ?companyName (COUNT(DISTINCT ?risk) AS ?totalExposures)
+WHERE {
+    ?company rdf:type   spectre:Company ;
+             rdfs:label ?companyName .
+    {
+        ?company spectre:isExposedToRisk ?risk .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk ?risk .
+    }
+}
+GROUP BY ?companyName
+ORDER BY DESC(?totalExposures) ?companyName
+
+# === QUERY: CQ10 ===
+# Aggregation: Average market cap of companies exposed vs unexposed to Semiconductor Supply Shortage
+SELECT ?exposureGroup (COUNT(DISTINCT ?company) AS ?companyCount) (AVG(?mcap) AS ?avgMarketCapUSD)
+WHERE {
+    ?company rdf:type          spectre:Company ;
+             spectre:marketCap ?mcap .
+    BIND(
+        IF(
+            EXISTS { ?company spectre:isExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE }
+            || EXISTS { ?company spectre:isIndirectlyExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE },
+            "Exposed (Direct or Indirect)",
+            "Unexposed"
+        ) AS ?exposureGroup
+    )
+}
+GROUP BY ?exposureGroup
+ORDER BY ?exposureGroup
+
+# === QUERY: CQ11 ===
+# Filtering: Companies directly exposed to high-severity risks and their sectors
+SELECT DISTINCT ?companyName ?sectorName ?riskLabel ?severity
+WHERE {
+    ?company rdf:type                spectre:Company ;
+             rdfs:label              ?companyName ;
+             spectre:belongsToSector ?sector ;
+             spectre:isExposedToRisk ?risk .
+    ?sector  spectre:sectorName      ?sectorName .
+    ?risk    rdfs:label              ?riskLabel ;
+             spectre:riskSeverity    ?severity .
+    FILTER (?severity = "high")
+}
+ORDER BY ?sectorName ?companyName ?riskLabel
+
+# === QUERY: CQ12 ===
+# LLM-Difficult (Structural Candidate Discovery): Pairs sharing >=2 suppliers & same sector/tech without explicit competitor edge
+SELECT ?company1Name ?company2Name (COUNT(DISTINCT ?supplier) AS ?sharedSuppliers) (COUNT(DISTINCT ?tech) AS ?sharedTechs)
+WHERE {
+    ?c1 spectre:dependsOnSupplier ?supplier ;
+        rdfs:label ?company1Name .
+    ?c2 spectre:dependsOnSupplier ?supplier ;
+        rdfs:label ?company2Name .
+    OPTIONAL {
+        ?c1 spectre:usesTechnology ?tech .
+        ?c2 spectre:usesTechnology ?tech .
+    }
+    FILTER (?c1 != ?c2)
+    FILTER (STR(?company1Name) < STR(?company2Name))
+    FILTER NOT EXISTS { ?c1 spectre:isCompetitorOf ?c2 . }
+    FILTER NOT EXISTS { ?c2 spectre:isCompetitorOf ?c1 . }
+}
+GROUP BY ?company1Name ?company2Name
+HAVING (COUNT(DISTINCT ?supplier) >= 2)
+ORDER BY DESC(?sharedSuppliers) DESC(?sharedTechs) ?company1Name
+
+# === QUERY: CQ13 ===
+# LLM-Difficult (Temporal Causal Chain): Corporate events, market events, and risk exposures per company
+SELECT DISTINCT ?companyName ?ticker ?eventKind ?eventDate ?eventDesc ?relatedRisk
+WHERE {
+    ?company rdf:type           spectre:Company ;
+             rdfs:label         ?companyName ;
+             spectre:isListedAs ?stock .
+    ?stock   spectre:tickerSymbol ?ticker .
+    {
+        ?company spectre:experiencedEvent ?ev .
+        ?ev      spectre:eventDate        ?eventDate ;
+                 spectre:eventDescription ?eventDesc .
+        BIND("CorporateEvent" AS ?eventKind)
+        OPTIONAL {
+            ?company spectre:isExposedToRisk ?r .
+            ?r rdfs:label ?relatedRisk .
+        }
+    } UNION {
+        ?company spectre:isExposedToRisk ?r .
+        ?r       rdfs:label              ?relatedRisk ;
+                 spectre:triggeredBy     ?ev .
+        ?ev      spectre:eventDate        ?eventDate ;
+                 spectre:eventDescription ?eventDesc .
+        BIND("MarketEvent" AS ?eventKind)
+    }
+}
+ORDER BY ?companyName ?eventDate ?eventKind
+
+# === QUERY: CQ14 ===
+# LLM-Difficult (Portfolio Contagion Cluster & Choke-Point Suppliers):
+# For AI Infrastructure Model Portfolio, find upstream suppliers shared by multiple holdings and their risks
+SELECT ?portfolioLabel ?supplierName (COUNT(DISTINCT ?holding) AS ?exposedHoldings) (GROUP_CONCAT(DISTINCT ?holdingTicker; separator=", ") AS ?tickers) (GROUP_CONCAT(DISTINCT ?riskLabel; separator="; ") AS ?propagatedRisks)
+WHERE {
+    portfolio:PORTFOLIO_AI_INFRA rdfs:label ?portfolioLabel ;
+                                 spectre:includesStock ?stock .
+    ?holding spectre:isListedAs        ?stock ;
+             spectre:dependsOnSupplier ?supplier .
+    ?stock   spectre:tickerSymbol      ?holdingTicker .
+    ?supplier rdfs:label               ?supplierName ;
+              spectre:isExposedToRisk  ?risk .
+    ?risk    rdfs:label                ?riskLabel .
+}
+GROUP BY ?portfolioLabel ?supplierName
+ORDER BY DESC(?exposedHoldings) ?supplierName
+
+# === QUERY: CQ15 ===
+# Aggregation (SUM): Total reported USD revenue of Technology-sector companies exposed to Semiconductor Supply Shortage
+SELECT ?sectorName (COUNT(DISTINCT ?company) AS ?companyCount) (SUM(?metricValue) AS ?totalRevenueUSD)
+WHERE {
+    ?company rdf:type                spectre:Company ;
+             spectre:belongsToSector sector:Technology .
+    sector:Technology spectre:sectorName ?sectorName .
+    {
+        ?company spectre:isExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE .
+    } UNION {
+        ?company spectre:isIndirectlyExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE .
+    }
+    ?company spectre:hasFinancialMetric ?metric .
+    ?metric  spectre:metricName  ?metricName ;
+             spectre:metricValue ?metricValue ;
+             spectre:metricUnit  "USD"^^xsd:string .
+    FILTER (LCASE(?metricName) = "revenue")
+}
+GROUP BY ?sectorName
+
+# === QUERY: SUPPORT_INV_SUPPLIER ===
+# Supporting Inference Verification (owl:inverseOf): isSupplierOf derived from dependsOnSupplier
+SELECT DISTINCT ?supplierName ?buyerName
+WHERE {
+    ?supplier spectre:isSupplierOf ?buyer ;
+              rdfs:label ?supplierName .
+    ?buyer    rdfs:label ?buyerName .
+}
+ORDER BY ?supplierName ?buyerName
+
+# === QUERY: SUPPORT_SUBSIDIARY_INHERITANCE ===
+# Supporting Inference Verification (owl:propertyChainAxiom + owl:inverseOf): Subsidiaries & inherited risks
+SELECT DISTINCT ?subsidiaryName ?parentName ?riskLabel
+WHERE {
+    ?parent     spectre:hasParentCompany ?sub .
+    ?sub        rdfs:label ?subsidiaryName ;
+                spectre:isIndirectlyExposedToRisk ?risk .
+    ?parent     rdfs:label ?parentName .
+    ?risk       rdfs:label ?riskLabel .
+}
+ORDER BY ?parentName ?subsidiaryName ?riskLabel
