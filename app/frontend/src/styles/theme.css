@@ -1,0 +1,1808 @@
+/* ==========================================================================
+   SPECTRE — "THE CASE FILE" EDITORIAL DOSSIER DESIGN SYSTEM
+   Warm archival paper & ink (Light) + Night Desk (Dark)
+   Zero CDNs, zero gradients, zero glassmorphism, WCAG-AA contrast.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  --bg-desk: #e2dcd0;
+  --bg-paper: #efebe3;
+  --bg-paper-elevated: #f7f4ee;
+  --bg-sheet-mid: #e6e0d4;
+  --bg-sheet-back: #dbd4c5;
+  --bg-inset: #e8e2d7;
+  --bg-code: #e6dfd2;
+
+  --ink: #111110;
+  --ink-secondary: #383631;
+  --ink-muted: #5e5a51;
+  --ink-faint: rgba(17, 17, 16, 0.14);
+  --ink-rule: rgba(17, 17, 16, 0.24);
+  --ink-strong: rgba(17, 17, 16, 0.88);
+
+  --signal: #c22e19;          /* Vermilion — risk contagion, redaction stamp, NOT A FACT */
+  --signal-soft: rgba(194, 46, 25, 0.10);
+  --explicit: #23533c;        /* Oxidized archival green — EXPLICIT stored facts */
+  --explicit-soft: rgba(35, 83, 60, 0.09);
+  --inferred: #875914;        /* Archival ochre — INFERRED OWL2-RL rule derivations */
+  --inferred-soft: rgba(135, 89, 20, 0.10);
+  --redaction-bar: #111110;
+
+  --shadow-contact: 0 2px 6px rgba(17, 17, 16, 0.10);
+  --shadow-sheet: 0 14px 34px rgba(17, 17, 16, 0.12), 0 2px 6px rgba(17, 17, 16, 0.08);
+  --shadow-slip: 0 6px 16px rgba(17, 17, 16, 0.10);
+  --canvas-bg: #efebe3;
+  --canvas-ghost: #b9b2a4;
+}
+
+[data-theme='dark'] {
+  --bg-desk: #0d0d0c;
+  --bg-paper: #161513;
+  --bg-paper-elevated: #1e1d1a;
+  --bg-sheet-mid: #131210;
+  --bg-sheet-back: #100f0e;
+  --bg-inset: #1a1916;
+  --bg-code: #121110;
+
+  --ink: #ece7de;
+  --ink-secondary: #c6bfb2;
+  --ink-muted: #989082;
+  --ink-faint: rgba(236, 231, 222, 0.13);
+  --ink-rule: rgba(236, 231, 222, 0.24);
+  --ink-strong: rgba(236, 231, 222, 0.86);
+
+  --signal: #ec5b3f;
+  --signal-soft: rgba(236, 91, 63, 0.14);
+  --explicit: #66b38b;
+  --explicit-soft: rgba(102, 179, 139, 0.13);
+  --inferred: #dfa446;
+  --inferred-soft: rgba(223, 164, 70, 0.13);
+  --redaction-bar: #060605;
+
+  --shadow-contact: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 18px 42px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-slip: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --canvas-bg: #161513;
+  --canvas-ghost: #3c3934;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-desk);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  background-color: var(--bg-desk);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain overlay (inline SVG data-URI, zero external requests) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-serif {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Focus states — WCAG-AA visible ink/signal outline */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ── Top Archival Masthead ────────────────────────────────────────────────── */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--bg-paper);
+  border-bottom: 1.5px solid var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.75rem;
+  gap: 1rem;
+}
+
+.masthead-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.masthead-brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.masthead-file-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--ink-rule);
+  padding-left: 0.85rem;
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--ink-rule);
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--explicit);
+}
+
+.ctrl-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  background: var(--bg-paper-elevated);
+  color: var(--ink);
+  border: 1px solid var(--ink-strong);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.ctrl-btn:hover {
+  background: var(--ink);
+  color: var(--bg-paper);
+}
+
+.ctrl-btn.active-signal {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.ctrl-btn.active-signal:hover {
+  background: var(--signal);
+  color: #fff;
+}
+
+/* ── Hero 3D Constellation Section (Scroll-Driven Depth Stage) ────────────── */
+.hero-stage {
+  position: relative;
+  min-height: 76vh;
+  background: var(--bg-paper);
+  border-bottom: 1.5px solid var(--ink-strong);
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.hero-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--ink-faint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ink-faint) 1px, transparent 1px);
+  background-size: 96px 96px;
+  opacity: 0.45;
+}
+
+.hero-foreground {
+  position: relative;
+  z-index: 4;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 3rem;
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hero-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-paper);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--signal);
+  width: fit-content;
+  pointer-events: auto;
+}
+
+.hero-title-block {
+  max-width: 720px;
+  margin-top: 1.75rem;
+  transform-style: preserve-3d;
+}
+
+.hero-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  line-height: 0.96;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: 0 2px 24px var(--bg-paper);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--signal);
+}
+
+.hero-deck {
+  margin-top: 1.15rem;
+  max-width: 540px;
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  background: color-mix(in srgb, var(--bg-paper) 88%, transparent);
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--ink-strong);
+  pointer-events: auto;
+}
+
+.hero-bottom-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  pointer-events: auto;
+}
+
+.hero-metrics-strip {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--ink-strong);
+  background: var(--bg-paper-elevated);
+  box-shadow: var(--shadow-contact);
+}
+
+.hero-metric {
+  padding: 0.7rem 1.15rem;
+  border-right: 1px solid var(--ink-rule);
+}
+
+.hero-metric:last-child {
+  border-right: none;
+}
+
+.hero-metric-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.hero-metric-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.hero-cta-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.35rem;
+  background: var(--ink);
+  color: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--signal);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hero-cta-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--signal);
+}
+
+/* ── Dossier Stack & Physical Folder Tabs ─────────────────────────────────── */
+.desk-container {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4.5rem;
+  perspective: 1600px;
+  scroll-margin-top: 72px;
+}
+
+.folder-tabs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  padding-left: 0.75rem;
+  position: relative;
+  z-index: 12;
+  flex-wrap: wrap;
+}
+
+.folder-tab {
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.72rem 1.25rem 0.65rem;
+  background: var(--bg-sheet-mid);
+  color: var(--ink-muted);
+  border: 1.5px solid var(--ink-rule);
+  border-bottom: none;
+  cursor: pointer;
+  transform: translateY(3px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.folder-tab:hover {
+  color: var(--ink);
+  background: var(--bg-paper);
+  transform: translateY(1px);
+}
+
+.folder-tab.active {
+  background: var(--bg-paper-elevated);
+  color: var(--ink);
+  border-color: var(--ink-strong);
+  transform: translateY(1.5px);
+  font-weight: 600;
+  z-index: 15;
+}
+
+.folder-tab.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--signal);
+}
+
+.tab-index {
+  font-size: 0.65rem;
+  opacity: 0.65;
+}
+
+/* Fanned Stack Wrapper */
+.dossier-stack-frame {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Under-sheets peeking beneath for genuine layered paper stack depth */
+.dossier-stack-frame::before,
+.dossier-stack-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink-rule);
+  pointer-events: none;
+}
+
+.dossier-stack-frame::before {
+  background: var(--bg-sheet-mid);
+  transform: translate(7px, 8px) translateZ(-16px);
+  z-index: 1;
+}
+
+.dossier-stack-frame::after {
+  background: var(--bg-sheet-back);
+  transform: translate(14px, 16px) translateZ(-32px);
+  z-index: 0;
+}
+
+.dossier-sheet {
+  position: relative;
+  z-index: 5;
+  background: var(--bg-paper-elevated);
+  border: 1.5px solid var(--ink-strong);
+  box-shadow: var(--shadow-sheet);
+  padding: 1.75rem 2rem 2.25rem;
+  min-height: 680px;
+}
+
+.sheet-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink-rule);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.4rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sheet-filing-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sheet-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0.15rem 0 0;
+  letter-spacing: -0.02em;
+}
+
+/* ── Ask View Split Workspace ─────────────────────────────────────────────── */
+.ask-form-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.ask-input {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 1.02rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-strong);
+}
+
+.ask-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.ask-submit {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 1.45rem;
+  background: var(--ink);
+  color: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ask-submit:hover:not(:disabled) {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+}
+
+.ask-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.sample-prompts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.sample-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.62rem;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  border: 1px solid var(--ink-rule);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sample-chip:hover {
+  border-color: var(--ink-strong);
+  color: var(--ink);
+}
+
+.sample-chip.chip-redaction {
+  border-style: dashed;
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.ask-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1020px) {
+  .ask-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Generated Text Block (Typewriter Editorial Separation) ───────────────── */
+.generated-block {
+  position: relative;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-rule);
+  border-top: 3px double var(--ink-strong);
+  border-bottom: 3px double var(--ink-strong);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.layer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.layer-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--ink-strong);
+}
+
+.layer-tag.tag-generated {
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  border-style: dotted;
+}
+
+.generated-prose {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.citation-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.08rem 0.35rem;
+  margin: 0 0.12rem;
+  background: var(--ink);
+  color: var(--bg-paper);
+  border: none;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.citation-chip:hover,
+.citation-chip.active {
+  background: var(--signal);
+  color: #fff;
+}
+
+/* ── Insufficient-Evidence Redaction State ────────────────────────────────── */
+.redaction-dossier {
+  position: relative;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink-strong);
+  padding: 1.5rem 1.4rem;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.redaction-bars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.85rem 0 1.2rem;
+  position: relative;
+}
+
+.redaction-bar {
+  height: 1.15rem;
+  background: var(--redaction-bar);
+  transform-origin: left center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.redaction-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+  border: 3px solid var(--signal);
+  padding: 0.45rem 1rem;
+  background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+  box-shadow: 0 6px 18px rgba(194, 46, 25, 0.22);
+  white-space: nowrap;
+  z-index: 6;
+}
+
+.nearest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.nearest-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--ink-rule);
+  background: var(--bg-paper-elevated);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nearest-tag:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ── Physical Evidence Slips (4 Distinct Provenance Treatments) ───────────── */
+.evidence-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.evidence-slip {
+  position: relative;
+  padding: 0.78rem 0.95rem;
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-contact);
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.evidence-slip:hover,
+.evidence-slip.selected {
+  box-shadow: var(--shadow-slip);
+}
+
+/* 1. EXPLICIT — solid ink border + solid archival green stamp */
+.evidence-slip.slip-explicit {
+  border: 1.5px solid var(--ink-strong);
+  border-left: 4px solid var(--explicit);
+}
+
+.evidence-slip.slip-explicit.selected {
+  background: var(--explicit-soft);
+}
+
+.stamp-explicit {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  background: var(--explicit);
+  color: #f7f4ee;
+  border: 1px solid var(--explicit);
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .stamp-explicit {
+  color: #111110;
+}
+
+/* 2. INFERRED — dashed archival border + ochre derivation rule badge */
+.evidence-slip.slip-inferred {
+  border: 1.5px dashed var(--inferred);
+  border-left: 4px dashed var(--inferred);
+  background: var(--inferred-soft);
+}
+
+.stamp-inferred {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  border: 1.5px dashed var(--inferred);
+  color: var(--inferred);
+  background: var(--bg-paper-elevated);
+  white-space: nowrap;
+}
+
+/* 3. PREDICTED — diagonal hatched pattern + NOT A FACT stamp */
+.evidence-slip.slip-predicted {
+  border: 1.5px solid var(--signal);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bg-paper),
+    var(--bg-paper) 8px,
+    var(--signal-soft) 8px,
+    var(--signal-soft) 16px
+  );
+}
+
+.stamp-predicted {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  background: var(--signal);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.slip-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.slip-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.slip-text {
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.slip-prov {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  margin-top: 0.32rem;
+  line-height: 1.4;
+}
+
+/* ── 3D Contagion Viewport Container ──────────────────────────────────────── */
+.graph-stage-card {
+  border: 1.5px solid var(--ink-strong);
+  background: var(--bg-paper);
+  position: sticky;
+  top: 4.5rem;
+}
+
+.graph-stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--ink-rule);
+  background: var(--bg-inset);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.graph-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-line {
+  width: 18px;
+  height: 0;
+}
+
+.legend-line.l-explicit {
+  border-top: 2px solid var(--explicit);
+}
+.legend-line.l-inferred {
+  border-top: 2px dashed var(--inferred);
+}
+.legend-line.l-predicted {
+  border-top: 2px dotted var(--signal);
+}
+
+.graph-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  background: var(--canvas-bg);
+}
+
+.graph-hud-caption {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.graph-hud-pill {
+  background: color-mix(in srgb, var(--bg-paper-elevated) 92%, transparent);
+  border: 1px solid var(--ink-rule);
+  padding: 0.25rem 0.55rem;
+  pointer-events: auto;
+}
+
+/* ── Tables (Evaluation, Reasoning Lab, Schema) ───────────────────────────── */
+.dossier-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--ink-strong);
+  background: var(--bg-paper);
+}
+
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.dossier-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  background: var(--bg-inset);
+  border-bottom: 1.5px solid var(--ink-strong);
+  color: var(--ink);
+}
+
+.dossier-table td {
+  padding: 0.68rem 0.8rem;
+  border-bottom: 1px solid var(--ink-faint);
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+
+.dossier-table tr:hover td {
+  background: color-mix(in srgb, var(--bg-inset) 55%, transparent);
+}
+
+.mark-yes {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--explicit);
+}
+
+.mark-no {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+/* ── Compare Side-by-Side Layout ──────────────────────────────────────────── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare-col {
+  border: 1.5px solid var(--ink-strong);
+  background: var(--bg-paper);
+  padding: 1.15rem 1.25rem;
+}
+
+/* ── Glass-Box Viva Audit Drawer ──────────────────────────────────────────── */
+.glassbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 9, 0.52);
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.glassbox-drawer {
+  width: min(680px, 94vw);
+  height: 100vh;
+  background: var(--bg-paper-elevated);
+  border-left: 2px solid var(--ink-strong);
+  padding: 1.35rem 1.5rem 2.5rem;
+  overflow-y: auto;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+}
+
+.code-block {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  background: var(--bg-code);
+  border: 1px solid var(--ink-rule);
+  padding: 0.85rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+/* ── Reduced Motion & 2D Mode Overrides ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-mode='2d'] .dossier-stack-frame::before,
+[data-mode='2d'] .dossier-stack-frame::after {
+  transform: none;
+  display: none;
+}
+
+/* ── Editorial Markdown Renderer (Generated Text & Compare) ──────────────── */
+.markdown-prose {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-style: normal;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.prose-para {
+  margin: 0 0 0.65rem;
+}
+
+.prose-para:last-child {
+  margin-bottom: 0;
+}
+
+.prose-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.85rem 0 0.4rem;
+  color: var(--ink);
+}
+
+.prose-list {
+  margin: 0.35rem 0 0.7rem;
+  padding-left: 1.2rem;
+}
+
+.prose-list li {
+  margin-bottom: 0.3rem;
+}
+
+.inline-mono-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  background: var(--bg-code);
+  border: 1px solid var(--ink-faint);
+  padding: 0.05rem 0.3rem;
+}
+
+.prose-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.65rem 0 0.85rem;
+  border: 1px solid var(--ink-rule);
+  background: var(--bg-paper-elevated);
+}
+
+.prose-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.prose-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  background: var(--bg-inset);
+  border-bottom: 1.5px solid var(--ink-strong);
+  color: var(--ink);
+}
+
+.prose-table td {
+  padding: 0.44rem 0.6rem;
+  border-bottom: 1px solid var(--ink-faint);
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+
+/* ── Interactive Graph Floating Dossier Tooltip & 3D Projected Labels ─────── */
+.graph-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  width: 270px;
+  background: var(--bg-paper-elevated);
+  border: 1.5px solid var(--ink-strong);
+  box-shadow: var(--shadow-sheet);
+  padding: 0.65rem 0.78rem;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.graph-tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--ink-rule);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.graph-tooltip-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.graph-tooltip-uri {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--signal);
+  white-space: nowrap;
+}
+
+.graph-tooltip-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.graph-tooltip-counts {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+}
+
+.graph-tooltip-edges {
+  border-top: 1px dashed var(--ink-rule);
+  padding-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-secondary);
+}
+
+.projected-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.projected-label {
+  position: absolute;
+  transform: translate(10px, -50%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.06rem 0.3rem;
+  background: color-mix(in srgb, var(--bg-paper-elevated) 86%, transparent);
+  border: 1px solid var(--ink-faint);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.projected-label.lbl-risk {
+  color: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 45%, transparent);
+}
+
+.projected-label.lbl-selected {
+  background: var(--signal);
+  color: #fff;
+  border-color: var(--signal);
+  z-index: 12;
+}
+
+.pinned-node-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1.5px solid var(--ink-strong);
+  background: var(--bg-inset);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.71rem;
+  flex-wrap: wrap;
+}
+
+.graph-mini-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.48rem;
+  background: var(--bg-paper-elevated);
+  color: var(--ink-secondary);
+  border: 1px solid var(--ink-rule);
+  cursor: pointer;
+}
+
+.graph-mini-btn:hover {
+  border-color: var(--ink-strong);
+  color: var(--ink);
+}
+
+.graph-mini-btn.on-explicit {
+  border-color: var(--explicit);
+  color: var(--explicit);
+  background: var(--explicit-soft);
+}
+
+.graph-mini-btn.on-inferred {
+  border-color: var(--inferred);
+  color: var(--inferred);
+  background: var(--inferred-soft);
+}
+
+.graph-mini-btn.on-predicted {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--signal-soft);
+}
+
+/* ── Ledger Filter & Metric Visual Bars ───────────────────────────────────── */
+.ledger-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.ledger-filter-input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  padding: 0.28rem 0.55rem;
+  background: var(--bg-paper);
+  color: var(--ink);
+  border: 1px solid var(--ink-rule);
+  min-width: 170px;
+}
+
+.metric-bar-track {
+  width: 110px;
+  height: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--ink-rule);
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  background: var(--explicit);
+}
+
+.metric-bar-fill.fill-signal {
+  background: var(--signal);
+}
+
+.metric-bar-fill.fill-inferred {
+  background: var(--inferred);
+}
+
+/* ── Subtle Usability Polish (Strictly Preserving Case File System) ───────── */
+.masthead-brand-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+}
+
+.masthead-brand-btn:hover .masthead-brand {
+  color: var(--signal);
+}
+
+.ask-clear-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 0.85rem;
+  background: var(--bg-inset);
+  color: var(--ink-muted);
+  border: 1.5px solid var(--ink-rule);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ask-clear-btn:hover {
+  color: var(--signal);
+  background: var(--bg-paper-elevated);
+}
+
+.graph-entity-select {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.42rem;
+  background: var(--bg-paper-elevated);
+  color: var(--ink);
+  border: 1px solid var(--ink-rule);
+  max-width: 168px;
+  cursor: pointer;
+}
+
+.graph-entity-select:hover {
+  border-color: var(--ink-strong);
+}
+
+.graph-micro-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.42rem 0.85rem;
+  border-top: 1px solid var(--ink-faint);
+  background: var(--bg-paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+.loading-dossier-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.9rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--ink-rule);
+  border-left: 3px solid var(--inferred);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.loading-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+  animation: spectrePulseDot 1.1s ease-in-out infinite;
+}
+
+@keyframes spectrePulseDot {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.recent-history-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: -0.45rem;
+  margin-bottom: 0.95rem;
+}
+
+.empty-filter-box {
+  padding: 1rem;
+  border: 1px dashed var(--ink-rule);
+  background: var(--bg-paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Purposeful KRR Visualizations & Editorial Animations ─────────────────── */
+@keyframes spectreDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes spectreRingRipple {
+  0% {
+    r: 6;
+    opacity: 0.9;
+    stroke-width: 2;
+  }
+  100% {
+    r: 22;
+    opacity: 0;
+    stroke-width: 0.6;
+  }
+}
+
+@keyframes spectreBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.svg-rail-flow {
+  stroke-dasharray: 8 6;
+  animation: spectreDashFlow 1.15s linear infinite;
+}
+
+.svg-pulse-ring {
+  fill: none;
+  stroke: var(--signal);
+  animation: spectreRingRipple 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.svg-connector-flow {
+  stroke-dasharray: 5 4;
+  animation: spectreDashFlow 1.6s linear infinite;
+}
+
+.animated-bar-fill {
+  transform-origin: left center;
+  animation: spectreBarGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hybrid Reasoning Architecture & Filter Funnel */
+.viz-panel {
+  border: 1.5px solid var(--ink-rule);
+  background: var(--bg-paper);
+  padding: 1rem 1.15rem;
+}
+
+.pipeline-flow-grid {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr 48px 1fr;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.pipeline-stage-box {
+  border: 1.5px solid var(--ink-strong);
+  background: var(--bg-paper-elevated);
+  padding: 0.75rem 0.85rem;
+}
+
+.pipeline-stage-box.stage-explicit {
+  border-left: 4px solid var(--explicit);
+}
+
+.pipeline-stage-box.stage-inferred {
+  border-left: 4px solid var(--inferred);
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.pipeline-stage-box.stage-predicted {
+  border-left: 4px solid var(--signal);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--signal-soft) 8px,
+    var(--signal-soft) 10px
+  );
+}
+
+.pipeline-arrow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+}
+
+.funnel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  margin-top: 0.6rem;
+}
+
+.funnel-row {
+  display: grid;
+  grid-template-columns: 205px 1fr 120px;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+}
+
+.funnel-track {
+  height: 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--ink-faint);
+  overflow: hidden;
+  position: relative;
+}
+
+.funnel-bar {
+  height: 100%;
+  transform-origin: left center;
+  animation: spectreBarGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Evaluation Score Comparison Visual Panel */
+.eval-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.eval-chart-card {
+  border: 1px solid var(--ink-rule);
+  background: var(--bg-paper-elevated);
+  padding: 0.85rem 1rem;
+}
+
+.eval-bar-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-top: 0.55rem;
+}
+
+.eval-bar-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 56px;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.69rem;
+}
+
+.eval-bar-track {
+  height: 11px;
+  background: var(--bg-inset);
+  border: 1px solid var(--ink-faint);
+  overflow: hidden;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  transform-origin: left center;
+  animation: spectreBarGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Live Pipeline Stepper inside Loading Bar */
+.loading-steps-strip {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.loading-step-pill {
+  font-size: 0.62rem;
+  padding: 0.12rem 0.42rem;
+  border: 1px solid var(--ink-rule);
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.loading-step-pill.active {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--signal-soft);
+  font-weight: 600;
+}
+
+/* ── Graph Step-by-Step Story Bar & Narrator ──────────────────────────────── */
+.graph-story-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.48rem 0.75rem;
+  border-bottom: 1px solid var(--ink-rule);
+  background: var(--bg-paper-elevated);
+  flex-wrap: wrap;
+}
+
+.graph-story-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.story-step-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.52rem;
+  background: var(--bg-paper);
+  color: var(--ink-muted);
+  border: 1px solid var(--ink-rule);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.story-step-btn:hover {
+  border-color: var(--ink-strong);
+  color: var(--ink);
+}
+
+.story-step-btn.active-explicit {
+  background: var(--explicit);
+  color: #fff;
+  border-color: var(--explicit);
+  font-weight: 600;
+}
+
+.story-step-btn.active-inferred {
+  background: var(--inferred);
+  color: #fff;
+  border-color: var(--inferred);
+  font-weight: 600;
+}
+
+.story-step-btn.active-predicted,
+.story-step-btn.active-path,
+.story-step-btn.active-gate {
+  background: var(--signal);
+  color: #fff;
+  border-color: var(--signal);
+  font-weight: 600;
+}
+
+.graph-story-narrator {
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--ink-faint);
+  background: var(--bg-inset);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.graph-story-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.graph-story-caption {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin: 0.14rem 0 0;
+  line-height: 1.4;
+}
+
+.projected-edge-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+  padding: 0.05rem 0.28rem;
+  background: color-mix(in srgb, var(--bg-paper-elevated) 92%, transparent);
+  border: 1px solid var(--ink-rule);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.projected-edge-pill.edge-inferred {
+  border-color: var(--inferred);
+  color: var(--inferred);
+  border-style: dashed;
+}
+
+.projected-edge-pill.edge-predicted {
+  border-color: var(--signal);
+  color: var(--signal);
+  border-style: dotted;
+}
+
+/* ── Accessibility, Dark-Mode Contrast & Tabular Alignment ────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 999;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--bg-paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+.hero-metric-val,
+.dossier-table td,
+.status-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined dark-mode citation chip contrast (no harsh blinding white boxes) */
+[data-theme='dark'] .cite-chip {
+  background: var(--explicit-soft);
+  color: var(--explicit);
+  border: 1px solid color-mix(in srgb, var(--explicit) 55%, transparent);
+}
+
+[data-theme='dark'] .cite-chip:hover,
+[data-theme='dark'] .cite-chip.active {
+  background: var(--signal);
+  color: #fff;
+  border-color: var(--signal);
+}
+
+.dossier-table tr[tabindex='0']:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+
+
+@media (max-width: 860px) {
+  .pipeline-flow-grid {
+    grid-template-columns: 1fr;
+  }
+  .pipeline-arrow-wrap {
+    transform: rotate(90deg);
+    margin: 0.2rem 0;
+  }
+  .funnel-row {
+    grid-template-columns: 140px 1fr 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-rail-flow,
+  .svg-pulse-ring,
+  .svg-connector-flow,
+  .animated-bar-fill,
+  .funnel-bar,
+  .eval-bar-fill,
+  .loading-pulse-dot {
+    animation: none !important;
+  }
+}
+
+
+
