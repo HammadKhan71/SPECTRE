@@ -1,0 +1,17 @@
+QUESTION:
+{question}
+
+RETRIEVED KNOWLEDGE GRAPH EVIDENCE (Confirmed Facts: EXPLICIT & INFERRED):
+{evidence_block}
+
+MULTI-HOP REASONING PATHS:
+{paths_block}
+
+AGGREGATION / SPARQL TABLE RESULTS (if applicable):
+{table_block}
+
+EMBEDDING-BASED LINK PREDICTIONS (HYPOTHESES ONLY — NOT CONFIRMED FACTS):
+{predictions_block}
+
+INSTRUCTIONS:
+Answer the QUESTION strictly from the RETRIEVED KNOWLEDGE GRAPH EVIDENCE, MULTI-HOP REASONING PATHS, and AGGREGATION / SPARQL TABLE RESULTS above. Cite fact IDs like [F1], [F2] for every factual claim. Distinguish EXPLICIT vs INFERRED facts where relevant. Do NOT treat any item in the EMBEDDING-BASED LINK PREDICTIONS section as a confirmed fact. If the evidence is insufficient, say so plainly.
