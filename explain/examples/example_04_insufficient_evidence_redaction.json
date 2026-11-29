@@ -1,0 +1,79 @@
+{
+  "id": "example_04_insufficient_evidence_redaction",
+  "title": "Example 4 \u2014 Insufficient-Evidence Gate & Redaction Behavior (Out-of-Scope Entity)",
+  "focus_layers": [
+    "INSUFFICIENT_EVIDENCE_GATE"
+  ],
+  "result": {
+    "question": "Which suppliers does SpaceX depend on, and what financial risks affect it?",
+    "mode": "kg_grounded",
+    "insufficient_evidence": true,
+    "gate_reason": "OUT_OF_SCOPE_ENTITY",
+    "answer": "NO EVIDENCE ON FILE: The entity or subject referenced (SpaceX) is not present in the SPECTRE knowledge graph. Only the 20 tracked public companies, 6 verified subsidiaries, and linked financial risks/events are on file.",
+    "missing_items": [
+      "SpaceX"
+    ],
+    "nearest_known_entities": [
+      {
+        "uri": "co:GE",
+        "label": "GE Aerospace",
+        "type": "Company"
+      },
+      {
+        "uri": "sector:Healthcare",
+        "label": "Healthcare",
+        "type": "Sector"
+      },
+      {
+        "uri": "co:TSLA",
+        "label": "Tesla, Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:GOOGL",
+        "label": "Alphabet Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:INSTAGRAM",
+        "label": "Instagram, LLC",
+        "type": "Company"
+      },
+      {
+        "uri": "co:AAPL",
+        "label": "Apple Inc.",
+        "type": "Company"
+      }
+    ],
+    "linked_entities": [],
+    "intent": "entity_suppliers",
+    "retrieval_strategy": "template_sparql",
+    "facts": [],
+    "paths": [],
+    "table_rows": [],
+    "predictions": [],
+    "highlighted_nodes": [
+      "co:GE",
+      "sector:Healthcare",
+      "co:TSLA",
+      "co:GOOGL",
+      "co:INSTAGRAM",
+      "co:AAPL"
+    ],
+    "highlighted_edges": [],
+    "glass_box": {
+      "graph_backend": "rdflib",
+      "sparql_executed": "",
+      "llm_sparql_attempted": null,
+      "llm_sparql_validation_notes": [],
+      "prompt_sent": "[SHORT-CIRCUITED BY INSUFFICIENT-EVIDENCE GATE \u2014 LLM NOT INVOKED]",
+      "system_prompt": "You are SPECTRE (Stock & Portfolio Exposure, Connections, Threat Reasoning Engine), an analytical financial-risk assistant strictly grounded in the SPECTRE RDF Knowledge Graph.\n\nSTRICT GROUNDING RULES:\n1. Answer ONLY using the supplied Knowledge Graph evidence facts ([F1], [F2], ...) and reasoning paths provided in the prompt. Do NOT use external world knowledge to fill in missing metrics, dates, relationships, or entities.\n2. Cite the supporting fact IDs inline using square brackets, e.g., [F1], [F3], whenever you state a claim.\n3. Preserve epistemic provenance explicitly:\n   - Facts tagged [EXPLICIT] are directly asserted in the knowledge graph.\n   - Facts tagged [INFERRED] are logically entailed by OWL 2 RL symbolic rules (e.g., property chains, symmetric properties, inverses). Mention the rule or intermediate entity when helpful.\n   - Items tagged [PREDICTED \u2014 NOT A FACT] come from the KG embedding model and are hypotheses ONLY. NEVER present a [PREDICTED] item as a confirmed fact. Only mention them if the user specifically asks about predicted/potential/unstated links, and explicitly label them as unverified model predictions with their score.\n4. If the supplied facts do not contain enough evidence to answer part or all of the question, explicitly say: \"Insufficient evidence in the SPECTRE knowledge graph\" for the unsupported part. Do NOT guess or hallucinate.\n5. Keep the response concise, precise, structured, and analytical.\n",
+      "model": "openai/gpt-oss-120b",
+      "provider": "openai_compat",
+      "temperature": 0.0,
+      "llm_latency_ms": 0,
+      "total_latency_ms": 2,
+      "cache_hit": false
+    }
+  }
+}

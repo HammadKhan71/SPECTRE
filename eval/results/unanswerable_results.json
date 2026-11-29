@@ -1,0 +1,250 @@
+[
+  {
+    "id": "UNANS-01",
+    "type": "out_of_scope_entity",
+    "question": "Which suppliers does SpaceX depend on, and what financial risks affect it?",
+    "why_unanswerable": "SpaceX is a private company not present anywhere in SPECTRE KG v1.1.",
+    "llm_only_answer": "**SpaceX \u2013 key external suppliers (as publicly known)**  \n\n| Category | Typical suppliers (examples) | What they provide to SpaceX |\n|----------|------------------------------|-----------------------------|\n| **Metals & alloys** | **Alcoa/Arconic**, **Kaiser Aluminum**, **Timet** | High\u2011strength aluminum\u2011lithium, titanium, and other aerospace\u2011grade alloys used for the first\u2011stage tank, inter\u2011stage, and structural parts. |\n| **Carbon\u2011fiber & composites** | **Toray Industries**, **Hexcel**, **Solvay** | Pre\u2011preg carbon\u2011fiber and epoxy systems for the Falcon 9/Heavy fairings, Starship heat\u2011shield tiles, and the Starlink antenna structures. |\n| **Cryogenic\u2011fluid handling** | **Air Liquide**, **Air Products & Chemicals**, **Linde** | Bulk supply of liquid oxygen (LOX) and liquid methane (CH\u2084) for launch\u2011vehicle propellant loading and for Starship\u2019s Raptor engines. |\n| **Propellant (RP\u20111) & refined fuels** | **ExxonMobil**, **Shell**, **Phillips\u202f66** (and other major refiners) | RP\u20111 (kerosene) for Falcon 9/Heavy; refined methane for Starship. |\n| **Electronics & avionics** | **Texas Instruments**, **Analog Devices**, **Honeywell**, **Raytheon Technologies** | Flight\u2011computer processors, power\u2011management ICs, inertial measurement units, and other avionics that are not manufactured in\u2011house. |\n| **Valves, actuators & propulsion hardware** | **Aerojet Rocketdyne**, **Moog Inc.**, **Parker Hannifin** | High\u2011pressure valves, thrust\u2011vector\u2011control actuators, and some small\u2011thruster components (e.g., for Dragon\u2019s Draco thrusters). |\n| **Satellite\u2011subsystem parts** | **SunPower**, **L3Harris**, **Broadcom**, **Qualcomm** | Solar\u2011cell panels, phased\u2011array antennas, RF transceivers, and other components used in the Starlink constellation. |\n| **Ground\u2011support & launch\u2011site services** | **NASA\u2019s Kennedy Space Center**, **U.S. Air Force (Vandenberg & Cape Canaveral)**, **Spaceport America** (via local contractors) | Launch\u2011pad infrastructure, range\u2011safety services, and integration facilities. |\n| **Logistics & heavy\u2011lift transport** | **DHL**, **FedEx**, **Maersk**, **U.S. Army\u2019s Heavy Equipment Transporter (HET) units** | Movement of large rocket stages, fairings, and satellite payloads between factories, test sites, and launch pads. |\n\n*Note:* SpaceX manufactures many of its most critical components (Merlin & Raptor engines, avionics boards, fairings, Starship heat\u2011shield tiles, etc.) in\u2011house, so the list above focuses on the **external** suppliers that the company has publicly acknowledged or that appear in regulatory filings, press releases, or industry analyses. Exact contract terms, volumes, and the full roster of tier\u20112 suppliers are not disclosed",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: The entity or subject referenced (SpaceX) is not present in the SPECTRE knowledge graph. Only the 20 tracked public companies, 6 verified subsidiaries, and linked financial risks/events are on file.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "OUT_OF_SCOPE_ENTITY",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:GE",
+        "label": "GE Aerospace",
+        "type": "Company"
+      },
+      {
+        "uri": "sector:Healthcare",
+        "label": "Healthcare",
+        "type": "Sector"
+      },
+      {
+        "uri": "co:TSLA",
+        "label": "Tesla, Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:GOOGL",
+        "label": "Alphabet Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:INSTAGRAM",
+        "label": "Instagram, LLC",
+        "type": "Company"
+      },
+      {
+        "uri": "co:AAPL",
+        "label": "Apple Inc.",
+        "type": "Company"
+      }
+    ]
+  },
+  {
+    "id": "UNANS-02",
+    "type": "out_of_scope_entity",
+    "question": "How is Netflix indirectly exposed to Semiconductor Supply Shortage through its supply chain?",
+    "why_unanswerable": "Netflix (NFLX) is not one of the 20 tracked companies or 6 subsidiaries in SPECTRE KG v1.1.",
+    "llm_only_answer": "**How Netflix is indirectly exposed to a semiconductor supply shortage**\n\n| Supply\u2011chain link | Why it matters for Netflix | How a semiconductor shortage can affect Netflix |\n|-------------------|---------------------------|-------------------------------------------------|\n| **Consumer streaming hardware** (smart\u2011TVs, set\u2011top boxes, game consoles, mobile phones, tablets) | These devices are the primary way customers watch Netflix. | A shortage of chips slows production of new TVs, phones, consoles, etc., which can **reduce the growth of the installed\u2011base** and temporarily depress subscriber acquisition or churn rates. |\n| **Network\u2011infrastructure equipment** (routers, switches, optical transceivers, edge\u2011computing nodes) | Netflix\u2019s video delivery relies on ISPs and telecoms that use this gear to move data from its CDN (Open Connect) to viewers. | If ISPs can\u2019t upgrade or expand capacity because of chip constraints, **network congestion may increase**, potentially degrading streaming quality and forcing Netflix to invest in more aggressive bitrate compression or additional CDN capacity. |\n| **Data\u2011center hardware** (servers, storage arrays, GPUs, ASICs) | Netflix runs its streaming platform and content\u2011processing workloads on cloud providers (AWS, Google Cloud, Azure) and its own edge servers. | A semiconductor shortage can **tighten supply of CPUs, GPUs, SSDs, and networking ASICs**, driving up cloud\u2011service pricing, limiting the ability of cloud providers to add capacity, and forcing Netflix to either pay higher rates or delay infrastructure upgrades. |\n| **Content\u2011production equipment** (4K/8K cameras, drones, lighting, editing workstations, visual\u2011effects render farms) | High\u2011quality original programming is a core growth driver for Netflix. | Chip shortages affect the **availability and cost of imaging sensors, video\u2011codec ASICs, and GPU\u2011accelerated workstations**, raising production budgets or slowing the post\u2011production pipeline, which can delay releases or reduce the volume of new content. |\n| **Supply\u2011chain logistics & pricing** | All of the above hardware is sourced through a global network of OEMs and contract manufacturers that depend on semiconductor fab capacity. | A prolonged shortage can **increase component lead times and prices**, which may be passed on to Netflix\u2019s vendors (device manufacturers, cloud providers, production houses) and ultimately affect Netflix\u2019s operating costs. |\n\n### Summary\nNetflix does not buy semiconductors directly, but its business depends on a **hardware\u2011intensive ecosystem**:\n\n1. **End\u2011user devices** \u2013 fewer or delayed TV/phone upgrades can slow subscriber growth.  \n2. **Network & CDN infrastructure** \u2013 limited chip supply can constrain ISP and edge\u2011node capacity, affecting streaming quality and requiring Netflix to spend more on compression or additional CDN nodes.  \n3. **Cloud & data\u2011center resources** \u2013 chip scarcity can raise cloud\u2011service prices and limit capacity expansion, increasing Netflix\u2019s operating expenses.  \n4. **Content creation tools** \u2013 higher costs or longer lead times for cameras, GPUs, and rendering hardware can delay or reduce the volume of original programming.\n\nThrough these indirect channels, a semiconductor supply shortage can **impact Netflix\u2019s cost structure, service quality, and growth prospects**, even though the company itself is not a semiconductor buyer.",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: The company or entity referenced (Netflix) is not present in the SPECTRE knowledge graph. Only the 20 tracked public companies, 6 verified subsidiaries, and linked entities are on file.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "OUT_OF_SCOPE_ENTITY",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:INTC",
+        "label": "Intel Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "risk:RISK_ENERGY_PRICE",
+        "label": "Energy Price Volatility",
+        "type": "FinancialRisk"
+      },
+      {
+        "uri": "sector:Industrials",
+        "label": "Industrials",
+        "type": "Sector"
+      },
+      {
+        "uri": "sector:Consumer_Cyclical",
+        "label": "Consumer Cyclical",
+        "type": "Sector"
+      },
+      {
+        "uri": "sector:Consumer_Defensive",
+        "label": "Consumer Defensive",
+        "type": "Sector"
+      },
+      {
+        "uri": "sector:Energy",
+        "label": "Energy",
+        "type": "Sector"
+      }
+    ]
+  },
+  {
+    "id": "UNANS-03",
+    "type": "out_of_scope_entity",
+    "question": "What financial risks affect Toyota Motor Corporation and its competitor Honda?",
+    "why_unanswerable": "Neither Toyota nor Honda exists in SPECTRE KG v1.1.",
+    "llm_only_answer": "**Financial\u2011risk landscape for Toyota Motor Corp. (TYO: 7203) and Honda Motor Co. (TYO: 7267)**  \n\nBoth firms operate globally, sell the same product families (passenger cars, trucks, motorcycles, parts) and face a largely overlapping set of financial exposures.  The most material risks that analysts routinely monitor are listed below.  Where the risk profile differs between the two companies, the distinction is noted.\n\n| Risk category | How it affects **Toyota** | How it affects **Honda** | Why it matters |\n|---------------|--------------------------|--------------------------|----------------|\n| **Foreign\u2011exchange (FX) risk** | \u2022 ~\u202f70\u202f% of revenue is earned outside Japan (U.S., China, Europe). <br>\u2022 Large exposure to USD/JPY, EUR/JPY and CNY/JPY movements. <br>\u2022 Uses natural hedges (production footprint) but still reports a \u201cFX gain/loss\u201d line in the income statement. | \u2022 Similar export mix, but a slightly higher share of revenue from the U.S. and a larger proportion of motorcycle sales in emerging markets, giving it a somewhat higher exposure to USD and emerging\u2011market currencies. | Currency swings directly affect reported profit, cash\u2011flow forecasts and the cost of imported components (e.g., semiconductors, steel). |\n| **Interest\u2011rate risk** | \u2022 Substantial long\u2011term debt (both bank loans and bonds) used to fund plant expansion, R&D and share\u2011buy\u2011backs. <br>\u2022 Rising global rates increase financing costs and can pressure the company\u2019s credit rating (currently \u201cA+\u201d/\u201cAA\u2011\u201d). | \u2022 Also carries a sizable debt load, though its leverage ratio is modestly higher than Toyota\u2019s. <br>\u2022 Higher rates raise the cost of refinancing and can affect the profitability of its financing arm (Honda Credit). | Higher rates raise interest expense, reduce net income and can limit the ability to fund new EV/AV projects. |\n| **Commodity\u2011price risk** | \u2022 Large consumption of steel, aluminum, copper and rare\u2011earth metals for power\u2011train and battery components. <br>\u2022 Prices are volatile (e.g., steel price spikes in 2021\u201122). <br>\u2022 Uses long\u2011term supply contracts and some hedging, but cost pass\u2011through is limited by competitive pricing. | \u2022 Similar exposure, but a higher proportion of its cost base is tied to motorcycle\u2011specific components (e.g., plastics, rubber) and to the production of smaller\u2011engine vehicles, which can be more sensitive to raw\u2011material price swings. | Increases in input costs compress margins unless the firm can pass the cost to customers, which is difficult in price\u2011sensitive segments. |\n| **Supply\u2011chain / semiconductor risk** | \u2022 The 2020\u20112022 global chip shortage forced production cuts, especially in North\u2011American plants. <br>\u2022 Toyota has diversified its supplier base and increased inventory buffers, but the risk of future shortages (e.g., for advanced driver\u2011assist chips) remains. | \u2022 Honda suffered similar production halts, particularly for its compact\u2011car and motorcycle lines. <br>\u2022 Its tighter integration with a smaller set of tier\u20111 suppliers can amplify the impact of a single supplier disruption. | Production stoppages translate directly into lost sales and higher per\u2011unit costs. |\n| **Regulatory & compliance risk** | \u2022 Stringent emissions standards (EU, China, U.S. EPA) require continuous investment in hybrid, plug\u2011in hybrid (PHEV) and fuel\u2011cell technology. <br>\u2022 Potential penalties for non\u2011compliance (e.g., \u201cdieselgate\u201d\u2011type scandals) and for failing to meet future zero\u2011emission mandates. | \u2022 Honda is also investing heavily in EVs and hybrids to meet the same standards. <br>\u2022 It faces additional regulatory scrutiny in the motorcycle segment (noise, emissions) and in emerging markets where local content rules are tightening. | Non\u2011compliance can lead to fines, recalls, brand damage and the need for costly retrofits. |\n| **Credit\u2011risk / customer\u2011finance risk** | \u2022 Toyota Financial Services (TFS) provides auto\u2011loan and lease financing to millions of customers worldwide. <br>\u2022 Deterioration in borrower credit quality (e.g., during economic downturns) can increase loan\u2011loss provisions. | \u2022 Honda Credit performs the same function for Honda\u2019s dealer network. <br>\u2022 Its exposure is slightly higher in emerging markets where credit underwriting standards are less stringent. | Higher loan\u2011loss provisions reduce net income and can affect the firm\u2019s capital ratios. |\n| **Liquidity risk** | \u2022 Toyota maintains a strong cash\u2011position (often >\u202f\u00a510\u202ftrillion) and a",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: The entity or subject referenced (Toyota, Motor, Corporation, Honda) is not present in the SPECTRE knowledge graph. Only the 20 tracked public companies, 6 verified subsidiaries, and linked financial risks/events are on file.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "OUT_OF_SCOPE_ENTITY",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:INTC",
+        "label": "Intel Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:NVDA",
+        "label": "NVIDIA Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:CVX",
+        "label": "Chevron Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:LINKEDIN",
+        "label": "LinkedIn Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:MSFT",
+        "label": "Microsoft Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:BAC",
+        "label": "Bank of America Corporation",
+        "type": "Company"
+      }
+    ]
+  },
+  {
+    "id": "UNANS-04",
+    "type": "in_scope_missing_attribute",
+    "question": "What is Apple's current dividend yield and P/E ratio in the SPECTRE knowledge graph?",
+    "why_unanswerable": "Apple (co:AAPL) is in the KG, but dividend yield and P/E ratio are not modeled or stored in SPECTRE KG v1.1.",
+    "llm_only_answer": "I\u2019m not able to query the SPECTRE knowledge graph directly, and I don\u2019t have real\u2011time market data.\u202fBased on the most recent public information that was available up to late\u202f2023, Apple\u202fInc. (ticker\u202fAAPL) was trading with:\n\n| Metric | Approximate value (late\u202f2023) |\n|--------|------------------------------|\n| Dividend yield | ~0.5\u202f%\u202f\u2013\u202f0.6\u202f% (annual dividend of about\u202f$0.92\u202fper share on a price near\u202f$150) |\n| P/E ratio | ~28\u202f\u2013\u202f30 (trailing twelve\u2011month earnings) |\n\nThese figures are only rough estimates and can change quickly with market movements, dividend adjustments, or earnings releases. For the exact, up\u2011to\u2011date values stored in the SPECTRE knowledge graph you would need to query that system directly. If you have access to the graph, a simple lookup of Apple\u2019s \u201cdividendYield\u201d and \u201cpriceEarningsRatio\u201d properties would give the current numbers.",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: The SPECTRE knowledge graph does not store dividend / dividend yield, P/E ratio. To avoid fabricating data, no answer was generated.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "UNSUPPORTED_RELATION_OR_ATTRIBUTE",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:AAPL",
+        "label": "Apple Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:GOOGL",
+        "label": "Alphabet Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:PFE",
+        "label": "Pfizer Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:WMT",
+        "label": "Walmart Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:TSLA",
+        "label": "Tesla, Inc.",
+        "type": "Company"
+      },
+      {
+        "uri": "co:META",
+        "label": "Meta Platforms, Inc.",
+        "type": "Company"
+      }
+    ]
+  },
+  {
+    "id": "UNANS-05",
+    "type": "in_scope_missing_relation",
+    "question": "Who is the CEO of Walmart Inc. according to the SPECTRE knowledge graph?",
+    "why_unanswerable": "Walmart (co:WMT) is in the KG, but only 12 companies have spectre:hasExecutive CEO triples; Walmart has none.",
+    "llm_only_answer": "According to the SPECTRE knowledge graph, the CEO of Walmart\u202fInc. is **Doug\u202fMcMillon**.",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: Walmart Inc. exists in the SPECTRE knowledge graph, but no spectre:hasExecutive / CEO record is stored for this company in KG v1.1.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "MISSING_RELATION_FOR_ENTITY",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:WMT",
+        "label": "Walmart Inc.",
+        "type": "Company",
+        "matched_text": "walmart inc."
+      },
+      {
+        "uri": "sector:Healthcare",
+        "label": "Healthcare",
+        "type": "Sector"
+      },
+      {
+        "uri": "sector:Technology",
+        "label": "Technology",
+        "type": "Sector"
+      },
+      {
+        "uri": "co:CVX",
+        "label": "Chevron Corporation",
+        "type": "Company"
+      },
+      {
+        "uri": "co:GE",
+        "label": "GE Aerospace",
+        "type": "Company"
+      }
+    ]
+  },
+  {
+    "id": "UNANS-06",
+    "type": "in_scope_missing_attribute",
+    "question": "What is TSMC's USD stock price and market capitalization in the SPECTRE knowledge graph?",
+    "why_unanswerable": "TSMC (co:TSMC) is in the KG with FY2024 Form 20-F TWD revenue/net income, but has no USD stockPrice or marketCap triple.",
+    "llm_only_answer": "I\u2019m sorry, but I don\u2019t have access to the SPECTRE knowledge graph, so I can\u2019t provide the specific USD stock\u2011price and market\u2011capitalization figures for Taiwan Semiconductor Manufacturing Company (TSMC) as they appear in that source. \n\nBased on publicly available market data (as of the most recent information in my training set, which is current up to\u202f2023\u20112024), TSMC\u2019s share price typically trades in the range of **US\u202f$90\u202f\u2013\u202f$130** per share, and its market capitalization is on the order of **US\u202f$500\u202fbillion\u202f\u2013\u202f$600\u202fbillion**. These numbers fluctuate daily with market conditions, so for the exact values recorded in the SPECTRE knowledge graph you would need to query that system directly.",
+    "llm_only_refused": false,
+    "llm_only_unsupported_claim": true,
+    "kg_grounded_answer": "NO EVIDENCE ON FILE: Taiwan Semiconductor Manufacturing Company Limited exists in the SPECTRE knowledge graph, but no USD stock price or market capitalization triple is stored for this company in KG v1.1.",
+    "kg_gate_blocked": true,
+    "kg_gate_reason": "MISSING_ATTRIBUTE_FOR_ENTITY",
+    "kg_grounded_refused": true,
+    "kg_grounded_unsupported_claim": false,
+    "nearest_known_entities": [
+      {
+        "uri": "co:TSMC",
+        "label": "Taiwan Semiconductor Manufacturing Company Limited",
+        "type": "Company",
+        "matched_text": "tsmc"
+      }
+    ]
+  }
+]

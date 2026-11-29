@@ -1,0 +1,72 @@
+[
+  {
+    "cq_id": "CQ1",
+    "category": "Multi-Hop",
+    "sparql_id": "CQ1",
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions through a supplier or parent company, and through which intermediary does the risk propagate?",
+    "selection_rationale": "2-hop multi-hop traversal across dependsOnSupplier / isSubsidiaryOf -> isExposedToRisk."
+  },
+  {
+    "cq_id": "CQ2",
+    "category": "Multi-Hop",
+    "sparql_id": "CQ2",
+    "question": "Which pairs of companies share indirect exposure to Semiconductor Supply Shortage because they both depend on TSMC as a supplier?",
+    "selection_rationale": "Multi-hop shared-intermediary join testing correlated supply-chain contagion."
+  },
+  {
+    "cq_id": "CQ3",
+    "category": "Multi-Hop",
+    "sparql_id": "CQ3",
+    "question": "For CEO Jensen Huang, which financial risks directly affect the company he leads, and what market events triggered those risks?",
+    "selection_rationale": "4-class multi-hop traversal: Executive -> Company -> FinancialRisk -> MarketEvent."
+  },
+  {
+    "cq_id": "CQ5",
+    "category": "Multi-Hop",
+    "sparql_id": "CQ5",
+    "question": "Through how many intermediate supply-chain hops does risk propagate from TSMC to downstream companies such as Boeing, GE Aerospace, and Walmart?",
+    "selection_rationale": "Multi-hop path-length reasoning (1, 2, and 3 hops) fixed in v1.1."
+  },
+  {
+    "cq_id": "CQ6",
+    "category": "Inference",
+    "sparql_id": "CQ6",
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions in the SPECTRE graph via symbolic reasoning even though no indirect exposure triple is stored explicitly?",
+    "selection_rationale": "Inference-dependent: relies 100% on OWL2-RL owl:propertyChainAxiom (dependsOnSupplier/isSubsidiaryOf o isExposedToRisk)."
+  },
+  {
+    "cq_id": "CQ7",
+    "category": "Inference",
+    "sparql_id": "CQ7",
+    "question": "Which high-severity financial risks create indirect competitive risk pressure on Intel Corporation through symmetric competitor relationships?",
+    "selection_rationale": "Inference-dependent: requires owl:SymmetricProperty closure on isCompetitorOf (e.g., INTC <- NVDA, AMD, TSMC, SAMSUNG)."
+  },
+  {
+    "cq_id": "CQ8",
+    "category": "Inference",
+    "sparql_id": "CQ8",
+    "question": "Which companies belong to the Energy sector broadly affected by Energy Price Volatility via riskAffectsSector?",
+    "selection_rationale": "Schema/inference sector-level risk mapping via riskAffectsSector and belongsToSector."
+  },
+  {
+    "cq_id": "CQ9",
+    "category": "Aggregation",
+    "sparql_id": "CQ9",
+    "question": "Which companies have the highest total number of distinct financial risk exposures (direct plus inferred indirect) in the SPECTRE knowledge graph, ranked by count?",
+    "selection_rationale": "Aggregation (COUNT DISTINCT + GROUP BY) over union of explicit and OWL2-RL inferred exposures."
+  },
+  {
+    "cq_id": "CQ10",
+    "category": "Aggregation",
+    "sparql_id": "CQ10",
+    "question": "What is the average market capitalization of companies exposed (directly or indirectly) to Semiconductor Supply Shortage versus unexposed peers in the SPECTRE graph?",
+    "selection_rationale": "Quantitative aggregation (AVG + GROUP BY) over KG-specific market-cap snapshot — genuinely LLM-difficult without KG access."
+  },
+  {
+    "cq_id": "CQ14",
+    "category": "LLM-Difficult",
+    "sparql_id": "CQ14",
+    "question": "In the SPECTRE AI & Semiconductor Infrastructure Model Portfolio, which upstream suppliers form correlated indirect risk choke points across the most portfolio holdings?",
+    "selection_rationale": "LLM-difficult portfolio graph analysis over custom portfolio holdings & supply-chain cut vertices."
+  }
+]

@@ -1,0 +1,601 @@
+[
+  {
+    "cq_id": "CQ1",
+    "category": "Multi-Hop",
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions through a supplier or parent company, and through which intermediary does the risk propagate?",
+    "derivation_method": "2-hop SPARQL traversal across dependsOnSupplier / isSubsidiaryOf -> isExposedToRisk(RISK_CHINA_GEOPOLITICAL)",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?companyName ?linkType ?viaName\nWHERE {\n    { ?company spectre:dependsOnSupplier ?via . BIND(\"dependsOnSupplier\" AS ?linkType) }\n    UNION\n    { ?company spectre:isSubsidiaryOf ?via . BIND(\"isSubsidiaryOf\" AS ?linkType) }\n    ?company rdfs:label ?companyName .\n    ?via rdfs:label ?viaName ;\n         spectre:isExposedToRisk risk:RISK_CHINA_GEOPOLITICAL .\n}\nORDER BY ?companyName ?viaName",
+    "row_count": 33,
+    "expected_answer_summary": "11 companies indirectly exposed to China-US Geopolitical Tensions (Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., GE Aerospace, Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, etc.) via suppliers/parents: Advanced Micro Devices, Inc., Intel Corporation, NVIDIA Corporation, Samsung Electronics Co., Ltd., Taiwan Semiconductor Manufacturing Company Limited.",
+    "grading_key_tokens": [
+      "Apple",
+      "Microsoft",
+      "NVIDIA",
+      "Amazon",
+      "Alphabet",
+      "Meta",
+      "TSMC",
+      "Samsung"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "Advanced Micro Devices, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Samsung Electronics Co., Ltd."
+      },
+      {
+        "companyName": "Advanced Micro Devices, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Taiwan Semiconductor Manufacturing Company Limited"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Advanced Micro Devices, Inc."
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Intel Corporation"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "NVIDIA Corporation"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Samsung Electronics Co., Ltd."
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Taiwan Semiconductor Manufacturing Company Limited"
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Advanced Micro Devices, Inc."
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Intel Corporation"
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "NVIDIA Corporation"
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Samsung Electronics Co., Ltd."
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Taiwan Semiconductor Manufacturing Company Limited"
+      },
+      {
+        "companyName": "Apple Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Intel Corporation"
+      },
+      {
+        "companyName": "Apple Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Samsung Electronics Co., Ltd."
+      },
+      {
+        "companyName": "Apple Inc.",
+        "linkType": "dependsOnSupplier",
+        "viaName": "Taiwan Semiconductor Manufacturing Company Limited"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ2",
+    "category": "Multi-Hop",
+    "question": "Which pairs of companies share indirect exposure to Semiconductor Supply Shortage because they both depend on TSMC as a supplier?",
+    "derivation_method": "Shared-supplier join over co:TSMC exposed to RISK_SEMICONDUCTOR_SHORTAGE",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?company1Name ?company2Name\nWHERE {\n    ?c1 spectre:dependsOnSupplier co:TSMC ; rdfs:label ?company1Name .\n    ?c2 spectre:dependsOnSupplier co:TSMC ; rdfs:label ?company2Name .\n    co:TSMC spectre:isExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE .\n    FILTER (?c1 != ?c2 && STR(?company1Name) < STR(?company2Name))\n}\nORDER BY ?company1Name ?company2Name",
+    "row_count": 36,
+    "expected_answer_summary": "36 pairs among 9 TSMC-dependent companies (Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, NVIDIA Corporation, Tesla, Inc.).",
+    "grading_key_tokens": [
+      "Apple",
+      "NVIDIA",
+      "AMD",
+      "Intel",
+      "Tesla",
+      "Microsoft",
+      "Amazon",
+      "Alphabet",
+      "Meta"
+    ],
+    "raw_rows_sample": [
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Alphabet Inc."
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Amazon.com, Inc."
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Apple Inc."
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Intel Corporation"
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Meta Platforms, Inc."
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Microsoft Corporation"
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "NVIDIA Corporation"
+      },
+      {
+        "company1Name": "Advanced Micro Devices, Inc.",
+        "company2Name": "Tesla, Inc."
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Amazon.com, Inc."
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Apple Inc."
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Intel Corporation"
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Meta Platforms, Inc."
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Microsoft Corporation"
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "NVIDIA Corporation"
+      },
+      {
+        "company1Name": "Alphabet Inc.",
+        "company2Name": "Tesla, Inc."
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ3",
+    "category": "Multi-Hop",
+    "question": "For CEO Jensen Huang, which financial risks directly affect the company he leads, and what market events triggered those risks?",
+    "derivation_method": "4-class traversal: exec:EXEC_JENSEN -> co:NVDA -> FinancialRisk -> MarketEvent",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?companyName ?riskLabel ?marketEventLabel ?eventDate\nWHERE {\n    exec:EXEC_JENSEN spectre:executiveName ?execName .\n    ?company spectre:hasExecutive exec:EXEC_JENSEN ;\n             rdfs:label ?companyName ;\n             spectre:isExposedToRisk ?risk .\n    ?risk rdfs:label ?riskLabel ;\n          spectre:triggeredBy ?ev .\n    ?ev rdfs:label ?marketEventLabel ;\n        spectre:eventDate ?eventDate .\n}\nORDER BY ?riskLabel ?eventDate",
+    "row_count": 4,
+    "expected_answer_summary": "NVIDIA Corporation: risks China-US Geopolitical Tensions, Semiconductor Supply Shortage triggered by CHIPS and Science Act 2022 (2022-08-09), COVID-19 Global Supply Chain Disruption (2020-03-11), US China Chip Export Restrictions (2022-10-07).",
+    "grading_key_tokens": [
+      "NVIDIA",
+      "China-US Geopolitical",
+      "Semiconductor Supply Shortage",
+      "US China Chip Export Restrictions",
+      "CHIPS and Science Act",
+      "COVID-19"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "China-US Geopolitical Tensions",
+        "marketEventLabel": "US China Chip Export Restrictions",
+        "eventDate": "2022-10-07"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEventLabel": "COVID-19 Global Supply Chain Disruption",
+        "eventDate": "2020-03-11"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEventLabel": "CHIPS and Science Act 2022",
+        "eventDate": "2022-08-09"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEventLabel": "US China Chip Export Restrictions",
+        "eventDate": "2022-10-07"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ5",
+    "category": "Multi-Hop",
+    "question": "Through how many intermediate supply-chain hops does risk propagate from TSMC to downstream companies such as Boeing, GE Aerospace, and Walmart?",
+    "derivation_method": "Exact shortest supply-chain hop counts (1-3 hops) downstream from co:TSMC",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?companyName (MIN(?hops) AS ?shortestHops) (SAMPLE(?pathDesc) AS ?examplePath)\nWHERE {\n    {\n        ?downstream spectre:dependsOnSupplier co:TSMC ;\n                    rdfs:label ?companyName .\n        BIND(1 AS ?hops)\n        BIND(CONCAT(?companyName, \" -> TSMC\") AS ?pathDesc)\n    } UNION {\n        ?downstream spectre:dependsOnSupplier ?mid1 .\n        ?mid1       spectre:dependsOnSupplier co:TSMC .\n        ?downstream rdfs:label ?companyName .\n        ?mid1       rdfs:label ?m1Name .\n        FILTER (?downstream != co:TSMC && ?mid1 != co:TSMC)\n        BIND(2 AS ?hops)\n        BIND(CONCAT(?companyName, \" -> \", ?m1Name, \" -> TSMC\") AS ?pathDesc)\n    } UNION {\n        ?downstream spectre:dependsOnSupplier ?mid1 .\n        ?mid1       spectre:dependsOnSupplier ?mid2 .\n        ?mid2       spectre:dependsOnSupplier co:TSMC .\n        ?downstream rdfs:label ?companyName .\n        ?mid1       rdfs:label ?m1Name .\n        ?mid2       rdfs:label ?m2Name .\n        FILTER (?downstream != co:TSMC && ?mid1 != ?mid2)\n        BIND(3 AS ?hops)\n        BIND(CONCAT(?companyName, \" -> \", ?m1Name, \" -> \", ?m2Name, \" -> TSMC\") AS ?pathDesc)\n    }\n}\nGROUP BY ?companyName\nORDER BY ?shortestHops ?companyName",
+    "row_count": 13,
+    "expected_answer_summary": "1 hop: 9 companies (AAPL, NVDA, AMD, INTC, MSFT, AMZN, GOOGL, META, TSLA); 2 hops: GE Aerospace (via Intel), Walmart (via Microsoft), JPMorgan Chase (via Amazon); 3 hops: The Boeing Company (Boeing -> GE Aerospace -> Intel -> TSMC).",
+    "grading_key_tokens": [
+      "Boeing",
+      "3",
+      "GE Aerospace",
+      "2",
+      "Walmart",
+      "Intel"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "Advanced Micro Devices, Inc.",
+        "shortestHops": "1",
+        "examplePath": "Advanced Micro Devices, Inc. -> TSMC"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "shortestHops": "1",
+        "examplePath": "Alphabet Inc. -> TSMC"
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "shortestHops": "1",
+        "examplePath": "Amazon.com, Inc. -> TSMC"
+      },
+      {
+        "companyName": "Apple Inc.",
+        "shortestHops": "1",
+        "examplePath": "Apple Inc. -> TSMC"
+      },
+      {
+        "companyName": "Intel Corporation",
+        "shortestHops": "1",
+        "examplePath": "Intel Corporation -> TSMC"
+      },
+      {
+        "companyName": "Meta Platforms, Inc.",
+        "shortestHops": "1",
+        "examplePath": "Meta Platforms, Inc. -> TSMC"
+      },
+      {
+        "companyName": "Microsoft Corporation",
+        "shortestHops": "1",
+        "examplePath": "Microsoft Corporation -> TSMC"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "shortestHops": "1",
+        "examplePath": "NVIDIA Corporation -> TSMC"
+      },
+      {
+        "companyName": "Tesla, Inc.",
+        "shortestHops": "1",
+        "examplePath": "Tesla, Inc. -> TSMC"
+      },
+      {
+        "companyName": "GE Aerospace",
+        "shortestHops": "2",
+        "examplePath": "GE Aerospace -> Intel Corporation -> TSMC"
+      },
+      {
+        "companyName": "JPMorgan Chase & Co.",
+        "shortestHops": "2",
+        "examplePath": "JPMorgan Chase & Co. -> Amazon.com, Inc. -> TSMC"
+      },
+      {
+        "companyName": "Walmart Inc.",
+        "shortestHops": "2",
+        "examplePath": "Walmart Inc. -> Microsoft Corporation -> TSMC"
+      },
+      {
+        "companyName": "The Boeing Company",
+        "shortestHops": "3",
+        "examplePath": "The Boeing Company -> GE Aerospace -> Intel Corporation -> TSMC"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ6",
+    "category": "Inference",
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions in the SPECTRE graph via symbolic reasoning even though no indirect exposure triple is stored explicitly?",
+    "derivation_method": "OWL2-RL owl:propertyChainAxiom inference for spectre:isIndirectlyExposedToRisk risk:RISK_CHINA_GEOPOLITICAL (0 explicit rows -> 11 inferred)",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?companyName ?riskLabel\nWHERE {\n    ?company rdf:type                          spectre:Company ;\n             rdfs:label                        ?companyName ;\n             spectre:isIndirectlyExposedToRisk risk:RISK_CHINA_GEOPOLITICAL .\n    risk:RISK_CHINA_GEOPOLITICAL rdfs:label    ?riskLabel .\n}\nORDER BY ?companyName",
+    "row_count": 11,
+    "expected_answer_summary": "11 companies inferred via OWL2-RL property chain (0 stored explicitly): Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., GE Aerospace, Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, Mobileye Global Inc., NVIDIA Corporation, Tesla, Inc..",
+    "grading_key_tokens": [
+      "Apple",
+      "Microsoft",
+      "NVIDIA",
+      "Amazon",
+      "Alphabet",
+      "Meta",
+      "Tesla",
+      "Intel",
+      "AMD"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "Advanced Micro Devices, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Amazon.com, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Apple Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "GE Aerospace",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Intel Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Meta Platforms, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Microsoft Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Mobileye Global Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "companyName": "Tesla, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ7",
+    "category": "Inference",
+    "question": "Which high-severity financial risks create indirect competitive risk pressure on Intel Corporation through symmetric competitor relationships?",
+    "derivation_method": "OWL2-RL owl:SymmetricProperty closure on isCompetitorOf for co:INTC joined with high-severity risks",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?competitorName ?riskLabel\nWHERE {\n    co:INTC spectre:isCompetitorOf ?comp .\n    ?comp rdfs:label ?competitorName ;\n          spectre:isExposedToRisk ?risk .\n    ?risk rdfs:label ?riskLabel ;\n          spectre:riskSeverity \"high\"^^xsd:string .\n}\nORDER BY ?competitorName ?riskLabel",
+    "row_count": 8,
+    "expected_answer_summary": "Intel's symmetric competitors (Advanced Micro Devices, Inc., NVIDIA Corporation, Samsung Electronics Co., Ltd., Taiwan Semiconductor Manufacturing Company Limited) expose it to competitive pressure from high-severity risks: China-US Geopolitical Tensions, Semiconductor Supply Shortage.",
+    "grading_key_tokens": [
+      "NVIDIA",
+      "AMD",
+      "TSMC",
+      "Samsung",
+      "China-US Geopolitical",
+      "Semiconductor Supply Shortage"
+    ],
+    "raw_rows_sample": [
+      {
+        "competitorName": "Advanced Micro Devices, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "competitorName": "Advanced Micro Devices, Inc.",
+        "riskLabel": "Semiconductor Supply Shortage"
+      },
+      {
+        "competitorName": "NVIDIA Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "competitorName": "NVIDIA Corporation",
+        "riskLabel": "Semiconductor Supply Shortage"
+      },
+      {
+        "competitorName": "Samsung Electronics Co., Ltd.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "competitorName": "Samsung Electronics Co., Ltd.",
+        "riskLabel": "Semiconductor Supply Shortage"
+      },
+      {
+        "competitorName": "Taiwan Semiconductor Manufacturing Company Limited",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "competitorName": "Taiwan Semiconductor Manufacturing Company Limited",
+        "riskLabel": "Semiconductor Supply Shortage"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ8",
+    "category": "Inference",
+    "question": "Which companies belong to the Energy sector broadly affected by Energy Price Volatility via riskAffectsSector?",
+    "derivation_method": "Sector-level risk mapping via riskAffectsSector(sector:Energy) & belongsToSector",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?companyName ?riskLabel\nWHERE {\n    ?c spectre:belongsToSector sector:Energy ; rdfs:label ?companyName .\n    risk:RISK_ENERGY_PRICE spectre:riskAffectsSector sector:Energy ; rdfs:label ?riskLabel .\n}\nORDER BY ?companyName",
+    "row_count": 2,
+    "expected_answer_summary": "Energy sector companies affected by Energy Price Volatility: Chevron Corporation, ExxonMobil Holdings Corporation.",
+    "grading_key_tokens": [
+      "Chevron",
+      "ExxonMobil"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "Chevron Corporation",
+        "riskLabel": "Energy Price Volatility"
+      },
+      {
+        "companyName": "ExxonMobil Holdings Corporation",
+        "riskLabel": "Energy Price Volatility"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ9",
+    "category": "Aggregation",
+    "question": "Which companies have the highest total number of distinct financial risk exposures (direct plus inferred indirect) in the SPECTRE knowledge graph, ranked by count?",
+    "derivation_method": "SPARQL COUNT(DISTINCT ?risk) over explicit isExposedToRisk UNION OWL2-RL inferred isIndirectlyExposedToRisk",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?companyName (COUNT(DISTINCT ?risk) AS ?totalExposures)\nWHERE {\n    ?company rdf:type   spectre:Company ;\n             rdfs:label ?companyName .\n    {\n        ?company spectre:isExposedToRisk ?risk .\n    } UNION {\n        ?company spectre:isIndirectlyExposedToRisk ?risk .\n    }\n}\nGROUP BY ?companyName\nORDER BY DESC(?totalExposures) ?companyName",
+    "row_count": 26,
+    "expected_answer_summary": "Top-ranked companies by total distinct risk exposures (direct + inferred): Amazon.com, Inc. (5), JPMorgan Chase & Co. (5), Microsoft Corporation (5), Alphabet Inc. (4), Apple Inc. (4).",
+    "grading_key_tokens": [
+      "Amazon.com,",
+      "5",
+      "JPMorgan"
+    ],
+    "raw_rows_sample": [
+      {
+        "companyName": "Amazon.com, Inc.",
+        "totalExposures": "5"
+      },
+      {
+        "companyName": "JPMorgan Chase & Co.",
+        "totalExposures": "5"
+      },
+      {
+        "companyName": "Microsoft Corporation",
+        "totalExposures": "5"
+      },
+      {
+        "companyName": "Alphabet Inc.",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "Apple Inc.",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "GE Aerospace",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "Meta Platforms, Inc.",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "NVIDIA Corporation",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "Tesla, Inc.",
+        "totalExposures": "4"
+      },
+      {
+        "companyName": "Advanced Micro Devices, Inc.",
+        "totalExposures": "3"
+      },
+      {
+        "companyName": "Bank of America Corporation",
+        "totalExposures": "3"
+      },
+      {
+        "companyName": "Intel Corporation",
+        "totalExposures": "3"
+      },
+      {
+        "companyName": "Mobileye Global Inc.",
+        "totalExposures": "3"
+      },
+      {
+        "companyName": "Walmart Inc.",
+        "totalExposures": "3"
+      },
+      {
+        "companyName": "Whole Foods Market, Inc.",
+        "totalExposures": "3"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ10",
+    "category": "Aggregation",
+    "question": "What is the average market capitalization of companies exposed (directly or indirectly) to Semiconductor Supply Shortage versus unexposed peers in the SPECTRE graph?",
+    "derivation_method": "SPARQL AVG(spectre:marketCap) grouped by exposure to RISK_SEMICONDUCTOR_SHORTAGE over KG v1.1 marketCap snapshot",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?exposureGroup (COUNT(DISTINCT ?company) AS ?companyCount) (AVG(?mcap) AS ?avgMarketCapUSD)\nWHERE {\n    ?company rdf:type          spectre:Company ;\n             spectre:marketCap ?mcap .\n    BIND(\n        IF(\n            EXISTS { ?company spectre:isExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE }\n            || EXISTS { ?company spectre:isIndirectlyExposedToRisk risk:RISK_SEMICONDUCTOR_SHORTAGE },\n            \"Exposed (Direct or Indirect)\",\n            \"Unexposed\"\n        ) AS ?exposureGroup\n    )\n}\nGROUP BY ?exposureGroup\nORDER BY ?exposureGroup",
+    "row_count": 2,
+    "expected_answer_summary": "Exposed (Direct or Indirect): n=13, avg=$1,995.17B; Unexposed: n=6, avg=$543.98B.",
+    "grading_key_tokens": [
+      "1,995.17",
+      "543.98"
+    ],
+    "raw_rows_sample": [
+      {
+        "exposureGroup": "Exposed (Direct or Indirect)",
+        "companyCount": "13",
+        "avgMarketCapUSD": "1995168730820.923076923076923"
+      },
+      {
+        "exposureGroup": "Unexposed",
+        "companyCount": "6",
+        "avgMarketCapUSD": "543982720341.3333333333333333"
+      }
+    ]
+  },
+  {
+    "cq_id": "CQ14",
+    "category": "LLM-Difficult",
+    "question": "In the SPECTRE AI & Semiconductor Infrastructure Model Portfolio, which upstream suppliers form correlated indirect risk choke points across the most portfolio holdings?",
+    "derivation_method": "SPARQL aggregation over PORTFOLIO_AI_INFRA holdings ranking upstream choke-point suppliers by exposed holdings count",
+    "sparql_used": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?portfolioLabel ?supplierName (COUNT(DISTINCT ?holding) AS ?exposedHoldings) (GROUP_CONCAT(DISTINCT ?holdingTicker; separator=\", \") AS ?tickers) (GROUP_CONCAT(DISTINCT ?riskLabel; separator=\"; \") AS ?propagatedRisks)\nWHERE {\n    portfolio:PORTFOLIO_AI_INFRA rdfs:label ?portfolioLabel ;\n                                 spectre:includesStock ?stock .\n    ?holding spectre:isListedAs        ?stock ;\n             spectre:dependsOnSupplier ?supplier .\n    ?stock   spectre:tickerSymbol      ?holdingTicker .\n    ?supplier rdfs:label               ?supplierName ;\n              spectre:isExposedToRisk  ?risk .\n    ?risk    rdfs:label                ?riskLabel .\n}\nGROUP BY ?portfolioLabel ?supplierName\nORDER BY DESC(?exposedHoldings) ?supplierName",
+    "row_count": 5,
+    "expected_answer_summary": "AI Infrastructure Model Portfolio choke-point suppliers: Taiwan Semiconductor Manufacturing Company Limited (7 holdings: AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA); Samsung Electronics Co., Ltd. (6 holdings: AAPL, AMD, AMZN, GOOGL, MSFT, NVDA); Intel Corporation (5 holdings: AAPL, AMZN, GOOGL, META, MSFT); Advanced Micro Devices, Inc. (4 holdings: AMZN, GOOGL, META, MSFT).",
+    "grading_key_tokens": [
+      "TSMC",
+      "Intel",
+      "Samsung",
+      "NVIDIA",
+      "AMD"
+    ],
+    "raw_rows_sample": [
+      {
+        "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+        "supplierName": "Taiwan Semiconductor Manufacturing Company Limited",
+        "exposedHoldings": "7",
+        "tickers": "AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA",
+        "propagatedRisks": "China-US Geopolitical Tensions; Semiconductor Supply Shortage"
+      },
+      {
+        "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+        "supplierName": "Samsung Electronics Co., Ltd.",
+        "exposedHoldings": "6",
+        "tickers": "AAPL, AMD, AMZN, GOOGL, MSFT, NVDA",
+        "propagatedRisks": "China-US Geopolitical Tensions; Semiconductor Supply Shortage"
+      },
+      {
+        "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+        "supplierName": "Intel Corporation",
+        "exposedHoldings": "5",
+        "tickers": "AAPL, AMZN, GOOGL, META, MSFT",
+        "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; Semiconductor Supply Shortage"
+      },
+      {
+        "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+        "supplierName": "Advanced Micro Devices, Inc.",
+        "exposedHoldings": "4",
+        "tickers": "AMZN, GOOGL, META, MSFT",
+        "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; Semiconductor Supply Shortage"
+      },
+      {
+        "portfolioLabel": "AI & Semiconductor Infrastructure Model Portfolio",
+        "supplierName": "NVIDIA Corporation",
+        "exposedHoldings": "4",
+        "tickers": "AMZN, GOOGL, META, MSFT",
+        "propagatedRisks": "China-US Geopolitical Tensions; Patent Litigation Risk; AI Regulatory Uncertainty; Semiconductor Supply Shortage"
+      }
+    ]
+  }
+]

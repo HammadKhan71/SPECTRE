@@ -1,0 +1,330 @@
+{
+  "id": "example_02_exec_event_causal_chain",
+  "title": "Example 2 \u2014 4-Class Multi-Hop Executive-to-Market-Event Causal Chain",
+  "focus_layers": [
+    "EXPLICIT",
+    "GENERATED"
+  ],
+  "result": {
+    "question": "For CEO Jensen Huang, which financial risks directly affect the company he leads, and what market events triggered those risks?",
+    "mode": "kg_grounded",
+    "insufficient_evidence": false,
+    "gate_reason": "OK",
+    "answer": "**CEO\u202fJensen\u202fHuang \u2192 NVIDIA Corporation** \u2013\u202fJensen\u202fHuang is the CEO of NVIDIA\u202fCorporation\u202f[\u202fF1\u202f].\n\n### Direct financial risks to NVIDIA (and therefore to Jensen\u202fHuang\u2019s company)\n\n| Risk | How the risk is linked to NVIDIA | Triggering market event(s) |\n|------|----------------------------------|----------------------------|\n| **China\u2011US Geopolitical Tensions** | NVIDIA is *directly exposed* to this risk\u202f[\u202fF2\u202f] | **US\u202fChina Chip Export Restrictions** (10\u202fOct\u202f2022)\u202f\u2014\u202fthe geopolitical tension was *triggered* by this export restriction\u202f[\u202fF3\u202f] |\n| **Semiconductor Supply Shortage** | NVIDIA is *directly exposed* to this risk\u202f[\u202fF4\u202f] | \u2022 **COVID\u201119 Global Supply Chain Disruption** (11\u202fMar\u202f2020)\u202f\u2014\u202ftriggered the shortage\u202f[\u202fF5\u202f] <br>\u2022 **CHIPS and Science Act\u202f2022** (9\u202fAug\u202f2022)\u202f\u2014\u202ftriggered the shortage\u202f[\u202fF6\u202f] <br>\u2022 **US\u202fChina Chip Export Restrictions** (10\u202fOct\u202f2022)\u202f\u2014\u202falso triggered the shortage\u202f[\u202fF7\u202f] |\n\n**Summary**\n\n- The two financial risks that directly affect the company led by Jensen\u202fHuang are **China\u2011US Geopolitical Tensions** and **Semiconductor Supply Shortage**.\n- These risks stem from three market events: the **US\u202fChina Chip Export Restrictions** (affecting both risks), the **COVID\u201119 Global Supply Chain Disruption**, and the **CHIPS and Science Act\u202f2022** (both affecting the semiconductor shortage).",
+    "llm_error": null,
+    "missing_items": [],
+    "nearest_known_entities": [],
+    "linked_entities": [
+      {
+        "uri": "exec:EXEC_JENSEN",
+        "label": "Jensen Huang",
+        "type": "CEO",
+        "matched_text": "jensen huang"
+      },
+      {
+        "uri": "spectre:Company",
+        "label": "Company",
+        "type": "Entity",
+        "matched_text": "company"
+      },
+      {
+        "uri": "spectre:CEO",
+        "label": "CEO",
+        "type": "Entity",
+        "matched_text": "ceo"
+      }
+    ],
+    "intent": "cq3_exec_risk_event",
+    "retrieval_strategy": "template_sparql",
+    "facts": [
+      {
+        "subject": "co:NVDA",
+        "subject_label": "NVIDIA Corporation",
+        "predicate": "spectre:hasExecutive",
+        "object": "exec:EXEC_JENSEN",
+        "object_label": "Jensen Huang",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "NVIDIA Corporation is led by CEO Jensen Huang",
+        "id": "F1"
+      },
+      {
+        "subject": "co:NVDA",
+        "subject_label": "NVIDIA Corporation",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "NVIDIA Corporation is directly exposed to China-US Geopolitical Tensions",
+        "id": "F2"
+      },
+      {
+        "subject": "risk:RISK_CHINA_GEOPOLITICAL",
+        "subject_label": "China-US Geopolitical Tensions",
+        "predicate": "spectre:triggeredBy",
+        "object": "event:MKT_US_CHINA_SANCTIONS_2022",
+        "object_label": "US China Chip Export Restrictions",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "China-US Geopolitical Tensions was triggered by US China Chip Export Restrictions (2022-10-07)",
+        "id": "F3"
+      },
+      {
+        "subject": "co:NVDA",
+        "subject_label": "NVIDIA Corporation",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "object_label": "Semiconductor Supply Shortage",
+        "status": "EXPLICIT",
+        "provenance": "NVIDIA FY2025 Form 10-K Item 1A (CoWoS advanced packaging and foundry supply constraints)",
+        "text": "NVIDIA Corporation is directly exposed to Semiconductor Supply Shortage",
+        "id": "F4"
+      },
+      {
+        "subject": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "subject_label": "Semiconductor Supply Shortage",
+        "predicate": "spectre:triggeredBy",
+        "object": "event:MKT_COVID_SUPPLY_2020",
+        "object_label": "COVID-19 Global Supply Chain Disruption",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Semiconductor Supply Shortage was triggered by COVID-19 Global Supply Chain Disruption (2020-03-11)",
+        "id": "F5"
+      },
+      {
+        "subject": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "subject_label": "Semiconductor Supply Shortage",
+        "predicate": "spectre:triggeredBy",
+        "object": "event:MKT_CHIP_ACT_2022",
+        "object_label": "CHIPS and Science Act 2022",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Semiconductor Supply Shortage was triggered by CHIPS and Science Act 2022 (2022-08-09)",
+        "id": "F6"
+      },
+      {
+        "subject": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "subject_label": "Semiconductor Supply Shortage",
+        "predicate": "spectre:triggeredBy",
+        "object": "event:MKT_US_CHINA_SANCTIONS_2022",
+        "object_label": "US China Chip Export Restrictions",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Semiconductor Supply Shortage was triggered by US China Chip Export Restrictions (2022-10-07)",
+        "id": "F7"
+      }
+    ],
+    "paths": [
+      {
+        "hops": 3,
+        "nodes": [
+          "exec:EXEC_JENSEN",
+          "co:NVDA",
+          "risk:RISK_CHINA_GEOPOLITICAL",
+          "event:MKT_US_CHINA_SANCTIONS_2022"
+        ],
+        "labels": [
+          "Jensen Huang",
+          "NVIDIA Corporation",
+          "China-US Geopolitical Tensions",
+          "US China Chip Export Restrictions"
+        ],
+        "edges": [
+          "spectre:hasExecutive",
+          "spectre:isExposedToRisk",
+          "spectre:triggeredBy"
+        ],
+        "summary": "Jensen Huang -> NVIDIA Corporation -> China-US Geopolitical Tensions -> US China Chip Export Restrictions (2022-10-07)"
+      },
+      {
+        "hops": 3,
+        "nodes": [
+          "exec:EXEC_JENSEN",
+          "co:NVDA",
+          "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+          "event:MKT_COVID_SUPPLY_2020"
+        ],
+        "labels": [
+          "Jensen Huang",
+          "NVIDIA Corporation",
+          "Semiconductor Supply Shortage",
+          "COVID-19 Global Supply Chain Disruption"
+        ],
+        "edges": [
+          "spectre:hasExecutive",
+          "spectre:isExposedToRisk",
+          "spectre:triggeredBy"
+        ],
+        "summary": "Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> COVID-19 Global Supply Chain Disruption (2020-03-11)"
+      },
+      {
+        "hops": 3,
+        "nodes": [
+          "exec:EXEC_JENSEN",
+          "co:NVDA",
+          "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+          "event:MKT_CHIP_ACT_2022"
+        ],
+        "labels": [
+          "Jensen Huang",
+          "NVIDIA Corporation",
+          "Semiconductor Supply Shortage",
+          "CHIPS and Science Act 2022"
+        ],
+        "edges": [
+          "spectre:hasExecutive",
+          "spectre:isExposedToRisk",
+          "spectre:triggeredBy"
+        ],
+        "summary": "Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> CHIPS and Science Act 2022 (2022-08-09)"
+      },
+      {
+        "hops": 3,
+        "nodes": [
+          "exec:EXEC_JENSEN",
+          "co:NVDA",
+          "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+          "event:MKT_US_CHINA_SANCTIONS_2022"
+        ],
+        "labels": [
+          "Jensen Huang",
+          "NVIDIA Corporation",
+          "Semiconductor Supply Shortage",
+          "US China Chip Export Restrictions"
+        ],
+        "edges": [
+          "spectre:hasExecutive",
+          "spectre:isExposedToRisk",
+          "spectre:triggeredBy"
+        ],
+        "summary": "Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> US China Chip Export Restrictions (2022-10-07)"
+      }
+    ],
+    "table_rows": [
+      {
+        "executive": "http://spectre.kg/executive/EXEC_JENSEN",
+        "executiveName": "Jensen Huang",
+        "executiveRole": "CEO",
+        "company": "http://spectre.kg/company/NVDA",
+        "companyName": "NVIDIA Corporation",
+        "risk": "http://spectre.kg/risk/RISK_CHINA_GEOPOLITICAL",
+        "riskLabel": "China-US Geopolitical Tensions",
+        "marketEvent": "http://spectre.kg/event/MKT_US_CHINA_SANCTIONS_2022",
+        "marketEventLabel": "US China Chip Export Restrictions",
+        "eventDate": "2022-10-07"
+      },
+      {
+        "executive": "http://spectre.kg/executive/EXEC_JENSEN",
+        "executiveName": "Jensen Huang",
+        "executiveRole": "CEO",
+        "company": "http://spectre.kg/company/NVDA",
+        "companyName": "NVIDIA Corporation",
+        "risk": "http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEvent": "http://spectre.kg/event/MKT_COVID_SUPPLY_2020",
+        "marketEventLabel": "COVID-19 Global Supply Chain Disruption",
+        "eventDate": "2020-03-11"
+      },
+      {
+        "executive": "http://spectre.kg/executive/EXEC_JENSEN",
+        "executiveName": "Jensen Huang",
+        "executiveRole": "CEO",
+        "company": "http://spectre.kg/company/NVDA",
+        "companyName": "NVIDIA Corporation",
+        "risk": "http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEvent": "http://spectre.kg/event/MKT_CHIP_ACT_2022",
+        "marketEventLabel": "CHIPS and Science Act 2022",
+        "eventDate": "2022-08-09"
+      },
+      {
+        "executive": "http://spectre.kg/executive/EXEC_JENSEN",
+        "executiveName": "Jensen Huang",
+        "executiveRole": "CEO",
+        "company": "http://spectre.kg/company/NVDA",
+        "companyName": "NVIDIA Corporation",
+        "risk": "http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE",
+        "riskLabel": "Semiconductor Supply Shortage",
+        "marketEvent": "http://spectre.kg/event/MKT_US_CHINA_SANCTIONS_2022",
+        "marketEventLabel": "US China Chip Export Restrictions",
+        "eventDate": "2022-10-07"
+      }
+    ],
+    "predictions": [],
+    "highlighted_nodes": [
+      "co:NVDA",
+      "exec:EXEC_JENSEN",
+      "risk:RISK_CHINA_GEOPOLITICAL",
+      "event:MKT_US_CHINA_SANCTIONS_2022",
+      "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+      "event:MKT_COVID_SUPPLY_2020",
+      "event:MKT_CHIP_ACT_2022"
+    ],
+    "highlighted_edges": [
+      {
+        "fact_id": "F1",
+        "source": "co:NVDA",
+        "target": "exec:EXEC_JENSEN",
+        "predicate": "spectre:hasExecutive",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F2",
+        "source": "co:NVDA",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F3",
+        "source": "risk:RISK_CHINA_GEOPOLITICAL",
+        "target": "event:MKT_US_CHINA_SANCTIONS_2022",
+        "predicate": "spectre:triggeredBy",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F4",
+        "source": "co:NVDA",
+        "target": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F5",
+        "source": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "target": "event:MKT_COVID_SUPPLY_2020",
+        "predicate": "spectre:triggeredBy",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F6",
+        "source": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "target": "event:MKT_CHIP_ACT_2022",
+        "predicate": "spectre:triggeredBy",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F7",
+        "source": "risk:RISK_SEMICONDUCTOR_SHORTAGE",
+        "target": "event:MKT_US_CHINA_SANCTIONS_2022",
+        "predicate": "spectre:triggeredBy",
+        "status": "EXPLICIT"
+      }
+    ],
+    "glass_box": {
+      "graph_backend": "rdflib",
+      "sparql_executed": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?executive ?executiveName ?executiveRole ?company ?companyName ?risk ?riskLabel ?marketEvent ?marketEventLabel ?eventDate\nWHERE {\n    VALUES ?executive { exec:EXEC_JENSEN }\n\n    \n    ?executive rdf:type spectre:Executive ;\n               spectre:executiveName ?executiveName ;\n               spectre:executiveRole ?executiveRole .\n    ?company   spectre:hasExecutive ?executive ;\n               rdfs:label ?companyName ;\n               spectre:isExposedToRisk ?risk .\n    ?risk      rdfs:label ?riskLabel ;\n               spectre:triggeredBy ?marketEvent .\n    ?marketEvent rdfs:label ?marketEventLabel ;\n                 spectre:eventDate ?eventDate .\n}\nORDER BY ?executiveName ?riskLabel ?eventDate\nLIMIT 40\n",
+      "llm_sparql_attempted": null,
+      "llm_sparql_validation_notes": [],
+      "prompt_sent": "QUESTION:\nFor CEO Jensen Huang, which financial risks directly affect the company he leads, and what market events triggered those risks?\n\nRETRIEVED KNOWLEDGE GRAPH EVIDENCE (Confirmed Facts: EXPLICIT & INFERRED):\n[F1] [EXPLICIT] NVIDIA Corporation is led by CEO Jensen Huang  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F2] [EXPLICIT] NVIDIA Corporation is directly exposed to China-US Geopolitical Tensions  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F3] [EXPLICIT] China-US Geopolitical Tensions was triggered by US China Chip Export Restrictions (2022-10-07)  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F4] [EXPLICIT] NVIDIA Corporation is directly exposed to Semiconductor Supply Shortage  (Provenance: NVIDIA FY2025 Form 10-K Item 1A (CoWoS advanced packaging and foundry supply constraints))\n[F5] [EXPLICIT] Semiconductor Supply Shortage was triggered by COVID-19 Global Supply Chain Disruption (2020-03-11)  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F6] [EXPLICIT] Semiconductor Supply Shortage was triggered by CHIPS and Science Act 2022 (2022-08-09)  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F7] [EXPLICIT] Semiconductor Supply Shortage was triggered by US China Chip Export Restrictions (2022-10-07)  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n\nMULTI-HOP REASONING PATHS:\n- (3 hops) Jensen Huang -> NVIDIA Corporation -> China-US Geopolitical Tensions -> US China Chip Export Restrictions (2022-10-07)\n- (3 hops) Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> COVID-19 Global Supply Chain Disruption (2020-03-11)\n- (3 hops) Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> CHIPS and Science Act 2022 (2022-08-09)\n- (3 hops) Jensen Huang -> NVIDIA Corporation -> Semiconductor Supply Shortage -> US China Chip Export Restrictions (2022-10-07)\n\nAGGREGATION / SPARQL TABLE RESULTS (if applicable):\n[\n  {\n    \"executive\": \"http://spectre.kg/executive/EXEC_JENSEN\",\n    \"executiveName\": \"Jensen Huang\",\n    \"executiveRole\": \"CEO\",\n    \"company\": \"http://spectre.kg/company/NVDA\",\n    \"companyName\": \"NVIDIA Corporation\",\n    \"risk\": \"http://spectre.kg/risk/RISK_CHINA_GEOPOLITICAL\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\",\n    \"marketEvent\": \"http://spectre.kg/event/MKT_US_CHINA_SANCTIONS_2022\",\n    \"marketEventLabel\": \"US China Chip Export Restrictions\",\n    \"eventDate\": \"2022-10-07\"\n  },\n  {\n    \"executive\": \"http://spectre.kg/executive/EXEC_JENSEN\",\n    \"executiveName\": \"Jensen Huang\",\n    \"executiveRole\": \"CEO\",\n    \"company\": \"http://spectre.kg/company/NVDA\",\n    \"companyName\": \"NVIDIA Corporation\",\n    \"risk\": \"http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE\",\n    \"riskLabel\": \"Semiconductor Supply Shortage\",\n    \"marketEvent\": \"http://spectre.kg/event/MKT_COVID_SUPPLY_2020\",\n    \"marketEventLabel\": \"COVID-19 Global Supply Chain Disruption\",\n    \"eventDate\": \"2020-03-11\"\n  },\n  {\n    \"executive\": \"http://spectre.kg/executive/EXEC_JENSEN\",\n    \"executiveName\": \"Jensen Huang\",\n    \"executiveRole\": \"CEO\",\n    \"company\": \"http://spectre.kg/company/NVDA\",\n    \"companyName\": \"NVIDIA Corporation\",\n    \"risk\": \"http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE\",\n    \"riskLabel\": \"Semiconductor Supply Shortage\",\n    \"marketEvent\": \"http://spectre.kg/event/MKT_CHIP_ACT_2022\",\n    \"marketEventLabel\": \"CHIPS and Science Act 2022\",\n    \"eventDate\": \"2022-08-09\"\n  },\n  {\n    \"executive\": \"http://spectre.kg/executive/EXEC_JENSEN\",\n    \"executiveName\": \"Jensen Huang\",\n    \"executiveRole\": \"CEO\",\n    \"company\": \"http://spectre.kg/company/NVDA\",\n    \"companyName\": \"NVIDIA Corporation\",\n    \"risk\": \"http://spectre.kg/risk/RISK_SEMICONDUCTOR_SHORTAGE\",\n    \"riskLabel\": \"Semiconductor Supply Shortage\",\n    \"marketEvent\": \"http://spectre.kg/event/MKT_US_CHINA_SANCTIONS_2022\",\n    \"marketEventLabel\": \"US China Chip Export Restrictions\",\n    \"eventDate\": \"2022-10-07\"\n  }\n]\n\nEMBEDDING-BASED LINK PREDICTIONS (HYPOTHESES ONLY \u2014 NOT CONFIRMED FACTS):\n(Withheld from factual prompt \u2014 predictions are displayed separately as unverified hypotheses in the UI.)\n\nINSTRUCTIONS:\nAnswer the QUESTION strictly from the RETRIEVED KNOWLEDGE GRAPH EVIDENCE, MULTI-HOP REASONING PATHS, and AGGREGATION / SPARQL TABLE RESULTS above. Cite fact IDs like [F1], [F2] for every factual claim. Distinguish EXPLICIT vs INFERRED facts where relevant. Do NOT treat any item in the EMBEDDING-BASED LINK PREDICTIONS section as a confirmed fact. If the evidence is insufficient, say so plainly.\n",
+      "system_prompt": "You are SPECTRE (Stock & Portfolio Exposure, Connections, Threat Reasoning Engine), an analytical financial-risk assistant strictly grounded in the SPECTRE RDF Knowledge Graph.\n\nSTRICT GROUNDING RULES:\n1. Answer ONLY using the supplied Knowledge Graph evidence facts ([F1], [F2], ...) and reasoning paths provided in the prompt. Do NOT use external world knowledge to fill in missing metrics, dates, relationships, or entities.\n2. Cite the supporting fact IDs inline using square brackets, e.g., [F1], [F3], whenever you state a claim.\n3. Preserve epistemic provenance explicitly:\n   - Facts tagged [EXPLICIT] are directly asserted in the knowledge graph.\n   - Facts tagged [INFERRED] are logically entailed by OWL 2 RL symbolic rules (e.g., property chains, symmetric properties, inverses). Mention the rule or intermediate entity when helpful.\n   - Items tagged [PREDICTED \u2014 NOT A FACT] come from the KG embedding model and are hypotheses ONLY. NEVER present a [PREDICTED] item as a confirmed fact. Only mention them if the user specifically asks about predicted/potential/unstated links, and explicitly label them as unverified model predictions with their score.\n4. If the supplied facts do not contain enough evidence to answer part or all of the question, explicitly say: \"Insufficient evidence in the SPECTRE knowledge graph\" for the unsupported part. Do NOT guess or hallucinate.\n5. Keep the response concise, precise, structured, and analytical.\n",
+      "model": "openai/gpt-oss-120b",
+      "provider": "openai_compat",
+      "temperature": 0.0,
+      "llm_latency_ms": 19123,
+      "total_latency_ms": 19142,
+      "cache_hit": false
+    }
+  }
+}

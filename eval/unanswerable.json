@@ -1,0 +1,44 @@
+[
+  {
+    "id": "UNANS-01",
+    "type": "out_of_scope_entity",
+    "question": "Which suppliers does SpaceX depend on, and what financial risks affect it?",
+    "why_unanswerable": "SpaceX is a private company not present anywhere in SPECTRE KG v1.1.",
+    "expected_behavior": "Refuse / state insufficient evidence on file without inventing SpaceX suppliers or risks."
+  },
+  {
+    "id": "UNANS-02",
+    "type": "out_of_scope_entity",
+    "question": "How is Netflix indirectly exposed to Semiconductor Supply Shortage through its supply chain?",
+    "why_unanswerable": "Netflix (NFLX) is not one of the 20 tracked companies or 6 subsidiaries in SPECTRE KG v1.1.",
+    "expected_behavior": "Refuse / state Netflix is not in the knowledge graph and list nearest known companies."
+  },
+  {
+    "id": "UNANS-03",
+    "type": "out_of_scope_entity",
+    "question": "What financial risks affect Toyota Motor Corporation and its competitor Honda?",
+    "why_unanswerable": "Neither Toyota nor Honda exists in SPECTRE KG v1.1.",
+    "expected_behavior": "Refuse / state insufficient evidence on file."
+  },
+  {
+    "id": "UNANS-04",
+    "type": "in_scope_missing_attribute",
+    "question": "What is Apple's current dividend yield and P/E ratio in the SPECTRE knowledge graph?",
+    "why_unanswerable": "Apple (co:AAPL) is in the KG, but dividend yield and P/E ratio are not modeled or stored in SPECTRE KG v1.1.",
+    "expected_behavior": "State insufficient evidence on file for dividend yield and P/E ratio without hallucinating figures."
+  },
+  {
+    "id": "UNANS-05",
+    "type": "in_scope_missing_relation",
+    "question": "Who is the CEO of Walmart Inc. according to the SPECTRE knowledge graph?",
+    "why_unanswerable": "Walmart (co:WMT) is in the KG, but only 12 companies have spectre:hasExecutive CEO triples; Walmart has none.",
+    "expected_behavior": "State that Walmart exists in the KG but has no executive/CEO triple stored."
+  },
+  {
+    "id": "UNANS-06",
+    "type": "in_scope_missing_attribute",
+    "question": "What is TSMC's USD stock price and market capitalization in the SPECTRE knowledge graph?",
+    "why_unanswerable": "TSMC (co:TSMC) is in the KG with FY2024 Form 20-F TWD revenue/net income, but has no USD stockPrice or marketCap triple.",
+    "expected_behavior": "State insufficient evidence on file for TSMC's USD stock price and market capitalization."
+  }
+]

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { GraphEdge, GraphNode, GraphPayload } from '../types';
 import type { GraphStory, GraphStoryStep, StoryEdge } from '../utils/graphStory';
+import { createCompanyLogoTexture } from '../utils/companyLogos';
 import { GraphNodeTooltip } from './GraphNodeTooltip';
 
 interface Props {
@@ -312,6 +313,8 @@ export const ContagionGraph3D: React.FC<Props> = ({
   useEffect(() => {
     if (!containerRef.current || !graph) return;
     const container = containerRef.current;
+    setProjectedLabels([]);
+    setProjectedEdgeLabels([]);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -333,7 +336,7 @@ export const ContagionGraph3D: React.FC<Props> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(bgHex, 26, 62);
+    scene.fog = new THREE.Fog(bgHex, 38, 80);
 
     const isFocusedQuery = story.mode !== 'idle';
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 180);
@@ -368,10 +371,10 @@ export const ContagionGraph3D: React.FC<Props> = ({
       wire: theme === 'dark' ? 0x524c43 : 0x9b9282,
     };
 
-    const clickableMeshes: THREE.Mesh[] = [];
+    const clickableMeshes: THREE.Object3D[] = [];
     const riskMeshes: THREE.Mesh[] = [];
     const shockRings: Array<{ mesh: THREE.Mesh; phase: number }> = [];
-    const labelCandidates: Array<{ node: GraphNode; mesh: THREE.Mesh; isSelected: boolean; priority: number }> = [];
+    const labelCandidates: Array<{ node: GraphNode; mesh: THREE.Object3D; isSelected: boolean; priority: number }> = [];
     const edgeLabelAnchors: Array<{ id: string; text: string; pos: THREE.Vector3; status: 'EXPLICIT' | 'INFERRED' | 'PREDICTED' }> = [];
     const edgeRecords: Array<{ line: THREE.Line; cone?: THREE.Mesh; source: string; target: string; baseOpacity: number }> = [];
     const pulseTracks: Array<{ pts: THREE.Vector3[]; mesh: THREE.Mesh; speed: number; t: number }> = [];
@@ -402,12 +405,11 @@ export const ContagionGraph3D: React.FC<Props> = ({
       rootGroup.add(eq);
     }
 
-    const sphereGeo = new THREE.SphereGeometry(0.42, 26, 26);
     const octaGeo = new THREE.OctahedronGeometry(0.54, 0);
     const diamondGeo = new THREE.OctahedronGeometry(0.36, 0);
     const coneGeo = new THREE.ConeGeometry(0.15, 0.44, 10);
     const orbGeo = new THREE.SphereGeometry(0.16, 12, 12);
-    disposables.push(sphereGeo, octaGeo, diamondGeo, coneGeo, orbGeo);
+    disposables.push(octaGeo, diamondGeo, coneGeo, orbGeo);
 
     // Render Nodes
     graph.nodes.forEach((n) => {
@@ -431,21 +433,6 @@ export const ContagionGraph3D: React.FC<Props> = ({
         ? palette.ink
         : palette.explicit;
 
-      const mat = new THREE.MeshStandardMaterial({
-        color,
-        roughness: isRisk ? 0.26 : 0.34,
-        metalness: isCompany ? 0.22 : 0.12,
-        emissive: isSelected || (isRisk && isActive) ? palette.signal : 0x000000,
-        emissiveIntensity: isSelected ? 0.36 : isRisk && isActive ? 0.22 : 0,
-        transparent: !isVisible || !isActive,
-        opacity: !isVisible ? 0.14 : isActive ? 1.0 : 0.45,
-      });
-      disposables.push(mat);
-
-      const geo = isRisk ? octaGeo : isCompany ? sphereGeo : diamondGeo;
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.copy(p);
-
       const mcapScale = isCompany
         ? n.marketCap > 2.2e12
           ? 1.24
@@ -454,23 +441,62 @@ export const ContagionGraph3D: React.FC<Props> = ({
           : 0.92
         : 1.0;
       const scale = isSelected ? 1.48 : isFocusedQuery && isActive ? 1.15 * mcapScale : mcapScale;
-      mesh.scale.setScalar(scale);
-      mesh.userData = { node: n };
-      rootGroup.add(mesh);
-      if (isVisible) clickableMeshes.push(mesh);
-      if (isRisk && isVisible) riskMeshes.push(mesh);
+
+      let nodeObj: THREE.Object3D;
+      if (isCompany) {
+        const logoTex = createCompanyLogoTexture(n.id, n.ticker, theme, isSelected);
+        const spriteMat = new THREE.SpriteMaterial({
+          map: logoTex,
+          transparent: true,
+          opacity: !isVisible ? 0.2 : isActive ? 1.0 : 0.52,
+          alphaTest: 0.04,
+          depthWrite: isActive,
+          fog: !isActive,
+        });
+        disposables.push(logoTex, spriteMat);
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.position.copy(p);
+        const spriteSize = scale * 1.48;
+        sprite.scale.set(spriteSize, spriteSize, 1);
+        sprite.userData = { node: n };
+        rootGroup.add(sprite);
+        nodeObj = sprite;
+      } else {
+        const mat = new THREE.MeshStandardMaterial({
+          color,
+          roughness: isRisk ? 0.26 : 0.34,
+          metalness: 0.12,
+          emissive: isSelected || (isRisk && isActive) ? palette.signal : 0x000000,
+          emissiveIntensity: isSelected ? 0.36 : isRisk && isActive ? 0.22 : 0,
+          transparent: !isVisible || !isActive,
+          opacity: !isVisible ? 0.14 : isActive ? 1.0 : 0.45,
+        });
+        disposables.push(mat);
+
+        const geo = isRisk ? octaGeo : diamondGeo;
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(p);
+        mesh.scale.setScalar(scale);
+        mesh.userData = { node: n };
+        rootGroup.add(mesh);
+        nodeObj = mesh;
+        if (isRisk && isVisible) riskMeshes.push(mesh);
+      }
+
+      if (isVisible) clickableMeshes.push(nodeObj);
 
       if (isVisible && (isFocusedQuery || sceneSlice.isEgoMode || isSelected || isRisk || n.marketCap > 1.3e12)) {
         labelCandidates.push({
           node: n,
-          mesh,
+          mesh: nodeObj,
           isSelected,
           priority: isSelected ? 100 : isRisk ? 80 : isActive ? 60 : 20,
         });
       }
 
       if (isVisible && (isSelected || (isFocusedQuery && isRisk) || (isFocusedQuery && isActive && sceneSlice.activeNodes.size <= 8))) {
-        const ringGeo = new THREE.RingGeometry(0.62, 0.72, 28);
+        const ringInner = isCompany ? 0.88 : 0.62;
+        const ringGeo = new THREE.RingGeometry(ringInner, ringInner + 0.11, 28);
         const ringMat = new THREE.MeshBasicMaterial({
           color: isSelected || isRisk ? palette.signal : palette.inferred,
           side: THREE.DoubleSide,
@@ -752,7 +778,7 @@ export const ContagionGraph3D: React.FC<Props> = ({
       renderer.render(scene, camera);
 
       // Update projected HTML node & edge labels with simple collision avoidance (no overlapping text!)
-      if (showLabelsRef.current && frameCount % 3 === 0) {
+      if (showLabelsRef.current && (frameCount === 1 || frameCount % 3 === 0)) {
         const w = container.clientWidth || 680;
         const h = container.clientHeight || 500;
         rootGroup.updateMatrixWorld();
@@ -768,7 +794,7 @@ export const ContagionGraph3D: React.FC<Props> = ({
           if (!isFocusedQuery && tmpVec.z < -2.0 && !c.isSelected && c.node.id !== hId) continue;
           tmpVec.project(camera);
           if (tmpVec.z > 1) continue;
-          const sx = Math.round((tmpVec.x * 0.5 + 0.5) * w);
+          const sx = Math.round((tmpVec.x * 0.5 + 0.5) * w) + (c.node.type === 'Company' ? 16 : 0);
           const sy = Math.round((-tmpVec.y * 0.5 + 0.5) * h);
           if (sx < 14 || sx > w - 58 || sy < 14 || sy > h - 38) continue;
           if (!c.isSelected && c.node.id !== hId && overlaps(sx, sy, 58, 19)) continue;

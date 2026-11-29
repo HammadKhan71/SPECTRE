@@ -35,6 +35,26 @@ const SAMPLE_PROMPTS = [
     isRedaction: false,
   },
   {
+    label: 'Shared TSMC Shortage Pairs',
+    q: 'Which pairs of companies share indirect exposure to Semiconductor Supply Shortage because they both depend on TSMC as a supplier?',
+    isRedaction: false,
+  },
+  {
+    label: 'Intel Competitor Risk Pressure',
+    q: 'Which high-severity financial risks create indirect competitive risk pressure on Intel Corporation through symmetric competitor relationships?',
+    isRedaction: false,
+  },
+  {
+    label: 'AI Portfolio Choke Points',
+    q: 'In the SPECTRE AI & Semiconductor Infrastructure Model Portfolio, which upstream suppliers form correlated indirect risk choke points across the most portfolio holdings?',
+    isRedaction: false,
+  },
+  {
+    label: 'Top Risk-Exposed Companies',
+    q: 'Which companies have the highest total number of distinct financial risk exposures (direct plus inferred indirect), ranked by count?',
+    isRedaction: false,
+  },
+  {
     label: 'SpaceX (Not in Graph)',
     q: 'Which suppliers does SpaceX depend on, and what financial risks affect it?',
     isRedaction: true,
@@ -60,14 +80,23 @@ export const AskView: React.FC<Props> = ({
   const [showExplicit, setShowExplicit] = useState(true);
   const [showInferred, setShowInferred] = useState(true);
   const [showPredicted, setShowPredicted] = useState(true);
+  const [autoOrbit, setAutoOrbit] = useState(true);
+  const [showFullGraph, setShowFullGraph] = useState(false);
   const [pulseKey, setPulseKey] = useState(0);
   const [storyStepIdx, setStoryStepIdx] = useState(0);
   const [ledgerStatusFilter, setLedgerStatusFilter] = useState<'ALL' | 'EXPLICIT' | 'INFERRED'>('ALL');
 
   const ledgerRef = useRef<HTMLDivElement | null>(null);
 
-  const graphStory = useMemo(() => buildGraphStory(graph, currentResult), [graph, currentResult]);
+  const graphStory = useMemo(
+    () => buildGraphStory(graph, showFullGraph ? null : currentResult),
+    [graph, currentResult, showFullGraph],
+  );
   const activeStep = graphStory.steps[Math.min(storyStepIdx, Math.max(0, graphStory.steps.length - 1))] || null;
+
+  useEffect(() => {
+    setShowFullGraph(false);
+  }, [currentResult]);
 
   useEffect(() => {
     // Jump directly to the final grounded step on arrival (user can step back to Step 1 anytime)
@@ -80,6 +109,7 @@ export const AskView: React.FC<Props> = ({
     setQuestion(trimmed);
     setLoading(true);
     setError('');
+    setShowFullGraph(false);
     setSelectedFactId(null);
     setSelectedNodes([]);
     setPinnedNodeId(null);
@@ -109,6 +139,7 @@ export const AskView: React.FC<Props> = ({
   }, [externalQuestion?.nonce]);
 
   const focusFact = (fact: EvidenceFact) => {
+    setShowFullGraph(false);
     setSelectedFactId(fact.id);
     const nodes = [fact.subject, fact.object].filter((u) => u && u.includes(':') && !u.startsWith('literal:'));
     setSelectedNodes(nodes);
@@ -116,6 +147,7 @@ export const AskView: React.FC<Props> = ({
   };
 
   const handleCitationClick = (fid: string) => {
+    setShowFullGraph(false);
     setLedgerStatusFilter('ALL');
     const found = currentResult?.facts.find((f) => f.id === fid);
     if (found) {
@@ -303,6 +335,7 @@ export const AskView: React.FC<Props> = ({
                           cursor: 'pointer',
                         }}
                         onClick={() => {
+                          setShowFullGraph(false);
                           setSelectedNodes(p.nodes);
                           setPinnedNodeId(p.nodes[0] || null);
                         }}
@@ -422,17 +455,33 @@ export const AskView: React.FC<Props> = ({
                 ··· Predicted
               </button>
             </div>
-            <button
-              type="button"
-              className="graph-mini-btn"
-              onClick={() => {
-                setSelectedNodes([]);
-                setPinnedNodeId(null);
-                setPulseKey((k) => k + 1);
-              }}
-            >
-              Reset
-            </button>
+            <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
+              {!reduced2D && (
+                <button
+                  type="button"
+                  className={`graph-mini-btn ${autoOrbit ? 'on-explicit' : ''}`}
+                  aria-pressed={autoOrbit}
+                  onClick={() => setAutoOrbit((v) => !v)}
+                  title="Toggle automatic 3D orbital rotation"
+                >
+                  {autoOrbit ? 'Orbit: ON' : 'Orbit: OFF'}
+                </button>
+              )}
+              <button
+                type="button"
+                className="graph-mini-btn"
+                onClick={() => {
+                  setSelectedFactId(null);
+                  setSelectedNodes([]);
+                  setPinnedNodeId(null);
+                  setShowFullGraph(true);
+                  setPulseKey((k) => k + 1);
+                }}
+                title="Return to full Spherical Backbone graph"
+              >
+                Reset
+              </button>
+            </div>
           </div>
 
           {graphStory.steps.length > 0 && activeStep && (
@@ -509,7 +558,7 @@ export const AskView: React.FC<Props> = ({
                   showInferred={showInferred}
                   showPredicted={showPredicted}
                   showLabels={true}
-                  autoOrbit={true}
+                  autoOrbit={autoOrbit}
                   zoomStep={0}
                   onSelectNode={handleNodeClickFromGraph}
                   pulseKey={pulseKey}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import type { GraphPayload } from '../types';
+import { createCompanyLogoTexture } from '../utils/companyLogos';
 
 interface Props {
   graph: GraphPayload | null;
@@ -31,11 +32,25 @@ export const HeroConstellation3D: React.FC<Props> = ({ graph, theme, reduced2D }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
-    camera.position.set(0, 1.2, 26.8);
+    camera.position.set(0, 1.0, 27.6);
 
     const group = new THREE.Group();
-    // Offset slightly right & up so full constellation sits comfortably above the bottom bar
-    group.position.set(4.5, 1.1, 0);
+    const positionHeroGraph = (w: number, h: number) => {
+      const aspect = w / Math.max(h, 1);
+      const halfH = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const halfW = halfH * aspect;
+      if (aspect > 1.2) {
+        const targetCenterX = halfW * 0.415;
+        const maxAllowedRadius = Math.min(halfW * 0.47, halfH * 0.90);
+        const scale = Math.min(1.06, Math.max(0.72, maxAllowedRadius / 9.4));
+        group.position.set(targetCenterX, 2.25, 0);
+        group.scale.setScalar(scale);
+      } else {
+        group.position.set(0, 0.4, 0);
+        group.scale.setScalar(0.7);
+      }
+    };
+    positionHeroGraph(width, height);
     scene.add(group);
 
     // Filter to companies + risks for clean hero constellation
@@ -56,25 +71,32 @@ export const HeroConstellation3D: React.FC<Props> = ({ graph, theme, reduced2D }
     const explicitColor = theme === 'dark' ? 0x66b38b : 0x23533c;
     const inferredColor = theme === 'dark' ? 0xdfa446 : 0x875914;
 
-    // Instanced meshes for companies & risks (high FPS craft)
+    const extraDisposables: Array<{ dispose: () => void }> = [];
+
+    // Blended circular company logo medallions + risk octahedrons
     const coNodes = heroNodes.filter((n) => n.type === 'Company');
     const rkNodes = heroNodes.filter((n) => n.type.includes('Risk'));
 
-    const coGeo = new THREE.SphereGeometry(0.24, 14, 14);
-    const coMat = new THREE.MeshBasicMaterial({ color: inkColor });
-    const coInst = new THREE.InstancedMesh(coGeo, coMat, coNodes.length);
-    const dummy = new THREE.Object3D();
-    coNodes.forEach((n, i) => {
+    coNodes.forEach((n) => {
       const p = posMap.get(n.id)!;
-      dummy.position.copy(p);
-      const s = n.marketCap > 2e12 ? 1.45 : n.marketCap > 5e11 ? 1.15 : 0.85;
-      dummy.scale.setScalar(s);
-      dummy.updateMatrix();
-      coInst.setMatrixAt(i, dummy.matrix);
+      const tex = createCompanyLogoTexture(n.id, n.ticker, theme, false);
+      const mat = new THREE.SpriteMaterial({
+        map: tex,
+        transparent: true,
+        opacity: 1.0,
+        alphaTest: 0.04,
+        depthWrite: true,
+      });
+      extraDisposables.push(tex, mat);
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.copy(p);
+      const s = n.marketCap > 2e12 ? 1.55 : n.marketCap > 5e11 ? 1.32 : 1.12;
+      sprite.scale.set(s, s, 1);
+      group.add(sprite);
     });
-    group.add(coInst);
 
-    const rkGeo = new THREE.OctahedronGeometry(0.36, 0);
+    const dummy = new THREE.Object3D();
+    const rkGeo = new THREE.OctahedronGeometry(0.42, 0);
     const rkMat = new THREE.MeshBasicMaterial({ color: signalColor, wireframe: false });
     const rkInst = new THREE.InstancedMesh(rkGeo, rkMat, rkNodes.length);
     rkNodes.forEach((n, i) => {
@@ -109,8 +131,6 @@ export const HeroConstellation3D: React.FC<Props> = ({ graph, theme, reduced2D }
         });
       }
     }
-
-    const extraDisposables: Array<{ dispose: () => void }> = [];
 
     if (expVerts.length) {
       const gExp = new THREE.BufferGeometry();
@@ -170,6 +190,7 @@ export const HeroConstellation3D: React.FC<Props> = ({ graph, theme, reduced2D }
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      positionHeroGraph(w, h);
     };
     window.addEventListener('resize', onResize);
 
@@ -209,8 +230,6 @@ export const HeroConstellation3D: React.FC<Props> = ({ graph, theme, reduced2D }
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('resize', onResize);
-      coGeo.dispose();
-      coMat.dispose();
       rkGeo.dispose();
       rkMat.dispose();
       extraDisposables.forEach((d) => d.dispose());

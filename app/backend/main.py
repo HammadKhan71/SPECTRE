@@ -17,6 +17,8 @@ Serves:
 from __future__ import annotations
 
 import json
+import re
+import time
 from pathlib import Path
 from typing import Any, Optional
 
@@ -27,9 +29,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.backend.config import REPO_ROOT, get_settings
-from app.backend.graph_store import GraphStore
+from app.backend.graph_store import GraphStore, STANDARD_PREFIX_BLOCK
 from app.backend.llm_client import LLMClient
 from app.backend.qa_pipeline import SpectreQA
+from sparql.run_sparql_suite import load_named_queries
 
 FRONTEND_DIST = REPO_ROOT / "app" / "frontend" / "dist"
 EVAL_RESULTS_DIR = REPO_ROOT / "eval" / "results"
@@ -45,6 +48,12 @@ class AskRequest(BaseModel):
 
 class CompareRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=600)
+
+
+class SparqlExecuteRequest(BaseModel):
+    query: str = Field(..., min_length=5, max_length=12000)
+    include_inferred: bool = True
+    max_rows: int = Field(default=200, ge=1, le=1000)
 
 
 def create_app() -> FastAPI:
@@ -152,6 +161,97 @@ def create_app() -> FastAPI:
                 except Exception:
                     pass
         return {"count": len(examples), "examples": examples}
+
+    @app.get("/api/sparql/queries")
+    def list_sparql_queries() -> dict[str, Any]:
+        prefixes, named = load_named_queries()
+        cq_map_path = REPO_ROOT / "sparql" / "cq_mapping.json"
+        meta_by_id: dict[str, dict[str, Any]] = {}
+        if cq_map_path.exists():
+            for row in json.loads(cq_map_path.read_text(encoding="utf-8")):
+                meta_by_id[row.get("cq_id", "")] = row
+        items = []
+        for qid, sparql_text in named.items():
+            meta = meta_by_id.get(qid, {})
+            items.append(
+                {
+                    "id": qid,
+                    "category": meta.get("category", "Query"),
+                    "question": meta.get("question", qid),
+                    "sparql": sparql_text,
+                }
+            )
+        return {"count": len(items), "prefixes": prefixes, "queries": items}
+
+    @app.post("/api/sparql/execute")
+    def execute_sparql(req: SparqlExecuteRequest) -> dict[str, Any]:
+        raw = req.query.strip()
+        stripped = re.sub(r"#[^\n]*", "", raw)
+        forbidden = re.search(
+            r"\b(INSERT|DELETE|DROP|CLEAR|LOAD|CREATE|COPY|MOVE|ADD|WITH)\b",
+            stripped,
+            re.IGNORECASE,
+        )
+        if forbidden:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Read-only guard: '{forbidden.group(1).upper()}' updates are not permitted.",
+            )
+
+        is_select = bool(re.search(r"\bSELECT\b", stripped, re.IGNORECASE))
+        is_ask = bool(re.search(r"\bASK\b", stripped, re.IGNORECASE))
+        if not is_select and not is_ask:
+            raise HTTPException(
+                status_code=400,
+                detail="Only read-only SPARQL SELECT or ASK queries are supported.",
+            )
+
+        has_prefix = bool(re.search(r"\bPREFIX\b", stripped, re.IGNORECASE))
+        final_query = raw if has_prefix else f"{STANDARD_PREFIX_BLOCK}\n{raw}"
+
+        t0 = time.perf_counter()
+        try:
+            if is_ask and not is_select:
+                target_graph = store.g_inferred if req.include_inferred else store.g_explicit
+                res = target_graph.query(final_query)
+                ask_val = bool(getattr(res, "askAnswer", False))
+                elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+                return {
+                    "ok": True,
+                    "query_type": "ASK",
+                    "backend": store.active_backend,
+                    "include_inferred": req.include_inferred,
+                    "row_count": 0,
+                    "truncated": False,
+                    "latency_ms": elapsed_ms,
+                    "columns": [],
+                    "rows": [],
+                    "ask_result": ask_val,
+                }
+
+            rows = store.query(final_query, include_inferred=req.include_inferred)
+            cols = list(rows[0].keys()) if rows else []
+            if not cols and store.active_backend != "graphdb":
+                target_graph = store.g_inferred if req.include_inferred else store.g_explicit
+                cols = [str(v) for v in target_graph.query(final_query).vars]
+            total = len(rows)
+            elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+            return {
+                "ok": True,
+                "query_type": "SELECT",
+                "backend": store.active_backend,
+                "include_inferred": req.include_inferred,
+                "row_count": total,
+                "truncated": total > req.max_rows,
+                "latency_ms": elapsed_ms,
+                "columns": cols,
+                "rows": rows[: req.max_rows],
+                "ask_result": None,
+            }
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"SPARQL error: {exc}") from exc
 
     # Serve built Vite frontend statically if present
     if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():

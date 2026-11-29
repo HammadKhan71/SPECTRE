@@ -6,13 +6,15 @@ import { CompareView } from './components/CompareView';
 import { ReasoningLabView } from './components/ReasoningLabView';
 import { EvaluationView } from './components/EvaluationView';
 import { GlassBoxDrawer } from './components/GlassBoxDrawer';
+import { SparqlLabView } from './components/SparqlLabView';
 
-type TabId = 'ask' | 'compare' | 'reasoning';
+type TabId = 'ask' | 'compare' | 'reasoning' | 'sparql';
 
 const TABS: Array<{ id: TabId; code: string; label: string }> = [
   { id: 'ask', code: '01', label: 'Ask & Evidence' },
   { id: 'compare', code: '02', label: 'Compare A / B & Eval' },
   { id: 'reasoning', code: '03', label: 'Hybrid Reasoning' },
+  { id: 'sparql', code: '04', label: 'SPARQL Lab' },
 ];
 
 export const App: React.FC = () => {
@@ -27,6 +29,7 @@ export const App: React.FC = () => {
   const [lastGlassBox, setLastGlassBox] = useState<GlassBoxInfo | null>(null);
   const [glassBoxOpen, setGlassBoxOpen] = useState(false);
   const [externalQuestion, setExternalQuestion] = useState<{ text: string; nonce: number } | null>(null);
+  const [externalSparql, setExternalSparql] = useState<{ sparql: string; title?: string; nonce: number } | null>(null);
 
   const deskRef = useRef<HTMLElement | null>(null);
 
@@ -62,6 +65,15 @@ export const App: React.FC = () => {
   const handleRunQuestionInAsk = (q: string) => {
     setActiveTab('ask');
     setExternalQuestion({ text: q, nonce: Date.now() });
+    setTimeout(() => {
+      deskRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  };
+
+  const handleEditInSparqlLab = (sparql: string, title?: string) => {
+    setGlassBoxOpen(false);
+    setActiveTab('sparql');
+    setExternalSparql({ sparql, title, nonce: Date.now() });
     setTimeout(() => {
       deskRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 30);
@@ -120,7 +132,6 @@ export const App: React.FC = () => {
         <div className="hero-canvas-layer">
           <HeroConstellation3D graph={graph} theme={theme} reduced2D={reduced2D} />
         </div>
-        <div className="hero-grid-overlay" />
 
         <div className="hero-foreground">
           <div className="hero-kicker">
@@ -214,6 +225,7 @@ export const App: React.FC = () => {
               </div>
             )}
             {activeTab === 'reasoning' && <ReasoningLabView />}
+            {activeTab === 'sparql' && <SparqlLabView externalQuery={externalSparql} />}
           </div>
         </div>
       </main>
@@ -223,6 +235,7 @@ export const App: React.FC = () => {
         onClose={() => setGlassBoxOpen(false)}
         askResult={askResult}
         lastGlassBox={lastGlassBox}
+        onEditInSparqlLab={handleEditInSparqlLab}
       />
     </div>
   );

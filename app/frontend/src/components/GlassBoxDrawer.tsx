@@ -6,9 +6,10 @@ interface Props {
   onClose: () => void;
   askResult: AskResponse | null;
   lastGlassBox: GlassBoxInfo | null;
+  onEditInSparqlLab?: (sparql: string, title?: string) => void;
 }
 
-export const GlassBoxDrawer: React.FC<Props> = ({ open, onClose, askResult, lastGlassBox }) => {
+export const GlassBoxDrawer: React.FC<Props> = ({ open, onClose, askResult, lastGlassBox, onEditInSparqlLab }) => {
   const [copiedKey, setCopiedKey] = useState<string>('');
 
   useEffect(() => {
@@ -75,16 +76,27 @@ export const GlassBoxDrawer: React.FC<Props> = ({ open, onClose, askResult, last
             )}
 
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', gap: '0.4rem', flexWrap: 'wrap' }}>
                 <span className="sheet-filing-label">2. EXECUTED SPARQL 1.1 QUERY</span>
                 {gb.sparql_executed && (
-                  <button
-                    type="button"
-                    className="graph-mini-btn"
-                    onClick={() => copyText('sparql', gb.sparql_executed || '')}
-                  >
-                    {copiedKey === 'sparql' ? 'COPIED ✓' : 'COPY FOR GRAPHDB'}
-                  </button>
+                  <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                    {onEditInSparqlLab && (
+                      <button
+                        type="button"
+                        className="graph-mini-btn on-explicit"
+                        onClick={() => onEditInSparqlLab(gb.sparql_executed || '', askResult?.question)}
+                      >
+                        EDIT &amp; RUN LIVE →
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="graph-mini-btn"
+                      onClick={() => copyText('sparql', gb.sparql_executed || '')}
+                    >
+                      {copiedKey === 'sparql' ? 'COPIED ✓' : 'COPY FOR GRAPHDB'}
+                    </button>
+                  </div>
                 )}
               </div>
               <pre className="code-block">{gb.sparql_executed || '(No SPARQL executed — gate short-circuited or LLM-only mode)'}</pre>

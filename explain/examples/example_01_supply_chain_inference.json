@@ -1,0 +1,795 @@
+{
+  "id": "example_01_supply_chain_inference",
+  "title": "Example 1 \u2014 Multi-Hop Supply-Chain Contagion & OWL2-RL Property Chain Inference",
+  "focus_layers": [
+    "EXPLICIT",
+    "INFERRED",
+    "GENERATED"
+  ],
+  "result": {
+    "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions in the SPECTRE graph via symbolic reasoning even though no indirect exposure triple is stored explicitly?",
+    "mode": "kg_grounded",
+    "insufficient_evidence": false,
+    "gate_reason": "OK",
+    "answer": "**Companies that are *indirectly* exposed to the \u201cChina\u2011US Geopolitical Tensions\u201d risk only through inferred (symbolic\u2011reasoning) triples \u2013 i.e., the graph contains no explicit \u201cindirectly\u2011exposed\u201d assertion for them**:\n\n| Company | Reason for indirect exposure (inferred) | Evidence |\n|---------|------------------------------------------|----------|\n| Advanced Micro Devices, Inc. (AMD) | Depends on supplier **Samsung Electronics** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation (R1_SUPPLY_CHAIN_PROPAGATION) | [F1] (inferred) \u2013 based on [F2] (explicit dependency) & [F3] (Samsung\u2019s direct exposure) |\n| Alphabet Inc. (Google) | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F4] (inferred) \u2013 based on [F5] & [F6] |\n| Amazon.com, Inc. | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F7] (inferred) \u2013 based on [F8] & [F6] |\n| Apple Inc. | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F9] (inferred) \u2013 based on [F10] & [F6] |\n| GE Aerospace | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F11] (inferred) \u2013 based on [F12] & [F6] |\n| Intel Corporation | Depends on supplier **TSMC** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation (Intel is itself directly exposed, but the indirect link is inferred) | [F13] (inferred) \u2013 based on [F14] & [F15] |\n| Meta Platforms, Inc. | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F16] (inferred) \u2013 based on [F17] & [F6] |\n| Microsoft Corporation | Depends on supplier **Intel** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F18] (inferred) \u2013 based on [F19] & [F6] |\n| Mobileye Global Inc. | Subsidiary of **Intel** (directly exposed) \u2192 indirect exposure via subsidiary inheritance (R2_SUBSIDIARY_INHERITANCE) | [F20] (inferred) \u2013 based on [F21] & [F6] |\n| NVIDIA Corporation | Depends on supplier **Samsung Electronics** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F22] (inferred) \u2013 based on [F23] & [F3] |\n| Tesla, Inc. | Depends on supplier **AMD** (directly exposed) \u2192 indirect exposure via supply\u2011chain propagation | [F24] (inferred) \u2013 based on [F25] & [F26] |\n\nAll of the above indirect\u2011exposure statements are **inferred** by the KG\u2019s OWL\u202f2\u202fRL rules (property\u2011chain axioms R1_SUPPLY_CHAIN_PROPAGATION or R2_SUBSIDIARY_INHERITANCE) and there is **no explicit triple** asserting \u201c*X* is indirectly exposed to China\u2011US Geopolitical Tensions\u201d for any of these companies.",
+    "llm_error": null,
+    "missing_items": [],
+    "nearest_known_entities": [],
+    "linked_entities": [
+      {
+        "uri": "risk:RISK_CHINA_GEOPOLITICAL",
+        "label": "China-US Geopolitical Tensions",
+        "type": "GeopoliticalRisk",
+        "matched_text": "china-us geopolitical tensions"
+      },
+      {
+        "uri": "region:China",
+        "label": "China",
+        "type": "GeographicRegion",
+        "matched_text": "china"
+      }
+    ],
+    "intent": "cq6_indirect_risk",
+    "retrieval_strategy": "template_sparql",
+    "facts": [
+      {
+        "subject": "co:AMD",
+        "subject_label": "Advanced Micro Devices, Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd.; Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions",
+        "text": "Advanced Micro Devices, Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F1"
+      },
+      {
+        "subject": "co:AMD",
+        "subject_label": "Advanced Micro Devices, Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:SAMSUNG",
+        "object_label": "Samsung Electronics Co., Ltd.",
+        "status": "EXPLICIT",
+        "provenance": "AMD Form 10-K / datacenter memory supply disclosures (HBM/GDDR memory supplied by Samsung Electronics)",
+        "text": "Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd.",
+        "id": "F2"
+      },
+      {
+        "subject": "co:SAMSUNG",
+        "subject_label": "Samsung Electronics Co., Ltd.",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "EXPLICIT",
+        "provenance": "Samsung Electronics Annual Report (China semiconductor fab operations and US export control restrictions)",
+        "text": "Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions",
+        "id": "F3"
+      },
+      {
+        "subject": "co:GOOGL",
+        "subject_label": "Alphabet Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Alphabet Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Alphabet Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F4"
+      },
+      {
+        "subject": "co:GOOGL",
+        "subject_label": "Alphabet Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Alphabet Inc. depends on supplier Intel Corporation",
+        "id": "F5"
+      },
+      {
+        "subject": "co:INTC",
+        "subject_label": "Intel Corporation",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "EXPLICIT",
+        "provenance": "Intel Corporation FY2024 Form 10-K Item 1A (China revenue exposure and US export control licensing)",
+        "text": "Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "id": "F6"
+      },
+      {
+        "subject": "co:AMZN",
+        "subject_label": "Amazon.com, Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Amazon.com, Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Amazon.com, Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F7"
+      },
+      {
+        "subject": "co:AMZN",
+        "subject_label": "Amazon.com, Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Amazon.com, Inc. depends on supplier Intel Corporation",
+        "id": "F8"
+      },
+      {
+        "subject": "co:AAPL",
+        "subject_label": "Apple Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Apple Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Apple Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F9"
+      },
+      {
+        "subject": "co:AAPL",
+        "subject_label": "Apple Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Apple Inc. depends on supplier Intel Corporation",
+        "id": "F10"
+      },
+      {
+        "subject": "co:GE",
+        "subject_label": "GE Aerospace",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): GE Aerospace depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "GE Aerospace is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F11"
+      },
+      {
+        "subject": "co:GE",
+        "subject_label": "GE Aerospace",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "GE Aerospace depends on supplier Intel Corporation",
+        "id": "F12"
+      },
+      {
+        "subject": "co:INTC",
+        "subject_label": "Intel Corporation",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited; Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions",
+        "text": "Intel Corporation is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F13"
+      },
+      {
+        "subject": "co:INTC",
+        "subject_label": "Intel Corporation",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:TSMC",
+        "object_label": "Taiwan Semiconductor Manufacturing Company Limited",
+        "status": "EXPLICIT",
+        "provenance": "Intel Corporation FY2024 Form 10-K (Item 1A Risk Factors: reliance on third-party foundry TSMC for leading-edge compute tiles)",
+        "text": "Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited",
+        "id": "F14"
+      },
+      {
+        "subject": "co:TSMC",
+        "subject_label": "Taiwan Semiconductor Manufacturing Company Limited",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "EXPLICIT",
+        "provenance": "TSMC FY2024 Form 20-F Item 3.D (Risk Factors: cross-strait geopolitical tensions and export controls)",
+        "text": "Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions",
+        "id": "F15"
+      },
+      {
+        "subject": "co:META",
+        "subject_label": "Meta Platforms, Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Meta Platforms, Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Meta Platforms, Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F16"
+      },
+      {
+        "subject": "co:META",
+        "subject_label": "Meta Platforms, Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Meta Platforms, Inc. depends on supplier Intel Corporation",
+        "id": "F17"
+      },
+      {
+        "subject": "co:MSFT",
+        "subject_label": "Microsoft Corporation",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Microsoft Corporation depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Microsoft Corporation is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F18"
+      },
+      {
+        "subject": "co:MSFT",
+        "subject_label": "Microsoft Corporation",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Microsoft Corporation depends on supplier Intel Corporation",
+        "id": "F19"
+      },
+      {
+        "subject": "co:MOBILEYE",
+        "subject_label": "Mobileye Global Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R2_SUBSIDIARY_INHERITANCE (owl:propertyChainAxiom (isSubsidiaryOf o isExposedToRisk)): Mobileye Global Inc. is a subsidiary of Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions",
+        "text": "Mobileye Global Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F20"
+      },
+      {
+        "subject": "co:MOBILEYE",
+        "subject_label": "Mobileye Global Inc.",
+        "predicate": "spectre:isSubsidiaryOf",
+        "object": "co:INTC",
+        "object_label": "Intel Corporation",
+        "status": "EXPLICIT",
+        "provenance": "Intel Corporation FY2024 Form 10-K (majority-owned consolidated subsidiary)",
+        "text": "Mobileye Global Inc. is a subsidiary of Intel Corporation",
+        "id": "F21"
+      },
+      {
+        "subject": "co:NVDA",
+        "subject_label": "NVIDIA Corporation",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd.; Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions",
+        "text": "NVIDIA Corporation is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F22"
+      },
+      {
+        "subject": "co:NVDA",
+        "subject_label": "NVIDIA Corporation",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:SAMSUNG",
+        "object_label": "Samsung Electronics Co., Ltd.",
+        "status": "EXPLICIT",
+        "provenance": "NVIDIA Form 10-K / memory supply disclosures (GDDR/HBM memory and foundry supply from Samsung Electronics)",
+        "text": "NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd.",
+        "id": "F23"
+      },
+      {
+        "subject": "co:TSLA",
+        "subject_label": "Tesla, Inc.",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "INFERRED",
+        "provenance": "R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Tesla, Inc. depends on supplier Advanced Micro Devices, Inc.; Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions",
+        "text": "Tesla, Inc. is indirectly exposed to China-US Geopolitical Tensions",
+        "id": "F24"
+      },
+      {
+        "subject": "co:TSLA",
+        "subject_label": "Tesla, Inc.",
+        "predicate": "spectre:dependsOnSupplier",
+        "object": "co:AMD",
+        "object_label": "Advanced Micro Devices, Inc.",
+        "status": "EXPLICIT",
+        "provenance": "SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion)",
+        "text": "Tesla, Inc. depends on supplier Advanced Micro Devices, Inc.",
+        "id": "F25"
+      },
+      {
+        "subject": "co:AMD",
+        "subject_label": "Advanced Micro Devices, Inc.",
+        "predicate": "spectre:isExposedToRisk",
+        "object": "risk:RISK_CHINA_GEOPOLITICAL",
+        "object_label": "China-US Geopolitical Tensions",
+        "status": "EXPLICIT",
+        "provenance": "AMD FY2024 Form 10-K Item 1A (US export restrictions on data-center GPUs to China)",
+        "text": "Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions",
+        "id": "F26"
+      }
+    ],
+    "paths": [
+      {
+        "hops": 2,
+        "nodes": [
+          "co:AMD",
+          "co:SAMSUNG",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Advanced Micro Devices, Inc.",
+          "Samsung Electronics Co., Ltd.",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd. -> Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:GOOGL",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Alphabet Inc.",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Alphabet Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:AMZN",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Amazon.com, Inc.",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Amazon.com, Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:AAPL",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Apple Inc.",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Apple Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:GE",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "GE Aerospace",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "GE Aerospace depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:INTC",
+          "co:TSMC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Intel Corporation",
+          "Taiwan Semiconductor Manufacturing Company Limited",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited -> Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:META",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Meta Platforms, Inc.",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Meta Platforms, Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:MSFT",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Microsoft Corporation",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Microsoft Corporation depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:MOBILEYE",
+          "co:INTC",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Mobileye Global Inc.",
+          "Intel Corporation",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:isSubsidiaryOf",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Mobileye Global Inc. is a subsidiary of Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R2_SUBSIDIARY_INHERITANCE)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:NVDA",
+          "co:SAMSUNG",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "NVIDIA Corporation",
+          "Samsung Electronics Co., Ltd.",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd. -> Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      },
+      {
+        "hops": 2,
+        "nodes": [
+          "co:TSLA",
+          "co:AMD",
+          "risk:RISK_CHINA_GEOPOLITICAL"
+        ],
+        "labels": [
+          "Tesla, Inc.",
+          "Advanced Micro Devices, Inc.",
+          "China-US Geopolitical Tensions"
+        ],
+        "edges": [
+          "spectre:dependsOnSupplier",
+          "spectre:isExposedToRisk"
+        ],
+        "summary": "Tesla, Inc. depends on supplier Advanced Micro Devices, Inc. -> Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)"
+      }
+    ],
+    "table_rows": [
+      {
+        "company": "http://spectre.kg/company/AMD",
+        "companyName": "Advanced Micro Devices, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/GOOGL",
+        "companyName": "Alphabet Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/AMZN",
+        "companyName": "Amazon.com, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/AAPL",
+        "companyName": "Apple Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/GE",
+        "companyName": "GE Aerospace",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/INTC",
+        "companyName": "Intel Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/META",
+        "companyName": "Meta Platforms, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/MSFT",
+        "companyName": "Microsoft Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/MOBILEYE",
+        "companyName": "Mobileye Global Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/NVDA",
+        "companyName": "NVIDIA Corporation",
+        "riskLabel": "China-US Geopolitical Tensions"
+      },
+      {
+        "company": "http://spectre.kg/company/TSLA",
+        "companyName": "Tesla, Inc.",
+        "riskLabel": "China-US Geopolitical Tensions"
+      }
+    ],
+    "predictions": [],
+    "highlighted_nodes": [
+      "co:AMD",
+      "risk:RISK_CHINA_GEOPOLITICAL",
+      "co:SAMSUNG",
+      "co:GOOGL",
+      "co:INTC",
+      "co:AMZN",
+      "co:AAPL",
+      "co:GE",
+      "co:TSMC",
+      "co:META",
+      "co:MSFT",
+      "co:MOBILEYE",
+      "co:NVDA",
+      "co:TSLA"
+    ],
+    "highlighted_edges": [
+      {
+        "fact_id": "F1",
+        "source": "co:AMD",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F2",
+        "source": "co:AMD",
+        "target": "co:SAMSUNG",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F3",
+        "source": "co:SAMSUNG",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F4",
+        "source": "co:GOOGL",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F5",
+        "source": "co:GOOGL",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F6",
+        "source": "co:INTC",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F7",
+        "source": "co:AMZN",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F8",
+        "source": "co:AMZN",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F9",
+        "source": "co:AAPL",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F10",
+        "source": "co:AAPL",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F11",
+        "source": "co:GE",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F12",
+        "source": "co:GE",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F13",
+        "source": "co:INTC",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F14",
+        "source": "co:INTC",
+        "target": "co:TSMC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F15",
+        "source": "co:TSMC",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F16",
+        "source": "co:META",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F17",
+        "source": "co:META",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F18",
+        "source": "co:MSFT",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F19",
+        "source": "co:MSFT",
+        "target": "co:INTC",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F20",
+        "source": "co:MOBILEYE",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F21",
+        "source": "co:MOBILEYE",
+        "target": "co:INTC",
+        "predicate": "spectre:isSubsidiaryOf",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F22",
+        "source": "co:NVDA",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F23",
+        "source": "co:NVDA",
+        "target": "co:SAMSUNG",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F24",
+        "source": "co:TSLA",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isIndirectlyExposedToRisk",
+        "status": "INFERRED"
+      },
+      {
+        "fact_id": "F25",
+        "source": "co:TSLA",
+        "target": "co:AMD",
+        "predicate": "spectre:dependsOnSupplier",
+        "status": "EXPLICIT"
+      },
+      {
+        "fact_id": "F26",
+        "source": "co:AMD",
+        "target": "risk:RISK_CHINA_GEOPOLITICAL",
+        "predicate": "spectre:isExposedToRisk",
+        "status": "EXPLICIT"
+      }
+    ],
+    "glass_box": {
+      "graph_backend": "rdflib",
+      "sparql_executed": "PREFIX spectre:   <http://spectre.kg/ontology#>\nPREFIX co:        <http://spectre.kg/company/>\nPREFIX stock:     <http://spectre.kg/stock/>\nPREFIX sector:    <http://spectre.kg/sector/>\nPREFIX industry:  <http://spectre.kg/industry/>\nPREFIX risk:      <http://spectre.kg/risk/>\nPREFIX metric:    <http://spectre.kg/metric/>\nPREFIX event:     <http://spectre.kg/event/>\nPREFIX exec:      <http://spectre.kg/executive/>\nPREFIX region:    <http://spectre.kg/region/>\nPREFIX tech:      <http://spectre.kg/technology/>\nPREFIX portfolio: <http://spectre.kg/portfolio/>\nPREFIX reg:       <http://spectre.kg/regulator/>\nPREFIX rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:       <http://www.w3.org/2002/07/owl#>\nPREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?company ?companyName ?riskLabel\nWHERE {\n    ?company rdf:type spectre:Company ;\n             rdfs:label ?companyName ;\n             spectre:isIndirectlyExposedToRisk risk:RISK_CHINA_GEOPOLITICAL .\n    risk:RISK_CHINA_GEOPOLITICAL rdfs:label ?riskLabel .\n}\nORDER BY ?companyName\nLIMIT 40\n",
+      "llm_sparql_attempted": null,
+      "llm_sparql_validation_notes": [],
+      "prompt_sent": "QUESTION:\nWhich companies are indirectly exposed to China-US Geopolitical Tensions in the SPECTRE graph via symbolic reasoning even though no indirect exposure triple is stored explicitly?\n\nRETRIEVED KNOWLEDGE GRAPH EVIDENCE (Confirmed Facts: EXPLICIT & INFERRED):\n[F1] [INFERRED] Advanced Micro Devices, Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd.; Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions)\n[F2] [EXPLICIT] Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd.  (Provenance: AMD Form 10-K / datacenter memory supply disclosures (HBM/GDDR memory supplied by Samsung Electronics))\n[F3] [EXPLICIT] Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions  (Provenance: Samsung Electronics Annual Report (China semiconductor fab operations and US export control restrictions))\n[F4] [INFERRED] Alphabet Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Alphabet Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F5] [EXPLICIT] Alphabet Inc. depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F6] [EXPLICIT] Intel Corporation is directly exposed to China-US Geopolitical Tensions  (Provenance: Intel Corporation FY2024 Form 10-K Item 1A (China revenue exposure and US export control licensing))\n[F7] [INFERRED] Amazon.com, Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Amazon.com, Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F8] [EXPLICIT] Amazon.com, Inc. depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F9] [INFERRED] Apple Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Apple Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F10] [EXPLICIT] Apple Inc. depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F11] [INFERRED] GE Aerospace is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): GE Aerospace depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F12] [EXPLICIT] GE Aerospace depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F13] [INFERRED] Intel Corporation is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited; Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions)\n[F14] [EXPLICIT] Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited  (Provenance: Intel Corporation FY2024 Form 10-K (Item 1A Risk Factors: reliance on third-party foundry TSMC for leading-edge compute tiles))\n[F15] [EXPLICIT] Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions  (Provenance: TSMC FY2024 Form 20-F Item 3.D (Risk Factors: cross-strait geopolitical tensions and export controls))\n[F16] [INFERRED] Meta Platforms, Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Meta Platforms, Inc. depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F17] [EXPLICIT] Meta Platforms, Inc. depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F18] [INFERRED] Microsoft Corporation is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Microsoft Corporation depends on supplier Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F19] [EXPLICIT] Microsoft Corporation depends on supplier Intel Corporation  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F20] [INFERRED] Mobileye Global Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R2_SUBSIDIARY_INHERITANCE (owl:propertyChainAxiom (isSubsidiaryOf o isExposedToRisk)): Mobileye Global Inc. is a subsidiary of Intel Corporation; Intel Corporation is directly exposed to China-US Geopolitical Tensions)\n[F21] [EXPLICIT] Mobileye Global Inc. is a subsidiary of Intel Corporation  (Provenance: Intel Corporation FY2024 Form 10-K (majority-owned consolidated subsidiary))\n[F22] [INFERRED] NVIDIA Corporation is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd.; Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions)\n[F23] [EXPLICIT] NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd.  (Provenance: NVIDIA Form 10-K / memory supply disclosures (GDDR/HBM memory and foundry supply from Samsung Electronics))\n[F24] [INFERRED] Tesla, Inc. is indirectly exposed to China-US Geopolitical Tensions  (Provenance: R1_SUPPLY_CHAIN_PROPAGATION (owl:propertyChainAxiom (dependsOnSupplier o isExposedToRisk)): Tesla, Inc. depends on supplier Advanced Micro Devices, Inc.; Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions)\n[F25] [EXPLICIT] Tesla, Inc. depends on supplier Advanced Micro Devices, Inc.  (Provenance: SPECTRE KG v1.1 (SEC EDGAR / yfinance / curated domain assertion))\n[F26] [EXPLICIT] Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions  (Provenance: AMD FY2024 Form 10-K Item 1A (US export restrictions on data-center GPUs to China))\n\nMULTI-HOP REASONING PATHS:\n- (2 hops) Advanced Micro Devices, Inc. depends on supplier Samsung Electronics Co., Ltd. -> Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Alphabet Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Amazon.com, Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Apple Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) GE Aerospace depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Intel Corporation depends on supplier Taiwan Semiconductor Manufacturing Company Limited -> Taiwan Semiconductor Manufacturing Company Limited is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Meta Platforms, Inc. depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Microsoft Corporation depends on supplier Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Mobileye Global Inc. is a subsidiary of Intel Corporation -> Intel Corporation is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R2_SUBSIDIARY_INHERITANCE)\n- (2 hops) NVIDIA Corporation depends on supplier Samsung Electronics Co., Ltd. -> Samsung Electronics Co., Ltd. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n- (2 hops) Tesla, Inc. depends on supplier Advanced Micro Devices, Inc. -> Advanced Micro Devices, Inc. is directly exposed to China-US Geopolitical Tensions ==> INFERRED (R1_SUPPLY_CHAIN_PROPAGATION)\n\nAGGREGATION / SPARQL TABLE RESULTS (if applicable):\n[\n  {\n    \"company\": \"http://spectre.kg/company/AMD\",\n    \"companyName\": \"Advanced Micro Devices, Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/GOOGL\",\n    \"companyName\": \"Alphabet Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/AMZN\",\n    \"companyName\": \"Amazon.com, Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/AAPL\",\n    \"companyName\": \"Apple Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/GE\",\n    \"companyName\": \"GE Aerospace\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/INTC\",\n    \"companyName\": \"Intel Corporation\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/META\",\n    \"companyName\": \"Meta Platforms, Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/MSFT\",\n    \"companyName\": \"Microsoft Corporation\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/MOBILEYE\",\n    \"companyName\": \"Mobileye Global Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/NVDA\",\n    \"companyName\": \"NVIDIA Corporation\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  },\n  {\n    \"company\": \"http://spectre.kg/company/TSLA\",\n    \"companyName\": \"Tesla, Inc.\",\n    \"riskLabel\": \"China-US Geopolitical Tensions\"\n  }\n]\n\nEMBEDDING-BASED LINK PREDICTIONS (HYPOTHESES ONLY \u2014 NOT CONFIRMED FACTS):\n(Withheld from factual prompt \u2014 predictions are displayed separately as unverified hypotheses in the UI.)\n\nINSTRUCTIONS:\nAnswer the QUESTION strictly from the RETRIEVED KNOWLEDGE GRAPH EVIDENCE, MULTI-HOP REASONING PATHS, and AGGREGATION / SPARQL TABLE RESULTS above. Cite fact IDs like [F1], [F2] for every factual claim. Distinguish EXPLICIT vs INFERRED facts where relevant. Do NOT treat any item in the EMBEDDING-BASED LINK PREDICTIONS section as a confirmed fact. If the evidence is insufficient, say so plainly.\n",
+      "system_prompt": "You are SPECTRE (Stock & Portfolio Exposure, Connections, Threat Reasoning Engine), an analytical financial-risk assistant strictly grounded in the SPECTRE RDF Knowledge Graph.\n\nSTRICT GROUNDING RULES:\n1. Answer ONLY using the supplied Knowledge Graph evidence facts ([F1], [F2], ...) and reasoning paths provided in the prompt. Do NOT use external world knowledge to fill in missing metrics, dates, relationships, or entities.\n2. Cite the supporting fact IDs inline using square brackets, e.g., [F1], [F3], whenever you state a claim.\n3. Preserve epistemic provenance explicitly:\n   - Facts tagged [EXPLICIT] are directly asserted in the knowledge graph.\n   - Facts tagged [INFERRED] are logically entailed by OWL 2 RL symbolic rules (e.g., property chains, symmetric properties, inverses). Mention the rule or intermediate entity when helpful.\n   - Items tagged [PREDICTED \u2014 NOT A FACT] come from the KG embedding model and are hypotheses ONLY. NEVER present a [PREDICTED] item as a confirmed fact. Only mention them if the user specifically asks about predicted/potential/unstated links, and explicitly label them as unverified model predictions with their score.\n4. If the supplied facts do not contain enough evidence to answer part or all of the question, explicitly say: \"Insufficient evidence in the SPECTRE knowledge graph\" for the unsupported part. Do NOT guess or hallucinate.\n5. Keep the response concise, precise, structured, and analytical.\n",
+      "model": "openai/gpt-oss-120b",
+      "provider": "openai_compat",
+      "temperature": 0.0,
+      "llm_latency_ms": 22261,
+      "total_latency_ms": 22310,
+      "cache_hit": false
+    }
+  }
+}

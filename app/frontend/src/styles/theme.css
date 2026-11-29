@@ -78,6 +78,44 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-desk);
   color: var(--ink);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-rule) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--ink-rule);
+  border-radius: 3px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Hide scrollbars inside all workspace tabs and drawers while preserving scrolling */
+.dossier-sheet,
+.dossier-sheet *,
+.glassbox-drawer,
+.glassbox-drawer * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dossier-sheet::-webkit-scrollbar,
+.dossier-sheet *::-webkit-scrollbar,
+.glassbox-drawer::-webkit-scrollbar,
+.glassbox-drawer *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
@@ -213,7 +251,7 @@ body::before {
   color: #fff;
 }
 
-/* ── Hero 3D Constellation Section (Scroll-Driven Depth Stage) ────────────── */
+/* ── Hero 3D Armillary Section (Scroll-Driven Depth Stage) ──────────────── */
 .hero-stage {
   position: relative;
   min-height: 76vh;
@@ -227,18 +265,6 @@ body::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-}
-
-.hero-grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--ink-faint) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--ink-faint) 1px, transparent 1px);
-  background-size: 96px 96px;
-  opacity: 0.45;
 }
 
 .hero-foreground {
@@ -1778,6 +1804,171 @@ body::before {
 }
 
 
+
+/* ── SPARQL 1.1 Workbench (Tab 04) ────────────────────────────────────────── */
+.sparql-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sparql-catalog-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sparql-filter-row {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.sparql-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 640px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.sparql-query-item {
+  text-align: left;
+  padding: 0.65rem 0.78rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-rule);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sparql-query-item:hover {
+  border-color: var(--ink-strong);
+  background: var(--bg-paper-elevated);
+}
+
+.sparql-query-item.active {
+  background: var(--bg-paper-elevated);
+  border-color: var(--ink-strong);
+  border-left: 4px solid var(--signal);
+  box-shadow: var(--shadow-contact);
+}
+
+.sparql-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sparql-item-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.sparql-item-cat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.38rem;
+  border: 1px solid var(--ink-rule);
+  color: var(--ink-muted);
+  background: var(--bg-inset);
+}
+
+.sparql-item-question {
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--ink-secondary);
+}
+
+.sparql-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.sparql-active-header {
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--ink-rule);
+  border-left: 3px solid var(--ink-strong);
+}
+
+.sparql-active-desc {
+  margin: 0.22rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.sparql-editor-textarea {
+  width: 100%;
+  min-height: 245px;
+  padding: 0.85rem 0.95rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  background: var(--bg-code);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-strong);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.sparql-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sparql-status-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.sparql-error-banner {
+  padding: 0.72rem 0.9rem;
+  background: var(--signal-soft);
+  border: 1px solid var(--signal);
+  border-left: 4px solid var(--signal);
+  color: var(--signal);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  white-space: pre-wrap;
+}
+
+.sparql-ask-banner {
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-rule);
+}
+
+.sparql-results-wrap {
+  max-height: 410px;
+  overflow: auto;
+  border: 1px solid var(--ink-rule);
+  background: var(--bg-paper-elevated);
+}
+
+@media (max-width: 980px) {
+  .sparql-lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .sparql-catalog {
+    max-height: 260px;
+  }
+}
 
 @media (max-width: 860px) {
   .pipeline-flow-grid {

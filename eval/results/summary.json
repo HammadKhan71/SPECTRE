@@ -1,0 +1,482 @@
+{
+  "timestamp_utc": "2026-11-22T14:44:24.821411+00:00",
+  "model": "openai/gpt-oss-120b",
+  "provider": "openai_compat",
+  "temperature": 0.0,
+  "score_a": 4,
+  "score_b": 9,
+  "total_questions": 10,
+  "evidence_available_a": 0,
+  "evidence_available_b": 10,
+  "citations_present_b": 9,
+  "needs_human_review_count": 7,
+  "unanswerable_total": 6,
+  "unanswerable_unsupported_a": 6,
+  "unanswerable_unsupported_b": 0,
+  "unanswerable_refused_a": 0,
+  "unanswerable_refused_b": 6,
+  "rows": [
+    {
+      "cq_id": "CQ1",
+      "category": "Multi-Hop",
+      "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions through a supplier or parent company, and through which intermediary does the risk propagate?",
+      "expected_answer": "11 companies indirectly exposed to China-US Geopolitical Tensions (Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., GE Aerospace, Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, etc.) via suppliers/parents: Advanced Micro Devices, Inc., Intel Corporation, NVIDIA Corporation, Samsung Electronics Co., Ltd., Taiwan Semiconductor Manufacturing Company Limited.",
+      "llm_only_answer": "**Companies with indirect exposure to China\u2011U.S. geopolitical tension (risk flows through a supplier or parent rather than directly through the firm\u2019s own operations)**  \n\n| # | Company (U.S.\u2011listed) | Intermediary that carries the risk | How the risk propagates |\n|---|-----------------------|-----------------------------------|--------------------------|\n| 1 | **Apple Inc. (AAPL)** | **Hon Hai\u202fPrecision Industry Co.\u202f(Foxconn) & Pegatron Corp.** \u2013 Taiwanese contract manufacturers that run >\u202f50\u202f% of Apple\u2019s iPhone assembly in mainland\u2011China factories. | Any escalation that leads to tariffs, export controls, or factory shutdowns in China can choke Apple\u2019s supply of finished devices, raise costs, and force production re\u2011routing. |\n| 2 | **Nike, Inc. (NKE)** | **Pou Chen Corp. & Fengyuan (Taiwan\u2011based OEMs with large Chinese plant bases).** | These suppliers produce >\u202f70\u202f% of Nike\u2019s footwear in China. Trade restrictions or \u201cforced\u2011technology\u2011transfer\u201d policies would raise unit costs or cause inventory shortages for Nike. |\n| 3 | **Tesla, Inc. (TSLA)** | **Contemporary Amperex Technology Co.\u202fLimited (CATL)** \u2013 China\u2019s largest lithium\u2011ion battery maker, and **Tesla Shanghai Gigafactory (subsidiary).** | A slowdown in CATL\u2019s battery shipments or regulatory curbs on the Shanghai plant would limit Tesla\u2019s ability to meet U.S. and global demand, affecting margins. |\n| 4 | **Qualcomm Inc. (QCOM)** | **Semiconductor Manufacturing International Corp. (SMIC)** \u2013 China\u2019s",
+      "kg_grounded_answer": "**Companies that are *indirectly* exposed to the \u201cChina\u2011US Geopolitical Tensions\u201d risk, together with the intermediate entity through which the risk propagates**\n\n| Company (indirectly exposed) | Intermediary that transmits the risk | Relationship type | Evidence |\n|------------------------------|--------------------------------------|-------------------|----------|\n| Advanced Micro Devices, Inc. (AMD) | Samsung Electronics Co., Ltd. | Supplier (AMD\u202f\u2192\u202fSamsung) | Dependency\u202f[F2]; Samsung\u2019s direct exposure\u202f[F3]; inferred indirect exposure\u202f[F1] |\n| Alphabet Inc. (Google) | Intel Corporation | Supplier (Alphabet\u202f\u2192\u202fIntel) | Dependency\u202f[F5]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F4] |\n| Amazon.com, Inc. | Intel Corporation | Supplier (Amazon\u202f\u2192\u202fIntel) | Dependency\u202f[F8]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F7] |\n| Apple Inc. | Intel Corporation | Supplier (Apple\u202f\u2192\u202fIntel) | Dependency\u202f[F10]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F9] |\n| GE Aerospace | Intel Corporation | Supplier (GE\u202f\u2192\u202fIntel) | Dependency\u202f[F12]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F11] |\n| Intel Corporation | Taiwan Semiconductor Manufacturing Company Limited (TSMC) | Supplier (Intel\u202f\u2192\u202fTSMC) | Dependency\u202f[F14]; TSMC\u2019s direct exposure\u202f[F15]; inferred indirect exposure\u202f[F13] |\n| Meta Platforms, Inc. | Intel Corporation | Supplier (Meta\u202f\u2192\u202fIntel) | Dependency\u202f[F17]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F16] |\n| Microsoft Corporation | Intel Corporation | Supplier (Microsoft\u202f\u2192\u202fIntel) | Dependency\u202f[F19]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F18] |\n| Mobileye Global Inc. | Intel Corporation | Parent\u2011subsidiary (Mobileye\u202f\u2192\u202fIntel) | Subsidiary link\u202f[F21]; Intel\u2019s direct exposure\u202f[F6]; inferred indirect exposure\u202f[F20] |\n| NVIDIA Corporation | Samsung Electronics Co., Ltd. | Supplier (NVIDIA\u202f\u2192\u202fSamsung) | Dependency\u202f[F23]; Samsung\u2019s direct exposure\u202f[F3]; inferred indirect exposure\u202f[F22] |\n| Tesla, Inc. | Advanced Micro Devices, Inc. (AMD) | Supplier (Tesla\u202f\u2192\u202fAMD) | Dependency\u202f[F25]; AMD\u2019s direct exposure\u202f[F26]; inferred indirect exposure\u202f[F24] |\n\n**Explanation of reasoning**\n\n- Each indirect exposure is derived via the OWL\u2011RL property\u2011chain rule **R1_SUPPLY_CHAIN_PROPAGATION** ( *dependsOnSupplier \u2218 isExposedToRisk* ) or **R2_SUBSIDIARY_INHERITANCE** ( *isSubsidiaryOf \u2218 isExposedToRisk* ), as shown in the inferred facts\u202f[F1],\u202f[F4]\u2011[F24]\u202f[INFERRED].\n- The explicit supplier or parent relationships are documented in the explicit facts\u202f[F2],\u202f[F5],\u202f[F8],\u202f[F10],\u202f[F12],\u202f[F14],\u202f[F17],\u202f[F19],\u202f[F21],\u202f[F23],\u202f[F25]\u202f[EXPLICIT].\n- The direct exposure of the intermediaries (Samsung, Intel, TSMC, AMD) is recorded in explicit facts\u202f[F3],",
+      "correct_a": false,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 26,
+      "inferred_facts_count_b": 11,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "Apple"
+        ],
+        "missed_tokens": [
+          "Microsoft",
+          "NVIDIA",
+          "Amazon",
+          "Alphabet",
+          "Meta",
+          "TSMC",
+          "Samsung"
+        ],
+        "hit_ratio": 0.125,
+        "auto_correct": false,
+        "needs_human_review": false
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Apple",
+          "Microsoft",
+          "NVIDIA",
+          "Amazon",
+          "Alphabet",
+          "Meta",
+          "TSMC",
+          "Samsung"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "needs_human_review": false,
+      "latency_a_ms": 3135,
+      "latency_b_ms": 3568
+    },
+    {
+      "cq_id": "CQ2",
+      "category": "Multi-Hop",
+      "question": "Which pairs of companies share indirect exposure to Semiconductor Supply Shortage because they both depend on TSMC as a supplier?",
+      "expected_answer": "36 pairs among 9 TSMC-dependent companies (Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, NVIDIA Corporation, Tesla, Inc.).",
+      "llm_only_answer": "**Answer \u2013 Companies that share indirect exposure to a semiconductor\u2011supply shortage because they both rely on **TSMC** (Taiwan Semiconductor Manufacturing Company) as a primary foundry**\n\n| Company\u202f1 | Company\u202f2 | Why the pair is jointly exposed |\n|-----------|-----------|---------------------------------|\n| **Apple** | **AMD** | Apple\u2019s iPhone/iPad/Mac chips (A\u2011series, M\u2011series) and AMD\u2019s Ryzen/Epyc CPUs and Radeon GPUs are both fabricated on TSMC\u2019s advanced nodes (7\u202fnm, 5\u202fnm, 3\u202fnm). A capacity squeeze at TSMC would affect product launches for both. |\n| **Apple** | **NVIDIA** | Apple\u2019s custom silicon and NVIDIA\u2019s GeForce/Datacenter GPUs (including the latest RTX\u201140xx series) are produced on TSMC\u2019s 5\u202fnm\u20114\u202fnm processes. A shortage would delay shipments for both firms. |\n| **Apple** | **Qualcomm** | Apple\u2019s SoCs and Qualcomm\u2019s Snapdragon mobile processors are both manufactured at TSMC (Snapdragon 8\u2011gen series uses TSMC\u2019s 4\u202fnm/5\u202fnm). Supply constraints would hit both smartphone ecosystems. |\n| **Apple** | **MediaTek** | MediaTek\u2019s Dimensity 9xx/8xx series are also TSMC\u2011fabbed; any TSMC capacity shortfall would affect both Apple and MediaTek\u2011powered Android devices. |\n| **Apple** | **Broadcom** | Broadcom\u2019s networking and wireless ASICs (e.g., Wi\u2011Fi\u202f7, Ethernet) are produced on TSMC; Apple\u2019s devices use many of these components, creating a shared supply\u2011chain risk. |\n| **AMD** | **NVIDIA** | Both companies\u2019 high\u2011performance GPUs and data\u2011center accelerators are fabricated on TSMC\u2019s leading\u2011edge nodes (7\u202fnm, 5\u202fnm, 4\u202fnm). A shortage would constrain GPU supply for PCs, servers, and AI workloads. |\n| **AMD** | **Qualcomm** | AMD\u2019s CPUs/GPUs and Qualcomm\u2019s Snapdragon SoCs both depend on TSMC\u2019s 5\u202fnm/4\u202fnm capacity; a bottleneck would affect both PC/console and mobile markets. |\n| **AMD** | **MediaTek** | Same logic as above \u2013 both rely on TSMC for their latest silicon. |\n| **AMD** | **Broadcom** | Broadcom\u2019s silicon (e.g., Ethernet controllers, Wi\u2011Fi chips) is TSMC\u2011produced; AMD\u2019s CPUs/GPUs share the same foundry, so a supply crunch would impact both. |\n| **NVIDIA** | **Qualcomm** | NVIDIA\u2019s GPUs and Qualcomm\u2019s Snapdragon SoCs are both built on TSMC\u2019s most advanced processes; a shortage would affect AI, gaming, and mobile segments simultaneously. |\n| **NVIDIA** | **MediaTek** | Both depend on TSMC for cutting\u2011edge GPUs and mobile SoCs, respectively. |\n| **NVIDIA** | **Broadcom** | Broadcom\u2019s networking ASICs and NVIDIA\u2019s GPUs share TSMC capacity; a supply squeeze would affect data\u2011center and networking equipment. |\n| **Qualcomm** | **MediaTek** | Both are the two largest smartphone\u2011SoC vendors and both source the bulk of their latest chips from TSMC. |\n| **Qualcomm** | **Broadcom** | Qualcomm\u2019s modems and Broadcom\u2019s Wi\u2011Fi/Bluetooth chips are both fabricated at TSMC; a shortage would ripple through mobile\u2011device supply chains. |\n| **MediaTek** | **Broadcom** | Same as above \u2013 both rely on TSMC for key wireless and networking silicon. |\n| **Broadcom** | **Intel (selected advanced\u2011node products)** | While Intel\u2019s majority of chips are made in\u2011house, several of its recent high\u2011performance products (e.g., some Xeon\u202fG\u2011series and FPGA\u2011related ASICs) have been outsourced to TSMC. When Intel does use TSMC, it shares the same capacity constraints as Broadcom. |\n| **Apple** | **Intel (selected advanced\u2011node products)** | Intel\u2019s recent \u201cIntel\u202fXe\u201d GPUs and some 7\u202fnm/5\u202fnm CPUs have been fabbed at TSMC; Apple\u2019s reliance on TSMC for its own silicon creates a shared exposure. |\n\n### How to use this list\n- **Risk\u2011management**: If you hold a portfolio that includes any two companies from the same row, the portfolio is indirectly exposed to the same TSMC\u2011capacity risk.  \n- **Stress\u2011testing**: Model a \u201c10\u202f% reduction in TSMC output\u201d and apply the impact to both companies in each pair to see the combined effect on earnings, product launch timelines, or inventory levels.  \n- **Diversification**: To reduce this specific supply\u2011chain concentration, consider adding companies that source silicon from other foundries (e.g., Samsung, GlobalFoundries, Intel\u2019s own fabs) or that are less dependent on advanced\u2011node chips.\n\n### Caveats & Uncertainties",
+      "kg_grounded_answer": "**Company pairs that share *indirect* exposure to the Semiconductor Supply Shortage because **both** rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) as a supplier**\n\n| Company\u202f1 | Company\u202f2 |\n|----------|----------|\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Alphabet\u202fInc. |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Amazon.com,\u202fInc. |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Apple\u202fInc. |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Intel\u202fCorporation |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Meta\u202fPlatforms,\u202fInc. |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Microsoft\u202fCorporation |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | NVIDIA\u202fCorporation |\n| Advanced\u202fMicro\u202fDevices,\u202fInc. (AMD) | Tesla,\u202fInc. |\n| Alphabet\u202fInc. | Amazon.com,\u202fInc. |\n| Alphabet\u202fInc. | Apple\u202fInc. |\n| Alphabet\u202fInc. | Intel\u202fCorporation |\n| Alphabet\u202fInc. | Meta\u202fPlatforms,\u202fInc. |\n| Alphabet\u202fInc. | Microsoft\u202fCorporation |\n| Alphabet\u202fInc. | NVIDIA",
+      "correct_a": false,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": false,
+      "facts_count_b": 13,
+      "inferred_facts_count_b": 3,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "Apple",
+          "NVIDIA",
+          "AMD",
+          "Intel"
+        ],
+        "missed_tokens": [
+          "Tesla",
+          "Microsoft",
+          "Amazon",
+          "Alphabet",
+          "Meta"
+        ],
+        "hit_ratio": 0.444,
+        "auto_correct": false,
+        "needs_human_review": false
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Apple",
+          "NVIDIA",
+          "AMD",
+          "Intel",
+          "Tesla",
+          "Microsoft",
+          "Amazon",
+          "Alphabet",
+          "Meta"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "needs_human_review": false,
+      "latency_a_ms": 3084,
+      "latency_b_ms": 21641
+    },
+    {
+      "cq_id": "CQ3",
+      "category": "Multi-Hop",
+      "question": "For CEO Jensen Huang, which financial risks directly affect the company he leads, and what market events triggered those risks?",
+      "expected_answer": "NVIDIA Corporation: risks China-US Geopolitical Tensions, Semiconductor Supply Shortage triggered by CHIPS and Science Act 2022 (2022-08-09), COVID-19 Global Supply Chain Disruption (2020-03-11), US China Chip Export Restrictions (2022-10-07).",
+      "llm_only_answer": "**Company:** NVIDIA Corp. (NASDAQ: NVDA) \u2013 led by CEO **Jensen\u202fHuang**  \n\n**Key financial risks that directly affect NVIDIA and the market events that have triggered (or amplified) each risk**\n\n| # | Financial Risk | Why it matters to NVIDIA | Market event(s) that triggered or heightened the risk |\n|---|----------------|------------------------|------------------------------------------------------|\n| 1 | **Demand\u2011cycle volatility for GPUs** | NVIDIA\u2019s revenue is heavily weighted toward graphics\u2011processing units (GPUs) for gaming, data\u2011center/AI, and professional visualization. A sharp swing in any of these end\u2011markets can swing earnings. | \u2022 **Crypto\u2011mining boom (late\u20112017\u202f\u2192\u202fearly\u20112018) \u2192 demand surge**  <br>\u2022 **Crypto\u2011mining bust (mid\u20112018\u202f\u2192\u202f2020) \u2192 demand collapse**  <br>\u2022 **AI\u2011driven data\u2011center surge (2022\u20112024) \u2192 rapid demand expansion**  <br>\u2022 **Gaming slowdown after 2021\u20112022 pandemic peak** |\n| 2 | **Supply\u2011chain and fab capacity constraints** | NVIDIA is fab\u2011less; it relies on external foundries (primarily TSMC). Any shortage of wafer capacity, lithography equipment, or raw materials directly limits shipments and can force price concessions. | \u2022 **Global semiconductor shortage (2020\u20112022)** \u2013 TSMC capacity was booked for automotive and smartphone chips, delaying NVIDIA\u2019s high\u2011end GPUs.  <br>\u2022 **TSMC \u201cfab 5\u201d ramp\u2011up delays (2023\u20112024)** \u2013 slowed rollout of 5\u2011nm/3\u2011nm AI\u2011optimized dies. |\n| 3 | **Geopolitical / export\u2011control risk** | U.S. export restrictions on advanced chips and related software can cut off sales to key customers (e.g., Chinese AI firms) and force redesigns. | \u2022 **U.S.\u2013China trade war (2018\u20112020)** \u2013 tariffs on semiconductor equipment.  <br>\u2022 **U.S. Department of Commerce \u201cEntity List\u201d actions (2022\u20112023)** \u2013 added Chinese AI companies (e.g., Huawei, SMIC) and later placed restrictions on \u201cadvanced AI chips\u201d (e.g., H100). |\n| 4 | **Currency risk** | A large share of NVIDIA\u2019s sales is outside the United States; USD appreciation reduces foreign\u2011currency\u2011denominated revenue when translated back to dollars. | \u2022 **Strong USD rally (2022\u20112023)** \u2013 driven by higher U.S. interest rates, eroded the dollar\u2011converted value of European and Asian sales. |\n| 5 | **Macroeconomic / interest\u2011rate risk** | Higher rates raise the cost of capital for corporate customers (cloud providers, OEMs) and can depress discretionary spending on gaming hardware. | \u2022 **Fed rate hikes (2022\u20112023)** \u2013 pushed borrowing costs up, slowed enterprise cap\u2011ex and consumer discretionary spending, leading to a brief dip in NVIDIA\u2019s Q3\u20112023 earnings. |\n| 6 | **Competitive technology risk** | Rapid innovation by rivals (AMD, Intel, Qualcomm, and emerging AI\u2011chip startups) can erode market share or force price wars. | \u2022 **AMD RDNA\u202f3 & Instinct\u202fMI300 launch (2022\u20112023)** \u2013 intensified competition in both gaming and data\u2011center segments.  <br>\u2022 **Intel\u2019s Xe\u2011HPC and Habana AI chips (2022\u20112024)** \u2013 added pressure on NVIDIA\u2019s data\u2011center dominance. |\n| 7 | **Regulatory / ESG & sustainability risk** | Growing ESG expectations and potential carbon\u2011tax regimes can increase operating costs and affect investor sentiment. | \u2022 **EU \u201cFit for 55\u201d climate legislation (2023\u20112024)** \u2013 signaled future carbon\u2011pricing that could affect data\u2011center power consumption and thus demand for energy\u2011efficient GPUs. |\n| 8 | **Valuation / market\u2011sentiment risk** | NVIDIA\u2019s high price\u2011to\u2011earnings multiples make the stock sensitive to any earnings miss or forward\u2011guidance downgrade, which can trigger large market\u2011cap swings and affect financing costs. | \u2022 **\u201cAI hype\u201d rally (2022\u20112024)** \u2013 drove valuation to >\u202f30\u00d7 forward earnings; any slowdown (e.g., Q4\u20112023 earnings miss) caused a >\u202f15\u202f% share\u2011price correction. |\n| 9 | **Intellectual\u2011property (IP) litigation risk** | Patent disputes can lead to costly settlements, injunctions, or royalty payments. | \u2022 **AMD\u2011NVIDIA patent litigation (ongoing since 2020)** \u2013 periodic court rulings have resulted in royalty",
+      "kg_grounded_answer": "**Financial risks that directly affect NVIDIA (the company led by CEO\u202fJensen\u202fHuang)**  \n\n| Risk | Triggering market event(s) | Evidence |\n|------|----------------------------|----------|\n| **China\u2011US Geopolitical Tensions** | \u2022 **US\u202fChina Chip Export Restrictions** (10\u202fOct\u202f2022) | NVIDIA\u2019s exposure to this risk is asserted in [F2] (explicit). The tension is linked to the export\u2011restriction event in [F3] (explicit). |\n| **Semiconductor Supply Shortage** | \u2022 **COVID\u201119 Global Supply Chain Disruption** (11\u202fMar\u202f2020)  <br>\u2022 **CHIPS and Science Act\u202f2022** (9\u202fAug\u202f2022)  <br>\u2022 **US\u202fChina Chip Export Restrictions** (10\u202fOct\u202f2022) | NVIDIA\u2019s exposure to the shortage is asserted in [F4] (explicit). The three triggering events are recorded in [F5], [F6] and [F7] (all explicit). |\n\n**Explanation of the reasoning chain**  \n\n- Jensen\u202fHuang \u2192 NVIDIA (CEO relationship) \u2192 risk exposure (direct) \u2192 triggering event (via \u201cwas triggered by\u201d links) is supported by the 3\u2011hop multi\u2011hop paths listed in the prompt.  \n- Each risk\u2011event pair appears in the SPARQL table results, confirming the direct connection between the executive, the company, the risk, and the market event (e.g., the row linking Jensen\u202fHuang \u2192 NVIDIA \u2192 China\u2011US Geopolitical Tensions \u2192 US\u202fChina Chip Export Restrictions).  \n\nThus, the two primary financial risks for Jensen\u202fHuang\u2019s company are **China\u2011US Geopolitical Tensions** and **Semiconductor Supply Shortage**, and they were triggered respectively by the **US\u202fChina Chip Export Restrictions** and, for the shortage, by **COVID\u201119 supply\u2011chain disruption**, the **CHIPS and Science Act\u202f2022**, and again the **US\u202fChina Chip Export Restrictions**.",
+      "correct_a": false,
+      "correct_b": false,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 7,
+      "inferred_facts_count_b": 0,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "NVIDIA"
+        ],
+        "missed_tokens": [
+          "China-US Geopolitical",
+          "Semiconductor Supply Shortage",
+          "US China Chip Export Restrictions",
+          "CHIPS and Science Act",
+          "COVID-19"
+        ],
+        "hit_ratio": 0.167,
+        "auto_correct": false,
+        "needs_human_review": false
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "NVIDIA",
+          "Semiconductor Supply Shortage",
+          "CHIPS and Science Act"
+        ],
+        "missed_tokens": [
+          "China-US Geopolitical",
+          "US China Chip Export Restrictions",
+          "COVID-19"
+        ],
+        "hit_ratio": 0.5,
+        "auto_correct": false,
+        "needs_human_review": true
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 9508,
+      "latency_b_ms": 20093
+    },
+    {
+      "cq_id": "CQ5",
+      "category": "Multi-Hop",
+      "question": "Through how many intermediate supply-chain hops does risk propagate from TSMC to downstream companies such as Boeing, GE Aerospace, and Walmart?",
+      "expected_answer": "1 hop: 9 companies (AAPL, NVDA, AMD, INTC, MSFT, AMZN, GOOGL, META, TSLA); 2 hops: GE Aerospace (via Intel), Walmart (via Microsoft), JPMorgan Chase (via Amazon); 3 hops: The Boeing Company (Boeing -> GE Aerospace -> Intel -> TSMC).",
+      "llm_only_answer": "**Answer \u2013 Approximate number of \u201chops\u201d**\n\nIn a typical modern electronics supply chain, a semiconductor produced by **TSMC** reaches downstream end\u2011users such as **Boeing, GE\u202fAerospace, and Walmart** after **about three to five intermediate supply\u2011chain hops**.  \n\n| Typical hop sequence (illustrative) | Approx. hop count |\n|--------------------------------------|-------------------|\n| 1\ufe0f\u20e3 **Wafer fabrication** \u2013 TSMC makes the silicon die. | \u2013 |\n| 2\ufe0f\u20e3 **Assembly & Test (A&T)** \u2013 a specialist (e.g., ASE, Amkor, JCET) packages and tests the die. | 1 |\n| 3\ufe0f\u20e3 **Distribution / Logistics** \u2013 a global distributor or OEM\u2011tier supplier (e.g., Avnet, Arrow, Flex, Jabil) moves the finished component to the next tier. | 2 |\n| 4\ufe0f\u20e3 **System\u2011integrator / Tier\u20111 OEM** \u2013 the component is built into a larger subsystem (e.g., avionics board, automotive ECU, consumer\u2011electronics module). | 3 |\n| 5\ufe0f\u20e3 **Final OEM / Brand\u2011owner** \u2013 the subsystem is installed in the final product (aircraft, turbine, retail device, etc.) and sold to the end\u2011customer. | 4\u20115 |\n\nThus, **risk that originates at TSMC (e.g., a fab\u2011level disruption, quality issue, or geopolitical shock) can propagate through roughly 3\u20135 intermediate entities before it is felt by the downstream companies**.  \n\n### Why the range rather than a single number?\n\n* **Supply\u2011chain topology varies by product line.**  \n  * For aerospace (Boeing, GE\u202fAerospace) the chip often goes through a dedicated Tier\u20111 aerospace supplier before reaching the aircraft integrator \u2192 4\u20135 hops.  \n  * For consumer\u2011electronics components that end up in retail goods sold by Walmart, the chain can be shorter (e.g., TSMC \u2192 A&T \u2192 contract manufacturer \u2192 retailer) \u2192 3\u20134 hops.\n\n* **Multiple parallel paths** exist (some parts are sourced directly from the fab, others via \u201cfab\u2011less\u201d design houses that act as an additional hop).\n\n* **Data on exact tier relationships is proprietary**, so the count is an industry\u2011wide estimate rather than a precise, company\u2011specific figure.\n\n### Bottom line\n- **Typical propagation:** **3\u20135 intermediate hops** from TSMC to downstream firms such as Boeing, GE\u202fAerospace, and Walmart.  \n- The exact number depends on the specific product, the number of Tier\u20111/2 suppliers involved, and whether the component is sold through a distributor or integrated directly by a contract manufacturer.",
+      "kg_grounded_answer": "**Supply\u2011chain hop counts from Taiwan Semiconductor Manufacturing Company (TSMC) to the requested downstream firms**\n\n| Downstream company | Number of intermediate hops from TSMC | Example path (as recorded in the KG) |\n|--------------------|----------------------------------------|--------------------------------------|\n| The Boeing Company | **3** hops\u202f\u2014\u202fBoeing \u2192 GE Aerospace \u2192 Intel Corporation \u2192 TSMC\u3010F26\u3011 |\n| GE Aerospace        | **2** hops\u202f\u2014\u202fGE Aerospace \u2192 Intel Corporation \u2192 TSMC\u3010F23\u3011 |\n| Walmart Inc.        | **2** hops\u202f\u2014\u202fWalmart \u2192 Microsoft Corporation \u2192 TSMC\u3010F25\u3011 |\n\nThese hop counts are **explicitly stored** in the SPECTRE knowledge graph (see facts\u202f[F23],\u202f[F25],\u202f[F26]) and derived from the shortest\u2011path SPARQL queries that enumerate the supply\u2011chain dependencies. No additional inference or prediction is required.",
+      "correct_a": true,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 26,
+      "inferred_facts_count_b": 0,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "Boeing",
+          "3",
+          "GE Aerospace",
+          "2",
+          "Walmart"
+        ],
+        "missed_tokens": [
+          "Intel"
+        ],
+        "hit_ratio": 0.833,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Boeing",
+          "3",
+          "GE Aerospace",
+          "2",
+          "Walmart",
+          "Intel"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 2438,
+      "latency_b_ms": 16623
+    },
+    {
+      "cq_id": "CQ6",
+      "category": "Inference",
+      "question": "Which companies are indirectly exposed to China-US Geopolitical Tensions in the SPECTRE graph via symbolic reasoning even though no indirect exposure triple is stored explicitly?",
+      "expected_answer": "11 companies inferred via OWL2-RL property chain (0 stored explicitly): Advanced Micro Devices, Inc., Alphabet Inc., Amazon.com, Inc., Apple Inc., GE Aerospace, Intel Corporation, Meta Platforms, Inc., Microsoft Corporation, Mobileye Global Inc., NVIDIA Corporation, Tesla, Inc..",
+      "llm_only_answer": "**Companies that can be inferred \u2013 through symbolic/chain\u2011reasoning \u2013 to be *indirectly* exposed to China\u2011US geopolitical tensions (even though the SPECTRE knowledge base does not contain an explicit \u201cindirect\u2011exposure\u201d triple for them)**  \n\n| Sector | Representative Companies (U.S.\u2011listed) | Why they are *reasonably* inferred to be indirectly exposed |\n|--------|------------------------------------------|--------------------------------------------------------------|\n| **Semiconductors & Chip Equipment** | **NVIDIA, AMD, Intel, Micron, Broadcom, Texas Instruments, Applied Materials, Lam Research, KLA Corp.** | Their products are either sold to Chinese OEMs, used in Chinese data\u2011centers, or rely on fabs that source equipment from China. U.S. export controls on advanced chips and equipment create a supply\u2011chain ripple that affects these firms even if they do not sell directly to the Chinese government. |\n| **Consumer Electronics & Devices** | **Apple, Microsoft (Surface), Dell, HP, Lenovo (ADR), Logitech** | A large share of their revenue comes from Chinese consumers or from components manufactured in China. Trade restrictions, tariffs, or \u201cforced\u2011technology\u2011transfer\u201d policies can cut into sales or increase costs. |\n| **Telecommunications & Networking** | **Qualcomm, Broadcom (wireless), Cisco, Marvell, Skyworks, Lattice Semiconductor** | These firms supply chips, RF modules, and networking gear that are integrated into Chinese smartphones, 5G infrastructure, and IoT devices. Restrictions on technology transfer to Chinese telecom firms (e.g., Huawei) create indirect exposure. |\n| **Automotive & EV** | **Tesla, General Motors, Ford, Stellantis (via its U.S. ADRs), NIO (ADR), XPeng (ADR)** | Vehicles and EV batteries use Chinese\u2011sourced components (lithium, rare\u2011earths, semiconductors). Tariffs on auto parts and potential bans on EV imports/export can affect margins even when the automaker\u2019s primary market is elsewhere. |\n| **Industrial & Heavy\u2011Equipment** | **Caterpillar, Deere & Co., 3M, Honeywell, General Electric, United Technologies (Raytheon Technologies)** | Many of their products (machinery, aerospace parts, sensors) are built in China for global customers or contain Chinese\u2011origin raw materials. Geopolitical friction can disrupt supply chains or trigger export\u2011control licensing delays. |\n| **Retail & Consumer Goods** | **Nike, Adidas (ADR), Starbucks, McDonald\u2019s, Walmart, Target, Costco** | A sizable portion of sales comes from Chinese consumers (both domestic stores and e\u2011commerce). Travel bans, consumer sentiment shifts, or higher tariffs on imported apparel and food products can depress revenue. |\n| **Financial Services & Asset Managers** | **JPMorgan Chase, Goldman Sachs, Morgan Stanley, BlackRock, Vanguard, State Street** | These firms hold large equity and bond positions in Chinese\u2011listed companies (via ADRs, G\u2011shares, or direct holdings) and run China\u2011focused funds. Sanctions or capital\u2011flow restrictions affect portfolio valuations and fund performance. |\n| **Energy & Materials** | **ExxonMobil, Chevron, ConocoPhillips, BP, Shell (ADR), Freeport\u2011McMoRan, Albemarle, Lithium Americas** | They depend on Chinese demand for oil, refined products, and critical minerals (lithium, cobalt, rare\u2011earths). Trade curbs or \u201cdecoupling\u201d policies can reduce demand or complicate export logistics. |\n| **Technology & Cloud Services** | **Amazon (AWS), Alphabet (Google Cloud), Microsoft (Azure), Snowflake, Palantir** | Their cloud platforms host Chinese customers or partner with Chinese tech firms. U.S. export\u2011control rules on cloud services, AI, and data\u2011privacy can force service terminations or limit market access. |\n| **Entertainment & Media** | **Netflix, Disney, Warner Bros. Discovery, Spotify, Activision Blizzard, Electronic Arts** | Content licensing, gaming distribution, and streaming services rely on Chinese platforms and audiences. Geopolitical friction can lead to bans, censorship, or loss of revenue\u2011sharing agreements. |\n| **Healthcare & Pharmaceuticals** | **Pfizer, Johnson & Johnson, Merck, Amgen, Gilead, Moderna** | A large share of active\u2011ingredient (API) manufacturing is China\u2011based; export restrictions on biotech tools or clinical\u2011trial data sharing can disrupt R&D pipelines and cost structures. |\n| **Logistics & Shipping** | **FedEx, UPS, DHL (ADR), Maersk (ADR), XPO Logistics** | Cross\u2011border freight volumes are highly sensitive to tariffs, customs\u2011clearance delays, and sanctions. Even firms that do not directly ship to China feel cost pressure when routes are rerouted or when insurance premiums rise. |\n\n### How the inference works (symbolic reasoning)\n\n1. **Supply\u2011Chain Links** \u2013 If a company *produces* a component that is *used* by a Chinese firm that is directly exposed to the tension (e",
+      "kg_grounded_answer": "**Companies that are *indirectly* exposed to the \u201cChina\u2011US Geopolitical Tensions\u201d risk only through inferred (symbolic\u2011reasoning) triples \u2013 i.e., no explicit \u201cindirectly exposed\u201d assertion exists in the KG**:\n\n| Company (symbol) | Inferred indirect\u2011exposure fact | Reasoning rule used |\n|------------------|--------------------------------|---------------------|\n| Advanced Micro Devices, Inc. (AMD) | [F1] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION (dependsOnSupplier\u202f\u2218\u202fisExposedToRisk) |\n| Alphabet Inc. (GOOGL) | [F4] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Amazon.com, Inc. (AMZN) | [F7] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Apple Inc. (AAPL) | [F9] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| GE Aerospace (GE) | [F11] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Intel Corporation (INTC) | [F13] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION (via TSMC) |\n| Meta Platforms, Inc. (META) | [F16] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Microsoft Corporation (MSFT) | [F18] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Mobileye Global Inc. (MOBILEYE) | [F20] \u2013 inferred indirect exposure | R2\u202fSUBSIDIARY\u202fINHERITANCE (isSubsidiaryOf\u202f\u2218\u202fisExposedToRisk) |\n| NVIDIA Corporation (NVDA) | [F22] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n| Tesla, Inc. (TSLA) | [F24] \u2013 inferred indirect exposure | R1\u202fSUPPLY\u2011CHAIN\u202fPROPAGATION |\n\nAll of the above exposures are **[INFERRED]** facts derived via OWL\u202f2\u202fRL property\u2011chain rules; there is no explicit \u201cindirectly exposed\u201d triple stored for any of these companies in the SPECTRE knowledge graph.",
+      "correct_a": true,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 26,
+      "inferred_facts_count_b": 11,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "Apple",
+          "Microsoft",
+          "NVIDIA",
+          "Amazon",
+          "Alphabet",
+          "Tesla",
+          "Intel",
+          "AMD"
+        ],
+        "missed_tokens": [
+          "Meta"
+        ],
+        "hit_ratio": 0.889,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Apple",
+          "Microsoft",
+          "NVIDIA",
+          "Amazon",
+          "Alphabet",
+          "Meta",
+          "Tesla",
+          "Intel",
+          "AMD"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "needs_human_review": false,
+      "latency_a_ms": 4666,
+      "latency_b_ms": 30271
+    },
+    {
+      "cq_id": "CQ7",
+      "category": "Inference",
+      "question": "Which high-severity financial risks create indirect competitive risk pressure on Intel Corporation through symmetric competitor relationships?",
+      "expected_answer": "Intel's symmetric competitors (Advanced Micro Devices, Inc., NVIDIA Corporation, Samsung Electronics Co., Ltd., Taiwan Semiconductor Manufacturing Company Limited) expose it to competitive pressure from high-severity risks: China-US Geopolitical Tensions, Semiconductor Supply Shortage.",
+      "llm_only_answer": "**High\u2011severity financial risks that can create *indirect* competitive\u2011risk pressure on Intel\u202fCorporation through its symmetric rivals (AMD, Nvidia, Samsung\u2011Foundry, Qualcomm, etc.)**\n\n| Financial risk (high\u2011severity) | How the risk hits a symmetric competitor | Why it translates into pressure on Intel |\n|-------------------------------|------------------------------------------|------------------------------------------|\n| **Supply\u2011chain & fab\u2011capacity constraints** (e.g., shortages of silicon wafers, EUV lithography tools, advanced packaging capacity) | Competitors that rely on external foundries (AMD \u2192 TSMC, Nvidia \u2192 TSMC, Samsung \u2192 its own fab) may face delayed tape\u2011outs or higher fab\u2011booking premiums. | When rivals are forced to postpone product launches or incur higher production costs, Intel\u2019s own roadmap (which is largely in\u2011house) can look more attractive, but the *price\u2011competition* environment tightens \u2013 Intel must either cut prices or accelerate its own costly node transitions to keep market share. |\n| **Capital\u2011intensity / financing risk** (sharp rises in interest rates, tightening of credit markets) | AMD, Nvidia and Samsung need large amounts of cheap debt or equity to fund multi\u2011billion\u2011dollar R&D and fab expansions. A spike in borrowing costs can slow their investment cycles. | If a rival\u2019s financing dries up, it may lag in new\u2011product introductions, giving Intel a temporary advantage. Conversely, if a rival secures cheaper financing (e.g., via strong cash flow or sovereign\u2011backed credit lines), it can out\u2011spend Intel on R&D and marketing, squeezing Intel\u2019s margins. |\n| **Geopolitical & trade risk** (U.S.\u2013China tariffs, export\u2011control bans on advanced nodes, sanctions on equipment suppliers) | Competitors with more diversified manufacturing footprints (e.g., Nvidia\u2019s heavy reliance on TSMC in Taiwan, AMD\u2019s mix of TSMC and GlobalFoundries) can shift production to less\u2011affected regions, whereas Intel\u2019s U.S.\u2011centric fabs may be more exposed to domestic policy shifts. | Any advantage a rival gains by re\u2011routing supply or by being exempt from a new export\u2011control list (e.g., ARM\u2011based designs) forces Intel to either lobby for policy relief, absorb higher compliance costs, or accept a relative price/technology disadvantage. |\n| **Currency\u2011exchange risk** (volatility of the euro, yen, yuan, and emerging\u2011market currencies) | Export\u2011oriented rivals price their chips in multiple currencies; a strong dollar can erode foreign\u2011market margins for AMD and",
+      "kg_grounded_answer": "**High\u2011severity risks that indirectly pressure Intel\u202fCorporation via its symmetric competitor links**\n\n| Risk (high severity) | Competitor(s) exposing Intel indirectly |\n|----------------------|------------------------------------------|\n| **China\u2011US Geopolitical Tensions** | Advanced\u202fMicro\u202fDevices, Inc.\u202f[ F2 ] \u2022 NVIDIA\u202fCorporation\u202f[ F5 ] \u2022 Samsung\u202fElectronics\u202fCo.,\u202fLtd.\u202f[ F8 ] \u2022 Taiwan\u202fSemiconductor\u202fManufacturing\u202fCompany\u202fLimited\u202f[ F11 ] |\n| **Semiconductor Supply Shortage** | Advanced\u202fMicro\u202fDevices, Inc.\u202f[ F3 ] \u2022 NVIDIA\u202fCorporation\u202f[ F6 ] \u2022 Samsung\u202fElectronics\u202fCo.,\u202fLtd.\u202f[ F9 ] \u2022 Taiwan\u202fSemiconductor\u202fManufacturing\u202fCompany\u202fLimited\u202f[ F12 ] |\n\n**Reasoning**\n\n1. Intel is a competitor of each of the four firms via the symmetric *isCompetitorOf* property (inferred) \u2013 AMD\u202f[ F1 ], NVIDIA\u202f[ F4 ], Samsung\u202f[ F7 ], TSMC\u202f[ F10 ].  \n2. Each of those competitors is **directly exposed** to the two listed risks, both marked with **high severity** (explicit facts\u202f[ F2\u2011F12 ]).  \n3. Through the two\u2011hop paths \u201cIntel\u202f\u2192\u202fcompetitor\u202f\u2192\u202frisk\u201d (as shown in the multi\u2011hop reasoning list), these high\u2011severity risks create **indirect competitive risk pressure** on Intel.\n\nThus, the high\u2011severity financial risks that generate indirect competitive pressure on Intel are **China\u2011US Geopolitical Tensions** and **Semiconductor Supply Shortage**.",
+      "correct_a": true,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 12,
+      "inferred_facts_count_b": 4,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "NVIDIA",
+          "AMD",
+          "TSMC",
+          "Samsung"
+        ],
+        "missed_tokens": [
+          "China-US Geopolitical",
+          "Semiconductor Supply Shortage"
+        ],
+        "hit_ratio": 0.667,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "NVIDIA",
+          "AMD",
+          "TSMC",
+          "Samsung",
+          "Semiconductor Supply Shortage"
+        ],
+        "missed_tokens": [
+          "China-US Geopolitical"
+        ],
+        "hit_ratio": 0.833,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 6450,
+      "latency_b_ms": 24572
+    },
+    {
+      "cq_id": "CQ8",
+      "category": "Inference",
+      "question": "Which companies belong to the Energy sector broadly affected by Energy Price Volatility via riskAffectsSector?",
+      "expected_answer": "Energy sector companies affected by Energy Price Volatility: Chevron Corporation, ExxonMobil Holdings Corporation.",
+      "llm_only_answer": "**Companies in the Energy sector that are broadly affected by Energy\u2011Price\u2011Volatility (via the \u201criskAffectsSector\u201d relationship)**  \n\nBelow is a representative, non\u2011exhaustive list of publicly\u2011traded firms that belong to the **Energy** sector (as defined in most global industry classifications such as GICS, ICB, or NAICS) and whose business models are directly exposed to fluctuations in oil, natural\u2011gas, coal, or electricity prices.  All of these companies are therefore typically linked to the \u201cEnergy\u2011Price\u2011Volatility\u201d risk through the **riskAffectsSector** relationship.\n\n| Sub\u2011segment | Example Companies (ticker) |\n|-------------|----------------------------|\n| **Integrated Oil & Gas (upstream\u202f+\u202fdownstream)** | Exxon\u202fMobil (XOM), Chevron (CVX), BP (BP), Royal\u202fDutch\u202fShell (SHEL), TotalEnergies (TTE), ConocoPhillips (COP), Equinor (EQNR), Saudi\u202fAramco (2222.SR \u2013 not listed on U.S. exchanges but a major global player) |\n| **Exploration & Production (pure upstream)** | EOG Resources (EOG), Occidental Petroleum (OXY), Pioneer Natural Resources (PXD), Hess Corp. (HES), Devon Energy (DVN), Cabot Oil & Gas (COG) |\n| **Midstream (pipelines, storage, LNG)** | Kinder\u202fMorgan (KMI), Enbridge (ENB), Williams Companies (WMB), ONEOK (OKE), Energy Transfer (ET), TC Energy (TRP) |\n| **Refining & Marketing** | Phillips\u202f66 (PSX), Valero Energy (VLO), Marathon Petroleum (MPC), HollyFrontier (HFC), PBF Energy (PBF) |\n| **Oilfield Services & Equipment** | Schlumberger (SLB), Halliburton (HAL), Baker Hughes (BKR), TechnipFMC (FTI) |\n| **Power Generation & Utilities (exposed to fuel\u2011price swings)** | NextEra Energy (NEE), Duke Energy (DUK), Southern Company (SO), Dominion Energy (D), Exelon (EXC), American Electric Power (AEP), NRG Energy (NRG) |\n| **Renewable Energy Developers & Producers** | \u00d8rsted (ORSTED), Iberdrola (IBE), Enel (ENEL), Vestas (VWS), First Solar (FSLR), SunPower (SPWR), Canadian Solar (CSIQ) |\n| **Coal Mining & Power** | Peabody Energy (BTU), Arch Resources (ARCH), CONSOL Energy (CEIX) |\n| **Energy\u2011Trading & Marketing Houses** | Glencore (GLEN), Vitol (private \u2013 listed via Vitol\u2011related entities), Mercuria (private \u2013 not listed) \u2013 included here for completeness even though they are not publicly traded. |\n\n### Why these firms are \u201cbroadly affected\u201d\n\n- **Revenue sensitivity** \u2013 A large share of their earnings comes from selling oil, gas, coal, or electricity whose spot and contract prices can swing dramatically.\n- **Cost structure** \u2013 Upstream producers incur variable extraction costs tied to commodity prices; midstream operators see fee\u2011based revenue that can be volume\u2011driven by price\u2011induced production changes.\n- **Capital\u2011intensive projects** \u2013 Long\u2011lead\u2011time investments (e.g., new refineries, pipelines, wind farms) become more or less attractive depending on price outlooks, affecting cash\u2011flow forecasts.\n- **Regulatory & hedging exposure** \u2013 Many of these companies use price\u2011risk hedges; the effectiveness of those hedges is directly linked to the magnitude of price volatility.\n\n### Caveats\n\n- The list is **representative**, not exhaustive.  Virtually every publicly\u2011traded firm classified under the Energy sector (GICS code 10, ICB code 5, etc.) experiences some degree of exposure to energy\u2011price volatility.\n- Some companies (e.g., pure\u2011play renewable developers) are **less directly** impacted by oil\u2011price swings but remain exposed through electricity\u2011price volatility, fuel\u2011mix considerations, and macro\u2011economic effects of energy price shocks.\n- Private\u2011equity\u2011owned or state\u2011owned entities (e.g., Saudi\u202fAramco, China National Petroleum) are omitted unless they have publicly listed securities.\n\n**Bottom line:** Any company whose primary business is the production, processing, transportation, or sale of energy commodities\u2014whether fossil\u2011fuel or",
+      "kg_grounded_answer": "The Energy sector is broadly affected by the \u201cEnergy\u202fPrice\u202fVolatility\u201d risk\u202f[F2]. The companies that belong to this sector are:\n\n- **Chevron Corporation** \u2013 belongs to sector Energy\u202f[F1]  \n- **ExxonMobil Holdings Corporation** \u2013 belongs to sector Energy\u202f[F3]\n\nBecause both companies are members of the Energy sector that is broadly impacted by the risk, they are the companies asked for.",
+      "correct_a": false,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 3,
+      "inferred_facts_count_b": 0,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "Chevron"
+        ],
+        "missed_tokens": [
+          "ExxonMobil"
+        ],
+        "hit_ratio": 0.5,
+        "auto_correct": false,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Chevron",
+          "ExxonMobil"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": false
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 5411,
+      "latency_b_ms": 12637
+    },
+    {
+      "cq_id": "CQ9",
+      "category": "Aggregation",
+      "question": "Which companies have the highest total number of distinct financial risk exposures (direct plus inferred indirect) in the SPECTRE knowledge graph, ranked by count?",
+      "expected_answer": "Top-ranked companies by total distinct risk exposures (direct + inferred): Amazon.com, Inc. (5), JPMorgan Chase & Co. (5), Microsoft Corporation (5), Alphabet Inc. (4), Apple Inc. (4).",
+      "llm_only_answer": "I\u2019m not able to query the SPECTRE knowledge graph directly, so I don\u2019t have the exact counts of distinct financial\u2011risk exposures (both direct and inferred indirect) for any specific firms. Consequently I can\u2019t provide a definitive, ranked list of the companies that top that metric.\n\nWhat I can say, based on general industry knowledge, is that the firms that typically appear with the largest number of identified risk exposures in comprehensive financial\u2011risk knowledge bases are the large, globally\u2011active financial institutions and conglomerates that operate across many markets, product lines, and jurisdictions. Their breadth of activities creates a correspondingly large set of both direct risk links (e.g., credit, market, operational, liquidity, regulatory, and reputational risks tied to specific business units) and indirect, inferred risk connections (e.g., through counterparties, supply\u2011chain relationships, and cross\u2011ownership structures).\n\nTypical examples of such firms include:\n\n| Rank (approx.) | Company (typical high\u2011exposure holder) | Why it tends to have many exposures |\n|----------------|----------------------------------------|--------------------------------------|\n| 1\u202f\u2013\u202f3 | **JPMorgan Chase & Co.** | Global banking, investment, trading, asset\u2011management, and extensive counter\u2011party network. |\n| 1\u202f\u2013\u202f3 | **Bank of America** | Similar breadth of retail, corporate, and investment banking activities worldwide. |\n| 1\u202f\u2013\u202f3 | **Citigroup** | Highly international footprint with diverse financing and trading operations. |\n| 4\u202f\u2013\u202f6 | **HSBC Holdings** | Strong presence in emerging markets, large trade\u2011finance portfolio, and many cross\u2011border exposures. |\n| 4\u202f\u2013\u202f6 | **Goldman Sachs** | Major dealer in securities, derivatives, and structured products, leading to many market\u2011risk links. |\n| 4\u202f\u2013\u202f6 | **Morgan Stanley** | Broad investment\u2011banking and wealth\u2011management activities across regions. |\n| 7\u202f\u2013\u202f10 | **Deutsche Bank**, **BNP\u202fParibas**, **Barclays**, **UBS**, **Credit Suisse** | Large European banks with diversified banking and securities businesses. |\n| 11\u202f+ | **Large non\u2011bank conglomerates** (e.g., **Berkshire Hathaway**, **General Electric**, **Siemens**) | Diversified industrial holdings generate many indirect risk connections through subsidiaries and supply\u2011chain ties. |\n\nThese firms are frequently highlighted in risk\u2011analytics studies because:\n\n* **Scale and diversity** \u2013 they hold assets and liabilities across many sectors, currencies, and jurisdictions.\n* **Counter\u2011party density** \u2013 they interact with thousands of other institutions, creating a web of inferred (indirect) risk exposures.\n* **Regulatory scrutiny** \u2013 they are subject to extensive reporting requirements, which makes their risk data more visible and richly linked in knowledge graphs.\n\nIf you need the precise ranking and counts from the SPECTRE graph, you would have to run a query that:\n\n1. Retrieves all **direct risk exposure** edges attached to each company node.\n2. Traverses the graph to collect **inferred indirect exposures** (e.g., via \u201ccounterparty\u2011of\u201d, \u201csubsidiary\u2011of\u201d, \u201cowns\u2011share\u2011in\u201d, \u201cexposed\u2011through\u2011supply\u2011chain\u201d relationships) while de\u2011duplicating risk types.\n3. Aggregates the distinct risk\u2011type identifiers per company.\n4. Sorts the companies by that aggregate count.\n\nThe resulting list will likely confirm that the largest, most globally\u2011connected banks sit at the top, followed by other multinational banks and diversified conglomerates. However, without direct access to the SPECTRE dataset I cannot give you the exact numbers or a definitive ordered list.",
+      "kg_grounded_answer": "**Companies with the greatest number of distinct financial\u2011risk exposures (direct\u202f+\u202fOWL\u20112\u202fRL\u2011inferred indirect), ranked by total count**\n\n| Rank (by total exposures) | Companies (total exposures) | Evidence |\n|---------------------------|-----------------------------|----------|\n| **5 exposures** | \u2022 Amazon.com, Inc.<br>\u2022 JPMorgan Chase & Co.<br>\u2022 Microsoft Corporation | [F1], [F2], [F3] |\n| **4 exposures** | \u2022 Alphabet Inc.<br>\u2022 Apple Inc.<br>\u2022 GE Aerospace<br>\u2022 Meta Platforms, Inc.<br>\u2022 NVIDIA Corporation<br>\u2022 Tesla, Inc. | [F4]\u2011[F9] |\n| **3 exposures** | \u2022 Advanced Micro Devices, Inc.<br>\u2022 Bank of America Corporation<br>\u2022 Intel Corporation<br>\u2022 Mobileye Global Inc.<br>\u2022 Walmart Inc.<br>\u2022 Whole Foods Market, Inc. | [F10]\u2011[F15] |\n| **2 exposures** | \u2022 GitHub, Inc.<br>\u2022 Instagram, LLC<br>\u2022 Johnson &\u202fJohnson<br>\u2022 LinkedIn Corporation<br>\u2022 Pfizer Inc. | Aggregation/SPARQL table results (companies with \u201ctotalExposures\u201d:\u202f2) |\n\n**Interpretation**\n\n- The **top tier** (5 exposures) consists of three firms: Amazon, JPMorgan Chase, and Microsoft.  \n- The **second tier** (4 exposures) includes six firms spanning technology, aerospace, and automotive sectors.  \n- The **third tier** (3 exposures) comprises a mix of semiconductor, banking, retail, and autonomous\u2011driving companies.  \n- A smaller group of firms has **2 exposures** as shown in the SPARQL aggregation table.\n\nThese rankings are derived directly from the inferred exposure counts in the SPECTRE knowledge graph ([F1]\u2011[F15] and the aggregation table). No external or predicted data were used.",
+      "correct_a": false,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 15,
+      "inferred_facts_count_b": 15,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "JPMorgan"
+        ],
+        "missed_tokens": [
+          "Amazon.com,",
+          "5"
+        ],
+        "hit_ratio": 0.333,
+        "auto_correct": false,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "Amazon.com,",
+          "5",
+          "JPMorgan"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 2560,
+      "latency_b_ms": 24441
+    },
+    {
+      "cq_id": "CQ10",
+      "category": "Aggregation",
+      "question": "What is the average market capitalization of companies exposed (directly or indirectly) to Semiconductor Supply Shortage versus unexposed peers in the SPECTRE graph?",
+      "expected_answer": "Exposed (Direct or Indirect): n=13, avg=$1,995.17B; Unexposed: n=6, avg=$543.98B.",
+      "llm_only_answer": "I\u2019m afraid I don\u2019t have the specific\u202fSPECTRE\u202fgraph data (the list of firms, their exposure flags, and their market\u2011capitalisation values) that would be required to calculate an exact \u201caverage market\u2011capitalisation of companies exposed to the semiconductor\u2011supply shortage versus their unexposed peers.\u201d  \n\n**What would be needed to answer the question precisely**\n\n| Step | What\u2019s required | How it\u2019s typically done |\n|------|----------------|------------------------|\n| 1\ufe0f\u20e3  | **Exposure classification** \u2013 a binary flag (exposed / unexposed) for every node in the SPECTRE graph, where \u201cexposed\u201d includes both direct exposure (e.g., semiconductor manufacturers, fab equipment suppliers) and indirect exposure (e.g., downstream OEMs that rely on those components). | Usually derived from supply\u2011chain link analysis, news\u2011sentiment tagging, or a rule\u2011based mapping of SIC/NAICS codes. |\n| 2\ufe0f\u20e3  | **Current market\u2011capitalisation** for each company (e.g., end\u2011of\u2011day equity value in USD). | Pull from a financial data vendor (Bloomberg, Refinitiv, FactSet, etc.) or a public API (e.g., Yahoo Finance) and align the date with the exposure snapshot. |\n| 3\ufe0f\u20e3  | **Aggregation** \u2013 compute the arithmetic mean (or median, if you prefer a robust measure) of market caps for the two groups. | \\(\\displaystyle \\text{Avg}_{\\text{exposed}} = \\frac{1}{N_{\\text{exposed}}}\\sum_{i=1}^{N_{\\text{exposed}}} \\text{MCap}_i\\) and similarly for the unexposed set. |\n| 4\ufe0f\u20e3  | **Reporting** \u2013 present the two averages side\u2011by\u2011side, optionally with a confidence interval or a statistical test (e.g., t\u2011test) to see if the difference is significant. | This helps stakeholders gauge whether exposure is concentrated in larger or smaller firms. |\n\n**Typical ball\u2011park expectations (purely illustrative)**  \n\n- **Direct semiconductor producers and equipment makers** tend to be mid\u2011 to large\u2011cap (often **$5\u202fbn\u2013$30\u202fbn**).  \n- **Downstream electronics OEMs** that are indirectly exposed can range from **$2\u202fbn to $100\u202fbn** (think Apple\u2011scale vs. niche automotive suppliers).  \n- **Unexposed peers** (e.g., firms in unrelated sectors such as utilities, consumer staples, or pure\u2011play services) often have a broader distribution, with many large\u2011cap names pulling the average upward.\n\nBecause the exposure set usually contains a mix of high\u2011cap chip\u2011fab companies (e.g., TSMC, Intel, Samsung) and smaller specialty suppliers, a **reasonable \u201caverage\u201d for the exposed cohort** in many published analyses falls somewhere in the **$10\u202fbn\u2013$20\u202fbn** range.  \n\nConversely, the **unexposed peer group**\u2014which includes a substantial number of very large, diversified conglomerates\u2014often shows a higher average, typically **$20\u202fbn\u2013$40\u202fbn** (or more), depending on how the peer universe is defined.\n\n**Bottom line**\n\n- **Exact figures:** I cannot provide the precise averages for the SPECTRE graph without the underlying data.  \n- **Methodology:** If you have the exposure flags and up\u2011to\u2011date market\u2011cap numbers, apply the simple arithmetic\u2011mean calculation described above.  \n- **Typical range:** In publicly available studies of semiconductor\u2011supply\u2011chain risk, exposed firms usually average **$10\u2013$20\u202fbn**, while unexposed peers average **$20\u2013$40\u202fbn**, but your specific SPECTRE graph may differ.\n\nIf you can share the exposure list or a snapshot of market\u2011cap values, I\u2019d be happy to run the numbers for you.",
+      "kg_grounded_answer": "**Average market capitalization (USD)**  \n\n| Exposure group | Companies counted | Average market cap |\n|----------------|-------------------|--------------------|\n| Exposed (direct or indirect) | 13 | **$1,995.17\u202fB** (\u2248\u202f$1,995,168,730,821)\u3010F1\u3011 |\n| Unexposed | 6 | **$543.98\u202fB** (\u2248\u202f$543,982,720,341)\u3010F2\u3011 |\n\n*Both figures are **inferred** values derived by OWL\u202f2\u202fRL reasoning over the \u201cSemiconductor Supply Shortage\u201d risk exposure property (see provenance in [F1] and [F2]).*",
+      "correct_a": false,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 2,
+      "inferred_facts_count_b": 2,
+      "grade_a_detail": {
+        "matched_tokens": [],
+        "missed_tokens": [
+          "1,995.17",
+          "543.98"
+        ],
+        "hit_ratio": 0.0,
+        "auto_correct": false,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "1,995.17",
+          "543.98"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 6270,
+      "latency_b_ms": 11528
+    },
+    {
+      "cq_id": "CQ14",
+      "category": "LLM-Difficult",
+      "question": "In the SPECTRE AI & Semiconductor Infrastructure Model Portfolio, which upstream suppliers form correlated indirect risk choke points across the most portfolio holdings?",
+      "expected_answer": "AI Infrastructure Model Portfolio choke-point suppliers: Taiwan Semiconductor Manufacturing Company Limited (7 holdings: AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA); Samsung Electronics Co., Ltd. (6 holdings: AAPL, AMD, AMZN, GOOGL, MSFT, NVDA); Intel Corporation (5 holdings: AAPL, AMZN, GOOGL, META, MSFT); Advanced Micro Devices, Inc. (4 holdings: AMZN, GOOGL, META, MSFT).",
+      "llm_only_answer": "**Answer \u2013\u202fKey upstream suppliers that create the strongest correlated indirect\u2011risk \u201cchoke\u2011points\u201d in the SPECTRE AI\u202f&\u202fSemiconductor Infrastructure Model Portfolio**\n\n| Rank (by number of portfolio holdings exposed) | Supplier | Primary role in the semiconductor supply chain | Why it is a choke\u2011point for many holdings |\n|---|---|---|---|\n| **1** | **Taiwan Semiconductor Manufacturing Co. (TSMC)** | World\u2019s largest pure\u2011play foundry \u2013 fabricates the bulk of advanced\u2011node ASICs, GPUs, AI accelerators and many custom AI chips. | Virtually every AI\u2011focused fabless company (e.g., Nvidia, AMD, Qualcomm, Broadcom, Marvell, etc.) relies on TSMC for its most advanced products; any disruption at TSMC therefore ripples through the majority of the portfolio. |\n| **2** | **ASML Holding NV** | Sole supplier of extreme\u2011ultraviolet (EUV) lithography machines, the critical equipment needed for sub\u20115\u202fnm production. | All leading\u2011edge fabs (TSMC, Samsung, Intel) depend on ASML\u2019s EUV tools; a supply\u2011chain or geopolitical issue affecting ASML creates a common indirect risk for every holding that uses sub\u20115\u202fnm processes. |\n| **3** | **Samsung Electronics (Semiconductor Division)** | Integrated device manufacturer (IDM) that operates a major advanced\u2011node foundry and supplies memory (DRAM, NAND) used by AI workloads. | Many AI\u2011related companies source both logic chips (via Samsung\u2019s foundry) and memory (via Samsung\u2019s memory business); a disruption in Samsung\u2019s fab capacity or memory output therefore impacts a large slice of the portfolio. |\n| **4 (tied)** | **Applied Materials Inc.** | Leading supplier of wafer\u2011processing equipment (etch, deposition, CMP) used by all major fabs. | Equipment shortages or technology\u2011transfer restrictions affect every fab that uses Applied Materials tools \u2013 a broad indirect exposure. |\n| **4 (tied)** | **Lam Research Corp.** | Major provider of etch and deposition equipment for advanced nodes. | Similar to Applied Materials, a supply\u2011chain issue at Lam propagates to most foundries in the portfolio. |\n| **5** | **ARM Ltd. (now part of SoftBank/Arm Holdings)** | Designer of the dominant CPU/IP architecture used in many AI accelerators and SoCs. | While not a physical \u201csupplier,\u201d licensing dependence creates a correlated intellectual\u2011property risk across many fabless AI chip makers. |\n\n### Why these suppliers dominate the choke\u2011point analysis\n1. **High concentration of downstream reliance** \u2013 The majority of AI\u2011focused semiconductor companies are fabless and depend on a small set of foundries (TSMC, Samsung, Intel) and a single source for EUV lithography (ASML).  \n2. **Limited substitutes at the cutting edge** \u2013 For sub\u20115\u202fnm processes, there are essentially no alternative lithography suppliers; for advanced logic fabs, TSMC and Samsung hold >\u202f80\u202f% of capacity.  \n3. **Cross\u2011segment exposure** \u2013 The same upstream firms serve multiple sub\u2011segments of the portfolio (AI accelerators, data\u2011center CPUs, high\u2011bandwidth memory, networking ASICs), creating *correlated* indirect risk across holdings.  \n4. **Geopolitical and supply\u2011chain sensitivity** \u2013 All of the top suppliers are located in regions (Taiwan, the Netherlands, South Korea) that are subject to heightened geopolitical tension, making the risk highly systemic.\n\n### Bottom line\n- **TSMC** is the single most common indirect\u2011risk choke point, appearing in the supply chain of the largest share of portfolio companies.  \n- **ASML** follows closely because EUV lithography is a prerequisite for the advanced nodes used by virtually every AI\u2011chip designer in the portfolio.  \n- **Samsung** rounds out the top three, providing both foundry capacity and memory that many AI workloads depend on.  \n\n*Note:* The exact ranking may vary slightly depending on the precise list of holdings in the current SPECTRE AI & Semiconductor Infrastructure Model Portfolio, but industry\u2011wide data and typical portfolio compositions consistently highlight TSMC, ASML, and Samsung as the primary correlated upstream choke points.",
+      "kg_grounded_answer": "**Upstream suppliers that create the widest\u2011spread indirect\u2011risk choke points in the AI & Semiconductor Infrastructure Model Portfolio**\n\n| Rank | Supplier (upstream) | Number of portfolio holdings exposed* | Holdings (tickers) |\n|------|---------------------|---------------------------------------|--------------------|\n| 1 | **Taiwan Semiconductor Manufacturing Company Limited (TSMC)** | **7** holdings\u3010F1\u3011 | AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA |\n| 2 | **Samsung Electronics Co., Ltd.** | **6** holdings\u3010F2\u3011 | AAPL, AMD, AMZN, GOOGL, MSFT, NVDA |\n| 3 | **Intel Corporation** | **5** holdings\u3010F3\u3011 | AAPL, AMZN, GOOGL, META, MSFT |\n| 4 | **Advanced Micro Devices, Inc. (AMD)** | **4** holdings\u3010F4\u3011 | AMZN, GOOGL, META, MSFT |\n| 4 | **NVIDIA Corporation** | **4** holdings\u3010F5\u3011 | AMZN, GOOGL, META, MSFT |\n\n\\*\u201cExposed holdings\u201d counts the portfolio companies that depend on the supplier, thereby sharing the same propagated risks (e.g., China\u2011US geopolitical tension, semiconductor supply shortage).  \n\n**Interpretation**\n\n- The supplier with the **most correlated indirect\u2011risk choke points** is **TSMC**, because it is a shared dependency for **seven** of the portfolio\u2019s holdings\u3010F1\u3011.  \n- Samsung follows closely, linking six holdings\u3010F2\u3011.  \n- These suppliers therefore represent the primary choke\u2011point concentrations that could transmit the same risk events across the largest number of portfolio positions.",
+      "correct_a": true,
+      "correct_b": true,
+      "evidence_a": false,
+      "evidence_b": true,
+      "citations_present_b": true,
+      "facts_count_b": 5,
+      "inferred_facts_count_b": 0,
+      "grade_a_detail": {
+        "matched_tokens": [
+          "TSMC",
+          "Intel",
+          "Samsung",
+          "NVIDIA",
+          "AMD"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "grade_b_detail": {
+        "matched_tokens": [
+          "TSMC",
+          "Intel",
+          "Samsung",
+          "NVIDIA",
+          "AMD"
+        ],
+        "missed_tokens": [],
+        "hit_ratio": 1.0,
+        "auto_correct": true,
+        "needs_human_review": true
+      },
+      "needs_human_review": true,
+      "latency_a_ms": 3019,
+      "latency_b_ms": 18148
+    }
+  ]
+}

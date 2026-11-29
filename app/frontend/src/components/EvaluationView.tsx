@@ -47,8 +47,29 @@ interface EvalPayload {
 }
 
 function stripPreview(s: string, maxLen = 150): string {
-  const clean = (s || '').replace(/\*\*/g, '').replace(/\|/g, ' · ').replace(/#+/g, '').replace(/\s+/g, ' ').trim();
-  return clean.length <= maxLen ? clean : `${clean.slice(0, maxLen)}…`;
+  const clean = (s || '')
+    .replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/\u2011/g, '-')
+    // Remove markdown table header + divider row pairs (e.g. "| Risk | Evidence |\n|---|---|\n")
+    .replace(/^[^\n]*\|[^\n]*\r?\n\s*\|?[\s:-]+(?:\|[\s:-]+)+\|?\s*$/gm, ' ')
+    // Remove any remaining standalone divider rows
+    .replace(/^\s*\|?[\s:-]+(?:\|[\s:-]+)+\|?\s*$/gm, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/\*/g, '')
+    .replace(/__/g, '')
+    .replace(/`/g, '')
+    .replace(/#+/g, '')
+    .replace(/[•▪]/g, '')
+    .replace(/\|/g, ' · ')
+    .replace(/(?:\s*·\s*)+/g, ' · ')
+    .replace(/\s+/g, ' ')
+    .replace(/^(?:\s*·\s*)+|(?:\s*·\s*)+$/g, '')
+    .trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const clipped = lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+  return `${clipped.replace(/(?:\s*·\s*)+$/, '').trim()}…`;
 }
 
 export const EvaluationView: React.FC<{ onRunQuestion?: (q: string) => void }> = ({ onRunQuestion }) => {
@@ -149,14 +170,14 @@ export const EvaluationView: React.FC<{ onRunQuestion?: (q: string) => void }> =
                   {isOpen && (
                     <tr>
                       <td colSpan={6} style={{ background: 'var(--bg-paper-elevated)', padding: '1rem' }}>
-                        <div className="compare-grid">
-                          <div className="compare-col">
+                        <div className="compare-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)' }}>
+                          <div className="compare-col" style={{ minWidth: 0, overflowX: 'auto' }}>
                             <div className="sheet-filing-label" style={{ marginBottom: '0.45rem', color: 'var(--signal)' }}>
                               CONDITION A — LLM ONLY ({r.cq_id})
                             </div>
                             <MarkdownProse text={r.llm_only_answer} />
                           </div>
-                          <div className="compare-col" style={{ borderLeft: '4px solid var(--explicit)' }}>
+                          <div className="compare-col" style={{ borderLeft: '4px solid var(--explicit)', minWidth: 0, overflowX: 'auto' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
                               <span className="sheet-filing-label" style={{ color: 'var(--explicit)' }}>
                                 CONDITION B — KG-GROUNDED ({r.cq_id})
